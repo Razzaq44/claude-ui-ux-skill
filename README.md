@@ -1,0 +1,71 @@
+# claude-ui-ux-skill
+
+A skill for Claude Code that makes it build interfaces with some discipline: one design style per project, every decision written down with a reason, and a check at the end that measures the page instead of trusting the model's own report.
+
+I made it because AI-generated UI tends to look fine in a screenshot and fall apart when you measure it. Low contrast on the main button, links that are 24px tall, a search box pushed out of line by its helper text, a "check your inbox" message on a form that sends nothing. This skill is my attempt to stop those things from shipping.
+
+## What is in here
+
+| Path | What it is |
+|---|---|
+| `SKILL.md` | The part Claude reads every time: a five-step workflow, 70 one-line rules, and a delivery checklist |
+| `references/rules.md` | The same rules with the reason and evidence behind each one |
+| `references/styles.md` | Twelve design styles, each with roots, tokens, a "never" list, and reference sites |
+| `references/sources.md` | Citations, with a note on which ones I actually verified |
+| `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, and the fonts, radii, borders and shadows actually used |
+| `assets/gallery.html` | Open it in a browser to see all twelve styles side by side, then pick one |
+
+## How it works
+
+1. **Pick a style once per project.** Claude shows you the gallery and asks. The answer goes into a `DESIGN.md` in your project, and every later screen has to use the tokens from that file.
+2. **Plan before building.** State the screen's one job, three details that only this product would have, and one deliberate "signature" decision.
+3. **Build with the rules.** Each rule has an ID (`A-02`, `F-06`, ...) and an evidence tag: a standard (WCAG), a study, established theory, practitioner research, or plain convention. Conventions are marked as such, so a taste rule never gets passed off as a law.
+4. **Run the checklist.** Items marked MEASURE need real numbers from `audit.js`. If there is no browser, the honest answer is "not measured", not "yes".
+
+The twelve styles: Modern Minimal, Corporate Functional, Dark Precision, Editorial, Elegant, Organic, Retro, Japanese Calm, Neo-Brutalist, Playful, Expressive Glass, Bauhaus Geometric.
+
+## Install
+
+Clone it into your Claude Code skills folder under the name `ui-ux-rules`:
+
+```bash
+git clone https://github.com/razzaq44/claude-ui-ux-skill ~/.claude/skills/ui-ux-rules
+```
+
+For one project only, clone it to `.claude/skills/ui-ux-rules` inside that project instead. After that, Claude loads it when you ask for any UI work, or you can call it directly with `/ui-ux-rules`.
+
+On Windows the global folder is `C:\Users\<you>\.claude\skills\ui-ux-rules`.
+
+## Using the audit script
+
+Open your page in a browser, then paste the contents of `scripts/audit.js` into the console, or run it through whatever browser tool your agent has. It returns JSON. Run it once per theme (light and dark) and once at a 320px viewport. Two things to know:
+
+- It reports which theme was actually active. Browsers sometimes switch back on their own, so check that field.
+- It ignores background images. Text sitting on a photo needs a manual check against the darkest and lightest part of the image.
+
+## What I have and have not tested
+
+I tested it by building a handful of small pages with it, mostly blogs plus a few screens of an internal web app, and comparing against the same brief built without the skill. It caught real problems (low contrast, small tap targets, mismatched fonts and radii) and I tightened rules each time it missed something. That is the whole evidence base: one person, one model, a small number of runs.
+
+Be careful with these:
+
+- It does not replace testing with actual users. It only enforces the parts that can be checked by rules and measurements.
+- A page can pass every rule and still feel flat. The "signature" and "three details" rules push against that, but taste is not something a checklist can guarantee.
+- Some citations are from secondary sources. `references/sources.md` says which ones I checked and which I did not.
+- The reference sites listed for each style change over time. Check one is still live and still in that style before relying on it.
+
+## Credits and copyright
+
+This repo contains my own text, code and design tokens. It does not include anyone else's assets, images, logos, fonts, or page code. Reference sites are plain links for studying principles, and the studies and standards are cited, not copied. The gallery loads fonts from Google Fonts at view time; those fonts have their own open licences. Product and company names (Linear, Vercel, Raycast, IBM Carbon, Material Design, Apple, MUJI, and so on) belong to their owners, and nothing here is affiliated with or endorsed by them. See [NOTICE.md](NOTICE.md).
+
+## Contributing
+
+Issues and pull requests are welcome, especially:
+
+- a rule that was too vague and let something bad through (that is how `A-02` and `F-06` got written),
+- a source that is wrong or outdated,
+- a style that is missing, as long as it fills in the template at the end of `references/styles.md`.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
