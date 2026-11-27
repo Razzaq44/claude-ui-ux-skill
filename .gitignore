@@ -1,0 +1,23 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code settings and scratch work (personal, not part of the skill)
+.claude/
+*.local.json
+
+# Per-project design file produced when the skill runs
+/DESIGN.md
+
+# Logs, temp files, dependencies, secrets
+*.log
+*.tmp
+node_modules/
+.env
+.env.*
