@@ -6,19 +6,24 @@ description: Mandatory, evidence-backed UI/UX rules for any interface work. Use 
 
 Every rule below is MANDATORY. Break one only when the user explicitly asks, and state the deviation in one line. Where the project already has a design system, follow it and still apply every rule it does not contradict.
 
-This file is the working checklist. The reason and source for every rule ID is in `references/rules.md`; read the relevant section there when a rule is unclear, when you need to justify a decision (Z-01), or before deviating. Style presets: `references/styles.md`. Citations: `references/sources.md`. Measuring script: `scripts/audit.js`.
+This file is the working checklist. The reason and source for every rule ID is in `references/rules.md`; read the relevant section there when a rule is unclear, when you need to justify a decision (Z-01), or before deviating. Style presets: `references/styles.md` is a short index; read only the file of the chosen style in `references/styles/`. Citations: `references/sources.md`. Measuring script: `scripts/audit.js`.
 
 Evidence tags: STD standard (WCAG 2.2), EMP study, THEORY established theory, PRA practitioner research, CONV convention (yields to project style).
 
 ## Workflow
 
-1. **Style** (S-01..S-06). Read `DESIGN.md` at the project root. If it names a style or "existing", use it. Otherwise show the user the gallery (`assets/gallery.html` in this skill folder; open it in a browser, or tell the user to) and ask with AskUserQuestion: first the family (Clean and functional, Typographic and formal, Warm and natural, Bold and expressive), then the style. If the user gives a reference (URL, screenshot, video), report observed traits and the closest style, and let them confirm (S-05).
+Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen; read it first.
+
+1. **Style** (S-01..S-06). Read `DESIGN.md` at the project root. If it names a style or "existing", use it. Otherwise read the short index `references/styles.md`, show the user the gallery (`assets/gallery.html` in this skill folder; open it in a browser, or tell the user to) and ask with AskUserQuestion: first the family (Clean and functional, Typographic and formal, Warm and natural, Bold and expressive), then the style. After the choice, read only that style's file in `references/styles/`. If the user gives a reference (URL, screenshot, video), report observed traits and the closest style, and let them confirm (S-05).
 2. **Plan**. Write the screen's job and its one decision (U-01). Write three subject-specific details (M-07). Read `references/signatures-log.md`, then pick one signature decision with its reason (M-06, M-09).
 3. **DESIGN.md** (S-02). Record style, roots, tokens (fonts, colors with measured contrast per theme, radius, border, shadow, spacing, motion), the signature, and the M-07 details. Every value in code comes from here (S-03).
 4. **Build** with the rules below.
 5. **Gate**. Run `scripts/audit.js` in the rendered page and answer the delivery gate. Report the numbers.
 
 ## Rules (one line each; reasons in references/rules.md)
+
+**Quick mode**
+- Q-01 A small change (one component or a few lines of an existing screen, in a project that already has `DESIGN.md`, no new screen and no new kind of component) skips the plan, the style file, and the full gate. Rules S-03 and all STD rules still apply. Run `scripts/audit.js` on the changed page in the affected theme(s) and report only the numbers the change could move: contrast for color changes, control size for size changes, overflow for layout changes, `rowMisaligned` for form rows, and the `inventory` for any new value. A new screen, a new component kind, a new value, or no `DESIGN.md` means the full workflow. When unsure, use the full workflow.
 
 **Rule zero**
 - Z-01 Write a one-line reason and evidence tag for every design decision not covered here.

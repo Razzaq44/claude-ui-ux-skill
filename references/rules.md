@@ -14,6 +14,11 @@ Each rule has a **Why** line with its reason and an evidence tag. Keys in bracke
 | PRA | Practitioner research (NN/g, Baymard usability testing) | Medium |
 | CONV | Convention with no direct evidence, kept for consistency | Weak: yields to the project's own style |
 
+## Quick mode: proportional effort
+
+- Q-01 A small change (one component or a few lines of an existing screen, in a project that already has `DESIGN.md`, no new screen and no new kind of component) skips the plan, the style file, and the full gate. Rules S-03 and all STD rules still apply. Run `scripts/audit.js` on the changed page in the affected theme(s) and report only the numbers the change could move: contrast for color changes, control size for size changes, overflow for layout changes, `rowMisaligned` for form rows, and the `inventory` for any new value. A new screen, a new component kind, a new value, or no `DESIGN.md` means the full workflow. When unsure, use the full workflow.
+  Why: the rules do not get weaker, only the ceremony around them gets smaller. Re-reading the style file, rewriting `DESIGN.md`, and answering all twenty checklist items for a one-line change costs far more than the risk it removes, while a measured check of just what changed keeps the evidence requirement (Z-01, S-03). CONV (the size of the threshold is a judgement call, hence "when unsure, use the full workflow").
+
 ## Rule zero: every decision has a reason
 
 - Z-01 Any design decision not covered below (a color, a border, a font, an animation, an icon, a layout choice) must be written down with one line of reason and an evidence tag before or while it is built. "It looks good" or "it is common" is not a reason.
@@ -45,7 +50,7 @@ Each rule has a **Why** line with its reason and an evidence tag. Keys in bracke
 
 ## Style selection and consistency (do this first)
 
-- S-01 Before any UI work, look for `DESIGN.md` at the project root. If it names a style, use it and do not ask again. If the project already has a design system, record it in `DESIGN.md` as "existing" and follow it. Otherwise, ask the user to choose one style from `references/styles.md` before writing any code.
+- S-01 Before any UI work, look for `DESIGN.md` at the project root. If it names a style, use it and do not ask again. If the project already has a design system, record it in `DESIGN.md` as "existing" and follow it. Otherwise, ask the user to choose one style from the index in `references/styles.md` before writing any code, then read only the file of the chosen style in `references/styles/`.
   Before asking, give the user the visual gallery so they choose by looking, not by name: `assets/gallery.html` in this skill folder (all twelve styles rendering the same components). If they cannot open it, describe each style with its "Fits" line instead.
   Ask in two steps so each question has at most four options. First the family: Clean and functional, Typographic and formal, Warm and natural, Bold and expressive. Then one of the styles in that family (two or three), each with its one-line "Fits" description. Use the AskUserQuestion tool when it is available; otherwise ask in chat and wait for the answer.
   Why: a shared, explicit visual language is what makes consistency possible (heuristic 4 [NIE94]); choosing once removes the drift that comes from deciding style per screen. THEORY.
@@ -55,9 +60,9 @@ Each rule has a **Why** line with its reason and an evidence tag. Keys in bracke
   Why: each additional unsystematic value is a new signal users must decode; consistency reduces learning cost [NIE94, SWE88]. THEORY.
 - S-04 The style never overrides a STD rule. If a style value fails contrast, target size, or focus visibility, change the value inside the style's logic (darker shade of the same hue, thicker border) and note it in `DESIGN.md`.
   Why: accessibility conformance is a requirement, style is a choice [WCAG]. STD.
-- S-05 When the user gives a design reference (a URL, screenshot, or video), study it first, then report: the traits you observed (layout, type, color, radius, depth, motion, imagery), the closest style in `references/styles.md`, and which traits do not fit that style. Let the user confirm the mapping. Record the reference and the mapping in `DESIGN.md`. Never copy the reference's assets, code, illustrations, or brand marks; take principles only.
+- S-05 When the user gives a design reference (a URL, screenshot, or video), study it first, then report: the traits you observed (layout, type, color, radius, depth, motion, imagery), the closest style in `references/styles.md` (then read that style's file), and which traits do not fit that style. Let the user confirm the mapping. Record the reference and the mapping in `DESIGN.md`. Never copy the reference's assets, code, illustrations, or brand marks; take principles only.
   Why: grounding a choice in an observed reference makes the decision explicit and reviewable (Z-01); copying assets infringes the owner's rights. THEORY.
-- S-06 If a reference fits no existing style, propose a new style using the Style template in `references/styles.md`, within the catalog limits there. It is added only after the user agrees and a gallery panel for it passes contrast and 320px measurement. Until then, build with the closest existing style and list the differences as named deviations in `DESIGN.md`.
+- S-06 If a reference fits no existing style, propose a new style using the template in `references/styles/_adding-a-style.md`, within the catalog limits there. It is added only after the user agrees and a gallery panel for it passes contrast and 320px measurement. Until then, build with the closest existing style and list the differences as named deviations in `DESIGN.md`.
   Why: a bounded catalog keeps choices fast (Hick-Hyman [HIC52, HYM53]) and every style accountable to the same STD rules [WCAG]. THEORY.
 
 ## Preferences (default look, not laws)

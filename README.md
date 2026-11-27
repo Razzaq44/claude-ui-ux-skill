@@ -8,9 +8,9 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The part Claude reads every time: a five-step workflow, 70 one-line rules, and a delivery checklist |
+| `SKILL.md` | The part Claude reads every time: a five-step workflow, 71 one-line rules, and a delivery checklist |
 | `references/rules.md` | The same rules with the reason and evidence behind each one |
-| `references/styles.md` | Twelve design styles, each with roots, tokens, a "never" list, and reference sites |
+| `references/styles.md` | A short index of the twelve styles. Each style has its own file in `references/styles/` with roots, tokens, a "never" list, and reference sites, so only the chosen one is read |
 | `references/sources.md` | Citations, with a note on which ones I actually verified |
 | `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, and the fonts, radii, borders and shadows actually used |
 | `assets/gallery.html` | Open it in a browser to see all twelve styles side by side, then pick one |
@@ -20,7 +20,8 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 1. **Pick a style once per project.** Claude shows you the gallery and asks. The answer goes into a `DESIGN.md` in your project, and every later screen has to use the tokens from that file.
 2. **Plan before building.** State the screen's one job, three details that only this product would have, and one deliberate "signature" decision.
 3. **Build with the rules.** Each rule has an ID (`A-02`, `F-06`, ...) and an evidence tag: a standard (WCAG), a study, established theory, practitioner research, or plain convention. Conventions are marked as such, so a taste rule never gets passed off as a law.
-4. **Run the checklist.** Items marked MEASURE need real numbers from `audit.js`. If there is no browser, the honest answer is "not measured", not "yes".
+4. **Run the checklist.** For a small change to an existing screen there is a quick mode (rule `Q-01`): it skips the planning and the full checklist and only measures what the change could affect.
+5. **Measure.** Items marked MEASURE need real numbers from `audit.js`. If there is no browser, the honest answer is "not measured", not "yes".
 
 The twelve styles: Modern Minimal, Corporate Functional, Dark Precision, Editorial, Elegant, Organic, Retro, Japanese Calm, Neo-Brutalist, Playful, Expressive Glass, Bauhaus Geometric.
 
@@ -64,7 +65,7 @@ Issues and pull requests are welcome, especially:
 
 - a rule that was too vague and let something bad through (that is how `A-02` and `F-06` got written),
 - a source that is wrong or outdated,
-- a style that is missing, as long as it fills in the template at the end of `references/styles.md`.
+- a style that is missing, as long as it fills in the template in `references/styles/_adding-a-style.md`.
 
 ## Licence
 

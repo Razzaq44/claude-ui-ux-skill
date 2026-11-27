@@ -12,7 +12,7 @@ Everything here is original writing, code, and design tokens by the repository a
 
 ## How outside work is used
 
-- **Reference sites** in `references/styles.md` and the gallery are links only. They are there so a designer can look at a real example of a style and learn from its principles (spacing, type, structure). Nothing from those sites is reproduced. Sites change, so a link may stop matching the style it was chosen for.
+- **Reference sites** in `references/styles/` and the gallery are links only. They are there so a designer can look at a real example of a style and learn from its principles (spacing, type, structure). Nothing from those sites is reproduced. Sites change, so a link may stop matching the style it was chosen for.
 - **Design movements and systems** such as the International Typographic Style, Bauhaus, Material Design, and brutalism are described as general ideas. The presets are my own interpretation, not official guidelines from any organisation.
 - **Standards**: the rules refer to the W3C Web Content Accessibility Guidelines (WCAG) 2.2 by success criterion number and a short paraphrase. The full text is at https://www.w3.org/TR/WCAG22/.
 - **Fonts** named in the presets and loaded by `assets/gallery.html` come from Google Fonts at view time and are distributed under their own open licences (SIL Open Font License or Apache 2.0, depending on the family). No font files are stored in this repository.

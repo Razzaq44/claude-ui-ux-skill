@@ -46,6 +46,21 @@ Verification status (checked November 2026):
 - [WRO09] V. Wroblewski, L. (2009). Inline validation in web forms. A List Apart. Study with Etre, 22 participants; percentages reported by secondary sources.
 - [WRO11] K. Wroblewski, L. (2011). Mobile First. A Book Apart.
 
+## Style preset sources
+
+Keys used in `styles.md` and `styles/*.md`. These are web articles and public pages, not peer-reviewed work, and were not all checked line by line.
+
+- [BAU] Bauhaus Dessau Foundation; Design Shack, "What is Bauhaus graphic design".
+- [IYE00] Iyengar, S. S., & Lepper, M. R. (2000). When choice is demotivating. Journal of Personality and Social Psychology, 79(6).
+- [LIN] UX Collective (Bootcamp), "The rise of Linear style design"; Anthony Hobday, "A critique of the Linear website" (2023).
+- [MA] MUJI, "The art of simple design"; Utsubo, "Japanese web design: style, aesthetics and examples".
+- [SCH10] Scheibehenne, B., Greifeneder, R., & Todd, P. M. (2010). Can there ever be too many options? A meta-analytic review of choice overload. Journal of Consumer Research, 37(3).
+- [KEL08] Kellert, S. R., Heerwagen, J., & Mador, M. (2008). Biophilic Design. Wiley.
+- [NEU] Built In, LogRocket, BOIA articles on neumorphism accessibility (low non-text contrast).
+- [NNG-BRUT] Nielsen Norman Group. Neobrutalism; Brutalism and antidesign.
+- [NNG-GLASS] Nielsen Norman Group. Glassmorphism.
+- [SWISS] Swiss National Library, "The International Style 1950-1970"; Wikipedia, International Typographic Style.
+
 ## Removed
 
 - [NNG-SIZE] Nielsen Norman Group font size guideline: the page could not be found (404). The 16px body minimum is now tagged CONV (browser default).
