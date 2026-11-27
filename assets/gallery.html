@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Design Style Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Playfair+Display:wght@500;700&family=Lora:wght@500;700&family=Nunito+Sans:wght@400;700&family=Fraunces:opsz,wght,SOFT@9..144,700..900,100&family=Space+Grotesk:wght@500;700&family=Nunito:wght@500;800&family=Plus+Jakarta+Sans:wght@500;800&family=Jost:wght@400;700&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{--bg:#f5f5f3;--surface:#ffffff;--fg:#22252a;--muted:#5a5f68;--line:#d6d8dc;--focus:#22252a;--font:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--surface:#202225;--fg:#e6e7e9;--muted:#a6abb3;--line:#36393e;--focus:#e6e7e9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17181a;--surface:#202225;--fg:#e6e7e9;--muted:#a6abb3;--line:#36393e;--focus:#e6e7e9;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--font);padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1120px;margin:0 auto;display:grid;gap:48px}
+.intro h1{font-size:32px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+.intro p{margin:0 0 8px;max-width:68ch;color:var(--muted)}
+.family>h2{font-size:20px;margin:0 0 4px}
+.family>p{margin:0 0 16px;color:var(--muted);max-width:68ch}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.pick-note{min-height:24px;font-weight:600}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.panel{min-width:0;background:var(--p-bg);color:var(--p-fg);font-family:var(--p-body);border-radius:var(--p-frame-r,0);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.panel .inner{padding:24px;display:grid;gap:20px;flex:1}
+.panel .label{font:600 13px/1.3 var(--font);color:var(--p-muted);margin:0}
+.panel h3{font-family:var(--p-head);font-weight:var(--p-head-w,700);font-size:var(--p-h-size,30px);line-height:1.15;margin:0;letter-spacing:var(--p-h-track,0)}
+.panel .lead{margin:0;color:var(--p-fg);font-size:16px;line-height:1.55}
+.card{background:var(--p-surface);border:var(--p-bw) solid var(--p-line);border-radius:var(--p-r-m);box-shadow:var(--p-shadow);padding:16px;display:grid;gap:6px}
+.card h4{font-family:var(--p-head);font-weight:var(--p-head-w,700);font-size:19px;line-height:1.3;margin:0}
+.card .meta{font-size:14px;color:var(--p-muted);margin:0}
+.tag{justify-self:start;font-size:14px;padding:2px 10px;border-radius:var(--p-r-s);background:var(--p-tag-bg);color:var(--p-tag-fg);border:var(--p-tag-bw,0) solid var(--p-line)}
+.field{display:grid;gap:6px}
+.field label{font-size:14px;font-weight:600}
+.field input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;background:var(--p-field);color:var(--p-fg);border:var(--p-bw) solid var(--p-field-line);border-radius:var(--p-r-s);width:100%;box-sizing:border-box}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 18px;border-radius:var(--p-r-m);cursor:pointer;border:var(--p-bw) solid transparent;box-shadow:var(--p-btn-shadow,none)}
+.btn.primary{background:var(--p-accent);color:var(--p-on-accent);border-color:var(--p-btn-line,var(--p-accent))}
+.btn.secondary{background:transparent;color:var(--p-fg);border-color:var(--p-field-line)}
+.btn:active{transform:var(--p-press,none);box-shadow:none}
+.status{margin:0;font-size:14px;padding:10px 12px;border-radius:var(--p-r-s);background:var(--p-ok-bg);color:var(--p-ok-fg)}
+.status strong{font-weight:700}
+.spec{margin:0;padding:16px 24px;border-top:1px solid var(--line);background:var(--surface);color:var(--fg);font:14px/1.5 var(--font);display:grid;gap:4px}
+.spec dt{font-weight:600}
+.spec dd{margin:0 0 6px;color:var(--muted)}
+.spec dd a{color:var(--fg)}
+.spec .choose{justify-self:start;margin-top:6px;font:600 15px var(--font);min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--fg);background:var(--surface);color:var(--fg);cursor:pointer}
+.spec .choose[aria-pressed="true"]{background:var(--fg);color:var(--surface)}
+
+.s-minimal{--p-bg:#fafafa;--p-surface:#fafafa;--p-fg:#26292e;--p-muted:#555a62;--p-line:#cfd2d6;--p-field:#fff;--p-field-line:#868b93;--p-accent:#0040d9;--p-on-accent:#fff;--p-tag-bg:#eceef1;--p-tag-fg:#26292e;--p-ok-bg:#eceef1;--p-ok-fg:#26292e;--p-head:'Inter',system-ui,sans-serif;--p-body:'Inter',system-ui,sans-serif;--p-head-w:800;--p-h-size:34px;--p-h-track:-0.02em;--p-r-s:2px;--p-r-m:4px;--p-bw:1px;--p-shadow:none}
+.s-minimal .card{border-width:0;border-top:1px solid var(--p-line);border-radius:0;padding:12px 0 0}
+
+.s-corporate{--p-bg:#f2f4f7;--p-surface:#ffffff;--p-fg:#1d2733;--p-muted:#4f5b69;--p-line:#d4dae2;--p-field:#fff;--p-field-line:#7d8899;--p-accent:#0b5cad;--p-on-accent:#fff;--p-tag-bg:#e3edf8;--p-tag-fg:#0b3f78;--p-ok-bg:#e4f3ea;--p-ok-fg:#1b5a35;--p-head:'IBM Plex Sans',system-ui,sans-serif;--p-body:'IBM Plex Sans',system-ui,sans-serif;--p-head-w:600;--p-h-size:26px;--p-r-s:4px;--p-r-m:8px;--p-bw:1px;--p-shadow:0 1px 2px rgba(16,24,40,.12),0 1px 3px rgba(16,24,40,.08)}
+
+.s-editorial{--p-bg:#faf6ee;--p-surface:#faf6ee;--p-fg:#2a2420;--p-muted:#5c524a;--p-line:#2a2420;--p-field:#fffdf8;--p-field-line:#83776c;--p-accent:#8c1c1c;--p-on-accent:#fff;--p-tag-bg:transparent;--p-tag-fg:#8c1c1c;--p-ok-bg:#efe8da;--p-ok-fg:#2a2420;--p-head:'Source Serif 4',Georgia,serif;--p-body:'Source Serif 4',Georgia,serif;--p-head-w:700;--p-h-size:36px;--p-r-s:0;--p-r-m:0;--p-bw:1px;--p-shadow:none}
+.s-editorial .card{border-width:1px 0 0;padding:12px 0 0}
+.s-editorial .tag{padding:0;font-style:italic}
+.s-editorial .lead::first-letter{font-size:3.1em;float:left;line-height:.9;padding:4px 6px 0 0;font-weight:700;color:var(--p-accent)}
+
+.s-elegant{--p-bg:#1b1a18;--p-surface:#1b1a18;--p-fg:#ebe5d8;--p-muted:#b9b1a2;--p-line:#8a7a57;--p-field:#232220;--p-field-line:#9b8e74;--p-accent:#c9a65f;--p-on-accent:#1b1a18;--p-tag-bg:transparent;--p-tag-fg:#d8bd84;--p-tag-bw:1px;--p-ok-bg:#2a2824;--p-ok-fg:#ebe5d8;--p-head:'Playfair Display',Didot,Georgia,serif;--p-body:'Source Serif 4',Georgia,serif;--p-head-w:500;--p-h-size:36px;--p-r-s:0;--p-r-m:0;--p-bw:1px;--p-shadow:none}
+.s-elegant .inner{margin:12px;border:1px solid var(--p-line);text-align:left}
+.s-elegant .tag{letter-spacing:.12em;font-variant:small-caps}
+
+.s-organic{--p-bg:#f3eee2;--p-surface:#e7dfcb;--p-fg:#2e3226;--p-muted:#545a48;--p-line:#e7dfcb;--p-field:#fbf8f1;--p-field-line:#8a8572;--p-accent:#4b6636;--p-on-accent:#fff;--p-tag-bg:#f3eee2;--p-tag-fg:#7a3a1e;--p-ok-bg:#dfe7d2;--p-ok-fg:#2e4421;--p-head:'Lora',Georgia,serif;--p-body:'Nunito Sans',system-ui,sans-serif;--p-head-w:700;--p-h-size:32px;--p-r-s:8px;--p-r-m:16px;--p-frame-r:24px;--p-bw:0;--p-shadow:none}
+.s-organic .field input,.s-organic .btn.secondary{border-width:1px}
+
+.s-retro{--p-bg:#f5ead2;--p-surface:#fbf3e1;--p-fg:#3a2414;--p-muted:#62452e;--p-line:#3a2414;--p-field:#fffaf0;--p-field-line:#3a2414;--p-accent:#e2a72e;--p-on-accent:#3a2414;--p-btn-line:#3a2414;--p-tag-bg:#a3461a;--p-tag-fg:#fff8ec;--p-ok-bg:#e7efcf;--p-ok-fg:#3b4a17;--p-head:'Fraunces',Georgia,serif;--p-body:'Nunito Sans',system-ui,sans-serif;--p-head-w:900;--p-h-size:36px;--p-r-s:10px;--p-r-m:12px;--p-bw:2px;--p-shadow:3px 3px 0 #3a2414;--p-btn-shadow:3px 3px 0 #3a2414;--p-press:translate(3px,3px)}
+.s-retro h3,.s-retro .card h4{font-variation-settings:"SOFT" 100}
+.s-retro .inner{background:linear-gradient(#c75b26 0 8px,#e2a72e 8px 16px,#4f6b2e 16px 24px,transparent 24px) top/100% 24px no-repeat;padding-top:48px}
+
+.s-brutal{--p-bg:#fffcf2;--p-surface:#ffffff;--p-fg:#111111;--p-muted:#3d3d3d;--p-line:#111111;--p-field:#fff;--p-field-line:#111111;--p-accent:#ffd23f;--p-on-accent:#111111;--p-btn-line:#111111;--p-tag-bg:#ff90e8;--p-tag-fg:#111111;--p-tag-bw:2px;--p-ok-bg:#b8f2c9;--p-ok-fg:#111111;--p-head:'Space Grotesk',system-ui,sans-serif;--p-body:'Space Grotesk',system-ui,sans-serif;--p-head-w:700;--p-h-size:38px;--p-h-track:-0.02em;--p-r-s:0;--p-r-m:0;--p-bw:3px;--p-shadow:5px 5px 0 #111111;--p-btn-shadow:4px 4px 0 #111111;--p-press:translate(4px,4px)}
+.s-brutal h3{background:var(--p-accent);justify-self:start;padding:2px 8px;border:3px solid #111}
+.s-brutal .status{border:2px solid #111}
+
+.s-playful{--p-bg:#fbf6ff;--p-surface:#ffffff;--p-fg:#2a2150;--p-muted:#554c78;--p-line:#e6dcf7;--p-field:#fff;--p-field-line:#8c80b0;--p-accent:#6a3dd1;--p-on-accent:#fff;--p-tag-bg:#ffe1b3;--p-tag-fg:#5a3200;--p-ok-bg:#d9f5e6;--p-ok-fg:#1d5a3c;--p-head:'Nunito',system-ui,sans-serif;--p-body:'Nunito',system-ui,sans-serif;--p-head-w:800;--p-h-size:34px;--p-r-s:999px;--p-r-m:20px;--p-frame-r:24px;--p-bw:2px;--p-shadow:0 6px 16px rgba(106,61,209,.12)}
+.s-playful .field input{border-radius:12px}
+.s-playful .btn{border-radius:12px}
+.s-playful .inner{background:radial-gradient(circle at 92% 8%,#ffb84d 0 22px,transparent 23px),radial-gradient(circle at 80% 18%,#7fd6b2 0 10px,transparent 11px)}
+
+.s-glass{--p-bg:#2a1648;--p-surface:rgba(255,255,255,.84);--p-fg:#1e1533;--p-muted:#463c5e;--p-line:rgba(255,255,255,.6);--p-field:#ffffff;--p-field-line:#6f6589;--p-accent:#b8165a;--p-on-accent:#fff;--p-tag-bg:#ffe27a;--p-tag-fg:#3a2a00;--p-ok-bg:#ffffff;--p-ok-fg:#1d5a3c;--p-head:'Plus Jakarta Sans','Inter',system-ui,sans-serif;--p-body:'Plus Jakarta Sans','Inter',system-ui,sans-serif;--p-head-w:800;--p-h-size:30px;--p-r-s:12px;--p-r-m:20px;--p-frame-r:28px;--p-bw:1px;--p-shadow:none}
+.s-glass{background:radial-gradient(60% 45% at 15% 20%,#ff7ac6 0,transparent 70%),radial-gradient(50% 40% at 85% 30%,#5ad1ff 0,transparent 70%),radial-gradient(45% 35% at 70% 85%,#ffd84d 0,transparent 70%),radial-gradient(55% 45% at 20% 90%,#8b5cf6 0,transparent 70%),#2a1648}
+.s-glass .inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px}
+.s-glass .tile{background:var(--p-surface);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--p-line);border-radius:var(--p-r-m);padding:16px;display:grid;gap:10px;align-content:start;min-width:0;color:var(--p-fg)}
+.s-glass .wide{grid-column:1/-1}
+.s-glass .card{background:transparent;border:0;padding:0;box-shadow:none}
+.s-glass .stat{font:800 40px/1 var(--p-head);margin:0}
+.s-glass .btn.secondary{background:#fff}
+@media (max-width:420px){.s-glass .inner{grid-template-columns:1fr}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.s-glass .tile{background:#ece8f2}}
+@media (prefers-reduced-transparency:reduce){.s-glass .tile{background:#ece8f2;backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+.s-dark{--p-bg:#0e0f12;--p-surface:#16181d;--p-fg:#d8dbe1;--p-muted:#9ba1ac;--p-line:rgba(255,255,255,.1);--p-field:#121418;--p-field-line:#6b717c;--p-accent:#5e6ad2;--p-on-accent:#fff;--p-tag-bg:#22252c;--p-tag-fg:#c9ccd3;--p-tag-bw:1px;--p-ok-bg:#15241b;--p-ok-fg:#93d6ab;--p-head:'Inter',system-ui,sans-serif;--p-body:'Inter',system-ui,sans-serif;--p-head-w:600;--p-h-size:30px;--p-h-track:-0.02em;--p-r-s:6px;--p-r-m:8px;--p-frame-r:12px;--p-bw:1px;--p-shadow:none}
+.s-dark .btn.secondary{background:#16181d}
+.s-dark .tag,.s-dark kbd{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace}
+.s-dark kbd{font-size:14px;padding:2px 8px;border:1px solid var(--p-field-line);border-radius:6px;color:var(--p-muted);align-self:center}
+
+.s-japan{--p-bg:#efede8;--p-surface:#efede8;--p-fg:#2e2b27;--p-muted:#5b564e;--p-line:#c8c2b7;--p-field:#f8f6f2;--p-field-line:#8a8377;--p-accent:#2e4a62;--p-on-accent:#fff;--p-tag-bg:transparent;--p-tag-fg:#5b564e;--p-ok-bg:#e4e1da;--p-ok-fg:#2e2b27;--p-head:'Shippori Mincho',Georgia,serif;--p-body:'Zen Kaku Gothic New',system-ui,sans-serif;--p-head-w:500;--p-h-size:32px;--p-r-s:2px;--p-r-m:2px;--p-bw:1px;--p-shadow:none}
+.s-japan .inner{padding:40px 32px 40px 64px;gap:28px;position:relative}
+.s-japan .vlabel{position:absolute;left:22px;top:40px;writing-mode:vertical-rl;font:500 14px var(--p-head);letter-spacing:.3em;color:var(--p-muted);margin:0}
+.s-japan .card{border-width:1px 0 0;border-radius:0;padding:16px 0 0}
+.s-japan .tag{padding:0}
+
+.s-bauhaus{--p-bg:#f6f4ee;--p-surface:#ffffff;--p-fg:#2a2a2a;--p-muted:#4a4a4a;--p-line:#2a2a2a;--p-field:#fff;--p-field-line:#2a2a2a;--p-accent:#1d4fa0;--p-on-accent:#fff;--p-btn-line:#2a2a2a;--p-tag-bg:#f6c218;--p-tag-fg:#1a1a1a;--p-tag-bw:2px;--p-ok-bg:#fff;--p-ok-fg:#2a2a2a;--p-head:'Jost',Futura,system-ui,sans-serif;--p-body:'Jost',Futura,system-ui,sans-serif;--p-head-w:700;--p-h-size:36px;--p-r-s:0;--p-r-m:0;--p-bw:2px;--p-shadow:none}
+.s-bauhaus .inner{position:relative}
+.s-bauhaus .shapes{position:absolute;top:20px;right:20px;display:flex;gap:8px;align-items:flex-end}
+.s-bauhaus .shapes span{display:block;width:28px;height:28px}
+.s-bauhaus .shapes .c{background:#d62828;border-radius:50%}
+.s-bauhaus .shapes .s{background:#1d4fa0}
+.s-bauhaus .shapes .t{background:#f6c218;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.s-bauhaus .status{border:2px solid #2a2a2a}
+
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head><body>
+<main>
+<header class="intro">
+<h1>Design Style Gallery</h1>
+<p>Twelve styles from the <code>ui-ux-rules</code> skill, each rendering the same components: a title, a paragraph, a post card, a form field, two buttons, and a status message. Compare them, then pick one as the design foundation for your project.</p>
+<p class="pick-note" id="pick-note" role="status" aria-live="polite"></p>
+</header>
+
+<section class="family" aria-labelledby="f1">
+<h2 id="f1">Clean and functional</h2>
+<p>Content leads, structure is clear, almost no decoration.</p>
+<div class="pair">
+<article class="panel s-minimal" aria-label="Modern Minimal">
+<div class="inner">
+<p class="label">Modern Minimal</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e1">Email address</label><input id="e1" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Swiss / International Typographic Style, 1950s-70s</dd><dt>Fits</dt><dd>Portfolios, documentation, product pages</dd><dt>Traits</dt><dd>Grotesque sans, flush left, one accent, 2-6px radius, no shadows</dd><dt>References</dt><dd><a href="https://www.nb.admin.ch/snl/en/home/publications-research/dossiers/swiss-poster/international-style.html" target="_blank" rel="noopener">Swiss National Library</a>, <a href="https://www.siteinspire.com" target="_blank" rel="noopener">siteinspire.com</a></dd><button class="choose" type="button" data-style="Modern Minimal" aria-pressed="false">Choose this style</button></dl>
+</article>
+
+<article class="panel s-corporate" aria-label="Corporate Functional">
+<div class="inner">
+<p class="label">Corporate Functional</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e2">Email address</label><input id="e2" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Material Design, enterprise design systems (Carbon, Fluent)</dd><dt>Fits</dt><dd>Dashboards, admin panels, SaaS, internal apps</dd><dt>Traits</dt><dd>Functional sans, cards with meaningful elevation, 4-8px radius, full status colors</dd><dt>References</dt><dd><a href="https://carbondesignsystem.com" target="_blank" rel="noopener">IBM Carbon</a>, <a href="https://m3.material.io" target="_blank" rel="noopener">Material 3</a></dd><button class="choose" type="button" data-style="Corporate Functional" aria-pressed="false">Choose this style</button></dl>
+</article>
+<article class="panel s-dark" aria-label="Dark Precision">
+<div class="inner">
+<p class="label">Dark Precision</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e10">Email address</label><input id="e10" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button><kbd>⌘ K</kbd></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Developer-tool product design in the vein of Linear, Vercel, Raycast</dd><dt>Fits</dt><dd>Developer tools, technical SaaS, AI and infrastructure products</dd><dt>Traits</dt><dd>Dark canvas, hairline borders, one indigo accent, keyboard shortcut chips, 6-12px radius</dd><dt>References</dt><dd><a href="https://linear.app" target="_blank" rel="noopener">linear.app</a>, <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a></dd><button class="choose" type="button" data-style="Dark Precision" aria-pressed="false">Choose this style</button></dl>
+</article>
+</div>
+</section>
+
+<section class="family" aria-labelledby="f2">
+<h2 id="f2">Typographic and formal</h2>
+<p>Type is the star, inspired by print.</p>
+<div class="pair">
+<article class="panel s-editorial" aria-label="Editorial">
+<div class="inner">
+<p class="label">Editorial</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e3">Email address</label><input id="e3" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Magazine and book typography (Bringhurst)</dd><dt>Fits</dt><dd>Blogs, long reads, newsletters, research sites</dd><dt>Traits</dt><dd>Serif, horizontal rules, drop cap, square corners, no shadows</dd><dt>References</dt><dd><a href="https://www.kinfolk.com" target="_blank" rel="noopener">kinfolk.com</a>, <a href="https://www.siteinspire.com" target="_blank" rel="noopener">siteinspire.com</a></dd><button class="choose" type="button" data-style="Editorial" aria-pressed="false">Choose this style</button></dl>
+</article>
+
+<article class="panel s-elegant" aria-label="Elegant">
+<div class="inner">
+<p class="label">Elegant</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e4">Email address</label><input id="e4" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Luxury print, Didone type, Art Deco</dd><dt>Fits</dt><dd>Premium brands, hotels, galleries, weddings</dd><dt>Traits</dt><dd>High-contrast serif, thin-line frame, gold accent, generous empty space</dd><dt>References</dt><dd><a href="https://www.hermes.com" target="_blank" rel="noopener">hermes.com</a>, <a href="https://www.aesop.com" target="_blank" rel="noopener">aesop.com</a></dd><button class="choose" type="button" data-style="Elegant" aria-pressed="false">Choose this style</button></dl>
+</article>
+</div>
+</section>
+
+<section class="family" aria-labelledby="f3">
+<h2 id="f3">Warm and natural</h2>
+<p>Soft, familiar, and handmade.</p>
+<div class="pair">
+<article class="panel s-organic" aria-label="Organic">
+<div class="inner">
+<p class="label">Organic</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e5">Email address</label><input id="e5" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Biophilic design, the preference for curved shapes</dd><dt>Fits</dt><dd>Wellness, food, sustainability, families</dd><dt>Traits</dt><dd>Earth tones, 8-24px radius, soft fills as separators, almost no lines</dd><dt>References</dt><dd><a href="https://land-book.com" target="_blank" rel="noopener">land-book.com</a></dd><button class="choose" type="button" data-style="Organic" aria-pressed="false">Choose this style</button></dl>
+</article>
+
+<article class="panel s-retro" aria-label="Retro">
+<div class="inner">
+<p class="label">Retro</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e6">Email address</label><input id="e6" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Print and packaging graphics of the 1970s-80s</dd><dt>Fits</dt><dd>Cafes, music, creative studios, hobby communities</dd><dt>Traits</dt><dd>Rounded display type, warm palette, 2px lines, hard shadows on buttons</dd><dt>References</dt><dd><a href="https://land-book.com" target="_blank" rel="noopener">land-book.com</a>, <a href="https://dribbble.com/search/retro-website" target="_blank" rel="noopener">dribbble.com (search “retro”)</a></dd><button class="choose" type="button" data-style="Retro" aria-pressed="false">Choose this style</button></dl>
+</article>
+<article class="panel s-japan" aria-label="Japanese Calm">
+<div class="inner">
+<p class="vlabel" aria-hidden="true">Notes</p>
+<p class="label">Japanese Calm</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e11">Email address</label><input id="e11" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>The concepts of ma (meaningful empty space) and wabi-sabi, MUJI product design</dd><dt>Fits</dt><dd>Craft brands, tea, ceramics, architecture studios, lifestyle journals</dd><dt>Traits</dt><dd>Generous empty space, fine lines, Mincho type, ink and paper colors, almost square corners</dd><dt>References</dt><dd><a href="https://uk.muji.eu/pages/muji-stories/the-art-of-simple-design.html" target="_blank" rel="noopener">MUJI: The art of simple design</a></dd><button class="choose" type="button" data-style="Japanese Calm" aria-pressed="false">Choose this style</button></dl>
+</article>
+</div>
+</section>
+
+<section class="family" aria-labelledby="f4">
+<h2 id="f4">Bold and expressive</h2>
+<p>Full of energy, memorable, strong personality.</p>
+<div class="pair">
+<article class="panel s-brutal" aria-label="Neo-Brutalist">
+<div class="inner">
+<p class="label">Neo-Brutalist</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e7">Email address</label><input id="e7" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Web brutalism and anti-design</dd><dt>Fits</dt><dd>Creative portfolios, indie products, events</dd><dt>Traits</dt><dd>3px outlines, bright color blocks, hard shadows without blur, square corners</dd><dt>References</dt><dd><a href="https://brutalistwebsites.com" target="_blank" rel="noopener">brutalistwebsites.com</a>, <a href="https://www.nngroup.com/articles/neobrutalism/" target="_blank" rel="noopener">NN/g: Neobrutalism</a></dd><button class="choose" type="button" data-style="Neo-Brutalist" aria-pressed="false">Choose this style</button></dl>
+</article>
+
+<article class="panel s-playful" aria-label="Playful">
+<div class="inner">
+<p class="label">Playful</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e8">Email address</label><input id="e8" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Memphis Group (1980s), claymorphism</dd><dt>Fits</dt><dd>Children, education, games, consumer apps</dd><dt>Traits</dt><dd>Rounded sans, 12-20px radius, cheerful colors with fixed roles, geometric motifs</dd><dt>References</dt><dd><a href="https://www.duolingo.com" target="_blank" rel="noopener">duolingo.com</a>, <a href="https://land-book.com" target="_blank" rel="noopener">land-book.com</a></dd><button class="choose" type="button" data-style="Playful" aria-pressed="false">Choose this style</button></dl>
+</article>
+
+<article class="panel s-glass" aria-label="Expressive Glass">
+<div class="inner">
+<div class="tile wide"><p class="label">Expressive Glass</p><h3>Dev Notes</h3><p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p></div>
+<div class="tile"><div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div></div>
+<div class="tile"><h4 style="margin:0;font:800 19px/1.3 var(--p-head)">Topics</h4><div class="actions" style="gap:8px"><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Accessibility</span></div></div>
+<div class="tile wide"><div class="field"><label for="e9">Email address</label><input id="e9" type="email" placeholder="name@example.com"></div><div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div></div>
+<p class="status tile wide"><span><strong>Saved.</strong> Your settings have been updated.</span></p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>Glassmorphism and bento layout over a full-bleed illustration</dd><dt>Fits</dt><dd>Creative portfolios, media and music, communities, personal dashboards</dd><dt>Traits</dt><dd>Dense glass panels (opacity ≥ 0.8), 12-28px radius, bento tiles, your own illustration as the background. The background in this sample is only a stand-in for an illustration</dd><dt>References</dt><dd><a href="https://developer.apple.com/design/human-interface-guidelines/materials" target="_blank" rel="noopener">Apple HIG: Materials</a>, <a href="https://www.nngroup.com/articles/glassmorphism/" target="_blank" rel="noopener">NN/g: Glassmorphism</a></dd><button class="choose" type="button" data-style="Expressive Glass" aria-pressed="false">Choose this style</button></dl>
+</article>
+<article class="panel s-bauhaus" aria-label="Bauhaus Geometric">
+<div class="inner">
+<div class="shapes" aria-hidden="true"><span class="c"></span><span class="s"></span><span class="t"></span></div>
+<p class="label">Bauhaus Geometric</p>
+<h3>Dev Notes</h3>
+<p class="lead">Short posts about CSS, JavaScript, and accessibility from day-to-day work.</p>
+<div class="card"><h4>When to use Grid and when to use Flexbox</h4><p class="meta">18 November 2026 · 4 min read</p><span class="tag">CSS</span></div>
+<div class="field"><label for="e12">Email address</label><input id="e12" type="email" placeholder="name@example.com"></div>
+<div class="actions"><button class="btn primary" type="button">Subscribe</button><button class="btn secondary" type="button">View archive</button></div>
+<p class="status"><strong>Saved.</strong> Your settings have been updated.</p>
+</div>
+<dl class="spec"><dt>Roots</dt><dd>The Bauhaus school, 1919-1933: form follows function</dd><dt>Fits</dt><dd>Design studios, museums, cultural events, education, campaign posters</dd><dt>Traits</dt><dd>Red, yellow, and blue as flat blocks, circle-square-triangle, geometric type, no shadows</dd><dt>References</dt><dd><a href="https://www.bauhaus-dessau.de" target="_blank" rel="noopener">bauhaus-dessau.de</a>, <a href="https://designshack.net/articles/trends/bauhaus-graphic-design/" target="_blank" rel="noopener">Design Shack: Bauhaus</a></dd><button class="choose" type="button" data-style="Bauhaus Geometric" aria-pressed="false">Choose this style</button></dl>
+</article>
+</div>
+</section>
+</main>
+<script>
+const note = document.getElementById('pick-note');
+document.querySelectorAll('.choose').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.choose').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Choose this style'; });
+    btn.setAttribute('aria-pressed', 'true');
+    btn.textContent = 'Chosen';
+    note.textContent = 'Choice: ' + btn.dataset.style + '. Tell your assistant, so it is recorded in DESIGN.md.';
+  });
+});
+</script>
+
+</body></html>
