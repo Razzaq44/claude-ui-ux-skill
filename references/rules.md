@@ -1,0 +1,204 @@
+# ui-ux-rules: full rules with reasons
+
+Every rule is MANDATORY. A rule may be broken only when the user explicitly asks, and the deviation must be stated in one line. Where the project already has a design system, follow it, and still apply every rule it does not contradict.
+
+## How to read a rule
+
+Each rule has a **Why** line with its reason and an evidence tag. Keys in brackets point to the References section.
+
+| Tag | Meaning | Strength |
+|---|---|---|
+| STD | Published standard (WCAG 2.2) | Required for accessibility conformance |
+| EMP | Controlled experiment or peer-reviewed study | Strong, within the study's limits |
+| THEORY | Established theory from psychology or design | Strong as a reason, needs judgement to apply |
+| PRA | Practitioner research (NN/g, Baymard usability testing) | Medium |
+| CONV | Convention with no direct evidence, kept for consistency | Weak: yields to the project's own style |
+
+## Rule zero: every decision has a reason
+
+- Z-01 Any design decision not covered below (a color, a border, a font, an animation, an icon, a layout choice) must be written down with one line of reason and an evidence tag before or while it is built. "It looks good" or "it is common" is not a reason.
+  Why: decisions without stated purpose are how decoration drifts into noise; making the reason explicit turns taste into something reviewable (Nielsen heuristic 8, aesthetic and minimalist design [NIE94]). THEORY.
+- Z-02 When evidence is weak or mixed, say so and tag it CONV. Never present a convention as a law.
+  Why: overstated rules (for example "menus must have 7 items" from Miller) mislead later decisions [COW01]. THEORY.
+
+## Meaning: every mark must earn its place
+
+- M-01 Every visual device (border, background fill, shadow, radius, divider, color, icon, badge, number marker, animation) must answer one question: what does it tell the user? If the answer is "nothing", remove it.
+  Why: ink that carries no information competes with ink that does (data-ink ratio [TUF83]); visible elements act as signifiers, so a meaningless one signals an affordance or state that does not exist [NOR13]. THEORY.
+  Exception: a device listed in the Preferences section is allowed as a stated preference, even when it carries no information. Removing every soft detail is not the goal; misleading or noisy detail is.
+- M-02 Use containers (cards, boxes, fills) only where the content needs to be grouped and proximity alone is not enough.
+  Why: a shared enclosed region is a strong grouping cue (common region [PAL92]); applied to everything it stops grouping anything (Gestalt proximity and similarity [WER23]). THEORY.
+- M-03 Emphasis is scarce. The accent color, bold weight, and any badge are used only where something genuinely differs from its neighbours.
+  Why: an item stands out because it is different from its surroundings (isolation effect [VRE33]); preattentive features like color pop out only when few items carry them [TRE80]. EMP.
+- M-04 Icons appear with a text label unless the icon is universally known (search, close, menu) and also has an accessible name.
+  Why: labelled icons are recognised more accurately than icons alone [WIE99]; most icons are ambiguous without text [NNG-ICON]. EMP.
+- M-05 Images and illustrations show the real subject (the product, the person, the data). Stock or generic illustrations with no link to the content are not used.
+  Why: decoration unrelated to the message lowers credibility and adds load without adding meaning [FOG03, SWE88]. EMP.
+- M-06 Exactly one deliberate visual decision gives the page its character (a type pairing, a treatment of the title, one signature element), written down with the reason it fits this subject. Everything else stays quiet.
+  Why: people judge attractive interfaces as more usable (aesthetic-usability effect [KUR95]), and one distinctive element is remembered because it is isolated [VRE33]; many competing features cancel each other. EMP.
+- M-07 Distinctiveness test: before building, write three concrete details that would only appear on this product's pages, drawn from its subject (its real units, terms, objects, workflows, data, or materials), and use them in the design as content or structure, not decoration. If the three details would fit any other product in the same style, the design is generic and must be revised.
+  Why: rules that remove decoration can still produce a correct but anonymous page ("safe slop"); identity comes from the subject's own vocabulary, which a template cannot supply. Recognisable, specific elements are remembered better than generic ones (isolation effect [VRE33]). THEORY.
+- M-08 Copy, labels, sample data, and examples come from the real subject. Generic marketing sentences ("Build something amazing", "The platform for teams", "Lorem ipsum") are not allowed, even as placeholders; use a labelled honest placeholder instead ("[Deskripsi produk dari pemilik]").
+  Why: words are part of the design; generic copy makes any layout read as a template, and vague claims lower credibility [FOG03]; heuristic 2 asks for the user's real-world language [NIE94]. EMP.
+- M-09 Signature log: before choosing the M-06 decision, read `references/signatures-log.md`. Do not reuse a signature already logged for the same style in another project unless the user asks. After the user accepts the design, append one line: date, project, style, signature.
+  Why: a preset applied the same way everywhere becomes a new template; tracking signatures keeps each project's identity its own (S-03 consistency applies within a project, not across projects). CONV.
+
+## Style selection and consistency (do this first)
+
+- S-01 Before any UI work, look for `DESIGN.md` at the project root. If it names a style, use it and do not ask again. If the project already has a design system, record it in `DESIGN.md` as "existing" and follow it. Otherwise, ask the user to choose one style from `references/styles.md` before writing any code.
+  Before asking, give the user the visual gallery so they choose by looking, not by name: `assets/gallery.html` in this skill folder (all twelve styles rendering the same components). If they cannot open it, describe each style with its "Fits" line instead.
+  Ask in two steps so each question has at most four options. First the family: Clean and functional, Typographic and formal, Warm and natural, Bold and expressive. Then one of the styles in that family (two or three), each with its one-line "Fits" description. Use the AskUserQuestion tool when it is available; otherwise ask in chat and wait for the answer.
+  Why: a shared, explicit visual language is what makes consistency possible (heuristic 4 [NIE94]); choosing once removes the drift that comes from deciding style per screen. THEORY.
+- S-02 After the choice, write `DESIGN.md` at the project root: the chosen style, its roots, and the concrete tokens built from the preset (font stacks, color tokens with measured contrast in each theme, radius scale, border, shadow levels, spacing scale, motion durations, the M-06 signature choice). Every later screen reads this file first.
+  Why: tokens defined once and reused enforce consistency (V-07, WCAG 3.2.4 [WCAG]). STD.
+- S-03 Never mix styles. Every color, font, radius, border, shadow, and motion value in the code must come from `DESIGN.md`. A new value is allowed only if it is added to `DESIGN.md` first, with its reason, and fits the style's "Never" list.
+  Why: each additional unsystematic value is a new signal users must decode; consistency reduces learning cost [NIE94, SWE88]. THEORY.
+- S-04 The style never overrides a STD rule. If a style value fails contrast, target size, or focus visibility, change the value inside the style's logic (darker shade of the same hue, thicker border) and note it in `DESIGN.md`.
+  Why: accessibility conformance is a requirement, style is a choice [WCAG]. STD.
+- S-05 When the user gives a design reference (a URL, screenshot, or video), study it first, then report: the traits you observed (layout, type, color, radius, depth, motion, imagery), the closest style in `references/styles.md`, and which traits do not fit that style. Let the user confirm the mapping. Record the reference and the mapping in `DESIGN.md`. Never copy the reference's assets, code, illustrations, or brand marks; take principles only.
+  Why: grounding a choice in an observed reference makes the decision explicit and reviewable (Z-01); copying assets infringes the owner's rights. THEORY.
+- S-06 If a reference fits no existing style, propose a new style using the Style template in `references/styles.md`, within the catalog limits there. It is added only after the user agrees and a gallery panel for it passes contrast and 320px measurement. Until then, build with the closest existing style and list the differences as named deviations in `DESIGN.md`.
+  Why: a bounded catalog keeps choices fast (Hick-Hyman [HIC52, HYM53]) and every style accountable to the same STD rules [WCAG]. THEORY.
+
+## Preferences (default look, not laws)
+
+These are the owner's taste defaults. They apply unless the project's design system or the user says otherwise, and they never override a STD rule. Each is logged in the decisions list as a preference. When a style is chosen (S-01), its radius, border, and shadow values replace P-02 and P-03; P-01 still applies to body text.
+
+- P-01 Soft reading contrast: body text between 7:1 and 14:1, ideally 10:1 to 13:1. Headings may go higher. Never below the C-03 minimums.
+  Why: the floor is a standard [WCAG 1.4.6]; there is no evidence for an upper limit, so the band is an owner preference to avoid a harsh look. CONV (preference).
+- P-02 Soft corners: one small radius scale, 4px for small items (chips, inputs, tags), 8px for buttons and containers, 12px at most for large surfaces. Use the same radius for the same kind of element. Never fully pill-shaped on everything, never 0 everywhere.
+  Why: people tend to prefer curved contours over sharp angles [BAR06], and a consistent radius per element type keeps it a signal of kind rather than decoration (V-07 [NIE94]). EMP (curvature preference), CONV (the exact values).
+- P-03 Soft depth: at most one subtle shadow level, used only for elements that float above the page (menus, dialogs, sticky bars).
+  Why: elevation should mean "on top of" [M-01]; a single level keeps that meaning. CONV.
+
+## Before designing
+
+- U-01 State the screen's job and the one decision or action the user takes there. Build the hierarchy around it.
+  Why: every extra unit of information competes with the relevant ones (heuristic 8 [NIE94]); extraneous load reduces task performance (cognitive load theory [SWE88]). THEORY.
+- U-02 Reuse the project's existing components, tokens, and patterns before creating new ones.
+  Why: consistency lets users transfer what they learned (heuristic 4 [NIE94]; WCAG 3.2.3 and 3.2.4 consistent navigation and identification [WCAG]). STD.
+
+## Visual hierarchy and layout
+
+- V-01 One primary action per screen or section. Secondary actions are visually weaker.
+  Why: decision time rises with the number of equally weighted options (Hick-Hyman law [HIC52, HYM53]); a single salient target is found preattentively [TRE80]. EMP.
+- V-02 Importance is shown through size, weight, position, and then color. Never by color alone.
+  Why: about 8% of European men and 0.4% of women have a red-green color deficiency [BIR12]; WCAG 1.4.1 forbids color as the only cue [WCAG]. STD.
+- V-03 Spacing comes from one fixed scale (4 / 8 / 16 / 24 / 32 / 48 / 64 px).
+  Why: a closed scale keeps repeated relationships identical, which is what makes proximity readable [WER23]. The base of 8 is a convention from Material Design and common screen sizes [MAT]. CONV.
+- V-04 Related items sit closer to each other than to unrelated items; the gap between groups is visibly larger than the gap inside a group.
+  Why: proximity is the strongest Gestalt grouping cue [WER23]. THEORY.
+- V-05 Left-align body text, labels, and lists in left-to-right languages. Center only short headings or a single isolated action.
+  Why: a consistent left edge gives the eye a fixed return point; centered multi-line text forces a search for each line start [BRI04]. CONV.
+- V-06 Leave whitespace. Do not fill space because it is empty.
+  Why: whitespace is what makes groups and hierarchy visible (proximity [WER23]); filler adds load without information [SWE88]. THEORY.
+- V-07 The same kind of element looks and behaves the same everywhere.
+  Why: heuristic 4 consistency and standards [NIE94]; WCAG 3.2.4 consistent identification [WCAG]. STD.
+
+## Typography
+
+- T-01 At most 2 font families and one fixed type scale.
+  Why: each new face or size is a new signal the reader must decode; a scale makes hierarchy legible [BRI04]. CONV.
+- T-02 Body text at least 16px. Body line-height about 1.5; headings 1.2 to 1.3. Text must survive user overrides of line-height 1.5, paragraph spacing 2x, letter-spacing 0.12em, word-spacing 0.16em.
+  Why: WCAG 1.4.12 text spacing (AA) and 1.4.8 line spacing (AAA) [WCAG]. STD (spacing). The 16px minimum is the browser default size, kept as a CONV baseline.
+- T-03 Reading text runs about 45 to 75 characters per line (aim near 66). Do not go above 80.
+  Why: the 45-75 range is typographic tradition [BRI04]; WCAG 1.4.8 caps width at 80 [WCAG]. On screens, longer lines were often read faster and no reliable preference was found in one study [DYS01, SHA05], so the range is a comfort convention, not a speed optimum. STD (cap), CONV (range).
+- T-04 No all-caps for body text or labels longer than two words. Use sentence case.
+  Why: text in all capitals is read more slowly than lowercase because word shapes are lost [TIN63]. EMP.
+
+## Color
+
+- C-01 Palette: one neutral ramp, one accent, plus fixed semantic colors. Every color is a token defined once.
+  Why: a small palette keeps the accent rare enough to work (isolation effect [VRE33]); tokens enforce consistency (heuristic 4 [NIE94]). THEORY.
+- C-02 Semantic colors are fixed: red for error or destructive, green for success, amber for warning. They are never used decoratively, and always come with text or an icon.
+  Why: color meaning is learned convention and must stay stable to be reliable [NIE94 heuristic 4]; color alone fails users with color vision deficiency [BIR12, WCAG 1.4.1]. STD.
+- C-03 Text contrast: at least 4.5:1 for normal text and 3:1 for large text (AA). Body reading text should reach 7:1 (AAA). Non-text elements needed to understand the UI (input borders, icons, focus rings, chart lines) reach 3:1. Measure with a computed ratio, never estimate.
+  Why: WCAG 1.4.3 (AA), 1.4.6 (AAA), 1.4.11 non-text contrast [WCAG]. STD.
+- C-04 Default reading theme is dark text on a light background. Avoid pure #000 on pure #fff and pure #fff on pure #000; use off-black and off-white.
+  Why: dark-on-light text improves acuity and proofreading at all ages (positive polarity advantage [PIE14]). The claim that pure white on black causes halation for people with astigmatism is widely repeated but not experimentally confirmed, so softening the extremes is a CONV safeguard, not a measured gain. EMP (polarity), CONV (extremes).
+- C-05 The accent is one hue, used for the primary action and at most one other role (links or active state). Tags, chips, and secondary controls stay neutral.
+  Why: emphasis only works when scarce [VRE33, TRE80]. EMP.
+- C-06 Provide a dark theme from the same tokens, following `prefers-color-scheme`. Recheck C-03 in it: accents are usually lightened, so text placed on them must be rechecked.
+  Why: respecting the user's system preference is user control (heuristic 3 [NIE94]); C-03 applies in every theme the page ships. STD (contrast), THEORY (preference).
+- C-07 No decorative gradients, glows, glass blur, or uniform shadows unless M-01 names what they communicate.
+  Why: M-01 [TUF83, NOR13]. THEORY.
+
+## Accessibility
+
+- A-01 Everything works by keyboard. Focus order follows reading order. Focus is always visible and never hidden behind sticky elements.
+  Why: WCAG 2.1.1 keyboard, 2.4.3 focus order, 2.4.7 focus visible, 2.4.11 focus not obscured [WCAG]. STD.
+- A-02 Every control (button, nav link, chip, input, icon button, and any link in a list row, card, table, or navigation) is at least 44x44 CSS px. The absolute floor is 24x24 with 24px spacing. Only a link inside a sentence of running text is exempt; a link placed after the text of its row is still a control.
+  Why: WCAG 2.5.5 target size enhanced (AAA, 44) and 2.5.8 minimum (AA, 24) [WCAG]; Apple HIG uses 44pt [HIG]; smaller, farther targets take longer and are missed more often (Fitts's law [FIT54]). STD.
+- A-03 Every input has a visible label. A placeholder is never the label.
+  Why: WCAG 3.3.2 labels or instructions and 1.3.1 info and relationships [WCAG]; placeholders disappear on typing and strain memory [NNG-PH]. STD.
+- A-04 Meaningful images have descriptive `alt`; decorative ones have `alt=""`. Icon-only controls have an accessible name.
+  Why: WCAG 1.1.1 non-text content and 4.1.2 name, role, value [WCAG]. STD.
+- A-05 Use semantic HTML (`button`, `a`, `nav`, `main`, ordered headings) before ARIA. Status messages that appear without focus change use a live region.
+  Why: WCAG 1.3.1 and 4.1.3 status messages [WCAG]. STD.
+- A-06 Respect `prefers-reduced-motion`. Nothing flashes more than 3 times per second. Anything that moves on its own for more than 5 seconds can be paused.
+  Why: WCAG 2.3.1 three flashes, 2.3.3 animation from interactions, 2.2.2 pause, stop, hide [WCAG]. STD.
+- A-07 Content reflows at 320 CSS px wide with no horizontal scroll, and zoom is never blocked.
+  Why: WCAG 1.4.10 reflow and 1.4.4 resize text [WCAG]. STD.
+
+## Interaction and states
+
+- I-01 Every interactive element has distinct hover, focus, active, and disabled states.
+  Why: state changes are feedback that an action was registered (heuristic 1 visibility of system status [NIE94]; feedback [NOR13]). THEORY.
+- I-02 Respond to any action within 0.1 s. Over 1 s, show that work is happening. Over 10 s, show progress. Disable the trigger while it runs.
+  Why: response time limits of 0.1 / 1 / 10 s [NIE93]; productivity drops when system response exceeds about 400 ms [DOH82]; disabling prevents duplicate submissions (error prevention, heuristic 5 [NIE94]). EMP.
+- I-03 Every data view has empty, loading, and error states. Empty explains why and offers the next action. Error states what failed and how to fix it.
+  Why: heuristics 1 and 9 [NIE94]; WCAG 3.3.1 error identification and 3.3.3 error suggestion [WCAG]. STD.
+- I-04 Destructive actions need confirmation or undo. The confirm button names the action ("Delete invoice"), not "OK".
+  Why: easy reversal of actions [SHN16]; error prevention [NIE94 heuristic 5]; WCAG 3.3.4 for legal or financial data [WCAG]. STD.
+- I-05 Never clear what the user typed after an error, and do not ask for the same information twice.
+  Why: WCAG 3.3.7 redundant entry [WCAG]; heuristic 3 user control [NIE94]. STD.
+- I-06 Motion exists only to show a change of state or a spatial relationship, triggered by the user. Typical duration 100 to 300 ms. No endless loops.
+  Why: animation helps users follow change when it is brief and purposeful [NNG-ANIM]; looping motion competes for attention [A-06]. PRA (purpose), CONV (duration).
+
+## Forms
+
+- F-01 One column. Label above its input. Related fields grouped under a heading.
+  Why: top-aligned labels were completed fastest in eye-tracking tests [PEN06]; multi-column layouts cause fields to be skipped [BAY-FORM]. EMP.
+- F-02 Mark both required and optional fields explicitly, with text, not only an asterisk.
+  Why: users cannot infer which convention a form uses; explicit marking reduces errors [BAY-FORM]; WCAG 3.3.2 [WCAG]. PRA.
+- F-03 Validate a field after the user leaves it (on blur) and on submit, with a specific message next to the field. Do not validate while the user is still typing.
+  Why: inline validation after input raised success and lowered completion time, while validating during typing increased errors (Wroblewski and Etre, n=22, small sample [WRO09]). EMP (limited).
+- F-04 Use the correct input type and `autocomplete` value (`email`, `tel`, `name`, `new-password`).
+  Why: WCAG 1.3.5 identify input purpose [WCAG]; correct keyboards reduce typing errors on mobile [BAY-FORM]. STD.
+- F-05 The submit button names the outcome ("Create account"), not "Submit".
+  Why: match between system and real world (heuristic 2 [NIE94]); the label is the signifier of what will happen [NOR13]. THEORY.
+- F-06 Fields side by side in a row share one top edge and one height. Helper text goes below the whole row, or in a slot that every field in the row has. It never sits inside one field in a way that pushes that field's input out of line with its neighbours. Do not fix it by bottom-aligning the row (`align-items: flex-end`) when the fields have different heights.
+  Why: aligned edges are read as one group and give the eye a continuous line to scan (Gestalt continuity and alignment [WER23]); a single input shifted by its helper text looks like a different kind of field and breaks consistency (heuristic 4 [NIE94]). Found when a search field's helper text lifted it above its row neighbours. THEORY.
+
+## Navigation and information architecture
+
+- N-01 Each set of parallel choices (navigation, filter chips, tabs) contains only what the task needs. When a set grows beyond what can be scanned at a glance (about 7 items), group it under headings or collapse it.
+  Why: decision time grows logarithmically with the number of choices (Hick-Hyman [HIC52, HYM53]) and grouping supports scanning [WER23]. The number 7 is a CONV threshold only: Miller's 7 plus or minus 2 is about memory, not visible menus, and recent estimates put working memory nearer 4 chunks [MIL56, COW01]. THEORY (principle), CONV (number).
+- N-02 The user always knows where they are: active nav state, page title, breadcrumbs when the structure is deep.
+  Why: heuristic 1 visibility of system status [NIE94]; WCAG 2.4.2 page titled and 2.4.8 location [WCAG]. STD.
+- N-03 Follow conventions users already know (logo links home, magnifier means search, cart top right).
+  Why: users spend most of their time on other sites and expect yours to work the same way (Jakob's law [NIE00]). PRA.
+- N-04 Every link and button has a real destination or behavior. Unbuilt features are removed or labelled as not available.
+  Why: a control is a promise (signifier [NOR13]); broken promises lower credibility [FOG03]. EMP.
+
+## Copy
+
+- W-01 Use the user's words, plain language, active voice, sentence case.
+  Why: match between system and real world (heuristic 2 [NIE94]); sentence case supports T-04 [TIN63]. THEORY.
+- W-02 Buttons are verbs naming the result. One action keeps one name through the whole flow.
+  Why: heuristic 4 consistency [NIE94]; WCAG 3.2.4 consistent identification [WCAG]. STD.
+- W-03 Errors never blame the user and never show raw codes. They state the cause and the fix.
+  Why: heuristic 9 help users recognize, diagnose, and recover from errors [NIE94]; WCAG 3.3.3 [WCAG]. STD.
+- W-04 No invented metrics, testimonials, people, or claims. Placeholder content is labelled as placeholder. No decorative emoji in UI text.
+  Why: fabricated or unverifiable claims lower perceived credibility of the whole site [FOG03]; emoji used as decoration fails M-01 [TUF83]. EMP.
+
+## Responsive and performance
+
+- R-01 Design for the smallest screen first, then add for larger ones. Test at 320, 768, and 1280 px.
+  Why: WCAG 1.4.10 reflow at 320 [WCAG]; mobile-first forces prioritisation of essential content [WRO11]. STD.
+- R-02 Every image, video, and embed has dimensions or `aspect-ratio`. Lazy-load only below the fold.
+  Why: unreserved space causes layout shift that makes users mis-tap (Cumulative Layout Shift [CWV]). PRA.
+- R-03 No render-blocking third-party scripts.
+  Why: delayed first render violates the 1 s attention limit [NIE93] and Largest Contentful Paint targets [CWV]. EMP.
+
+Full citations: `references/sources.md`.

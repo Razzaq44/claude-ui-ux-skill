@@ -1,0 +1,51 @@
+# Sources for SKILL.md
+
+Keys used in the **Why** lines of SKILL.md.
+
+Verification status (checked November 2026):
+- **V** verified: bibliographic details or live page confirmed online.
+- **S** secondary: confirmed through citing sources or summaries, original text not read.
+- **K** known classic: standard citation, not re-checked online.
+
+- [BAR06] V. Bar, M., & Neta, M. (2006). Humans prefer curved visual objects. Psychological Science, 17(8), 645-648. doi:10.1111/j.1467-9280.2006.01759.x
+- [BAY-FORM] V. Baymard Institute. Form usability research, including marking both required and optional fields. baymard.com/blog/required-optional-form-fields
+- [BIR12] V. Birch, J. (2012). Worldwide prevalence of red-green color deficiency. Journal of the Optical Society of America A, 29(3), 313-320. About 8% of European Caucasian men and 0.4% of women; 4-6.5% of men of Chinese and Japanese ethnicity.
+- [BRI04] K. Bringhurst, R. (2004). The Elements of Typographic Style (3rd ed.). Hartley & Marks.
+- [COW01] S. Cowan, N. (2001). The magical number 4 in short-term memory. Behavioral and Brain Sciences, 24(1). See also Cowan (2015) retrospective, PMC4486516.
+- [CWV] K. Google. Web Vitals: LCP, INP, CLS. web.dev/vitals
+- [DOH82] S. Doherty, W. J., & Thadani, A. J. (1982). The economic value of rapid response time. IBM Technical Report GE20-0752-0. The 400 ms figure is a practical productivity threshold, not a cognitive constant.
+- [DYS01] S. Dyson, M. C., & Haselgrove, M. (2001). The influence of reading speed and line length on the effectiveness of reading from screen. International Journal of Human-Computer Studies, 54(4), 585-612.
+- [FIT54] K. Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. Journal of Experimental Psychology, 47(6).
+- [FOG03] V. Fogg, B. J., Soohoo, C., Danielson, D. R., Marable, L., Stanford, J., & Tauber, E. R. (2003). How do users evaluate the credibility of web sites? A study with over 2,500 participants. Proceedings of DUX 2003.
+- [HIC52] K. Hick, W. E. (1952). On the rate of gain of information. Quarterly Journal of Experimental Psychology, 4(1).
+- [HIG] V. Apple. Human Interface Guidelines (accessibility; materials). developer.apple.com/design/human-interface-guidelines
+- [HYM53] K. Hyman, R. (1953). Stimulus information as a determinant of reaction time. Journal of Experimental Psychology, 45(3).
+- [KUR95] V. Kurosu, M., & Kashimura, K. (1995). Apparent usability vs. inherent usability: experimental analysis on the determinants of the apparent usability. CHI '95 Conference Companion, 292-293. Replicated with caveats by Tractinsky (CHI '97).
+- [MAT] V. Google. Material Design 3. m3.material.io
+- [MIL56] K. Miller, G. A. (1956). The magical number seven, plus or minus two. Psychological Review, 63(2).
+- [NIE93] K. Nielsen, J. (1993). Usability Engineering, chapter 5. Response time limits 0.1 / 1 / 10 s; summary page nngroup.com/articles/response-times-3-important-limits is live (V).
+- [NIE94] V. Nielsen, J. (1994). 10 usability heuristics for user interface design. nngroup.com/articles/ten-usability-heuristics
+- [NIE00] V. Nielsen, J. (2000). End of web design (origin of Jakob's law). nngroup.com/articles/end-of-web-design
+- [NNG-ANIM] V. Nielsen Norman Group. Animation duration: most UI animations 100-500 ms; simple feedback about 100 ms; large screen changes 200-300 ms. nngroup.com/articles/animation-duration
+- [NNG-ICON] V. Nielsen Norman Group. Icon usability. nngroup.com/articles/icon-usability
+- [NNG-PH] V. Sherwin, K. (2014). Placeholders in form fields are harmful. Nielsen Norman Group. nngroup.com/articles/form-design-placeholders
+- [NOR13] K. Norman, D. A. (2013). The Design of Everyday Things (revised ed.). Basic Books. Signifiers, feedback, mapping.
+- [PAL92] V. Palmer, S. E. (1992). Common region: a new principle of perceptual grouping. Cognitive Psychology, 24(3), 436-447.
+- [PEN06] V. Penzo, M. (2006). Label placement in forms. UXmatters. uxmatters.com/mt/archives/2006/07/label-placement-in-forms.php
+- [PIE14] V. Piepenbrock, C., Mayr, S., & Buchner, A. (2014). Positive display polarity is particularly advantageous for small character sizes: implications for display design. Human Factors, 56(5), 942-951.
+- [SHA05] S. Shaikh, A. D., & Chaparro, B. S. (2005). The effects of line length on reading online news. Usability News, 7(2). 20 participants; 95 characters per line was read fastest; no reliable preference was found.
+- [SHN16] K. Shneiderman, B., et al. (2016). Designing the User Interface (6th ed.): eight golden rules. Pearson.
+- [SWE88] K. Sweller, J. (1988). Cognitive load during problem solving. Cognitive Science, 12(2).
+- [TIN63] S. Tinker, M. A. (1963). Legibility of Print. Iowa State University Press. All-capital text slows reading; capitals are identified from farther away, which is why short glanceable labels are an exception.
+- [TRE80] K. Treisman, A., & Gelade, G. (1980). A feature-integration theory of attention. Cognitive Psychology, 12(1).
+- [TUF83] K. Tufte, E. R. (1983). The Visual Display of Quantitative Information. Graphics Press. Data-ink ratio.
+- [VRE33] K. von Restorff, H. (1933). Über die Wirkung von Bereichsbildungen im Spurenfeld. Psychologische Forschung, 18.
+- [WCAG] V. W3C (2023). Web Content Accessibility Guidelines 2.2. w3.org/TR/WCAG22 ; target size: w3.org/WAI/WCAG22/Understanding/target-size-minimum
+- [WER23] K. Wertheimer, M. (1923). Untersuchungen zur Lehre von der Gestalt II. Psychologische Forschung, 4.
+- [WIE99] V. Wiedenbeck, S. (1999). The use of icons and labels in an end user application program: an empirical study of learning and retention. Behaviour & Information Technology, 18(2), 68-82.
+- [WRO09] V. Wroblewski, L. (2009). Inline validation in web forms. A List Apart. Study with Etre, 22 participants; percentages reported by secondary sources.
+- [WRO11] K. Wroblewski, L. (2011). Mobile First. A Book Apart.
+
+## Removed
+
+- [NNG-SIZE] Nielsen Norman Group font size guideline: the page could not be found (404). The 16px body minimum is now tagged CONV (browser default).
