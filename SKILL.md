@@ -6,7 +6,7 @@ description: Mandatory, evidence-backed UI/UX rules for any interface work. Use 
 
 Every rule below is MANDATORY. Break one only when the user explicitly asks, and state the deviation in one line. Where the project already has a design system, follow it and still apply every rule it does not contradict.
 
-This file is the working checklist. The reason and source for every rule ID is in `references/rules.md`; read the relevant section there when a rule is unclear, when you need to justify a decision (Z-01), or before deviating. Style presets: `references/styles.md` is a short index; read only the file of the chosen style in `references/styles/`. Citations: `references/sources.md`. Measuring script: `scripts/audit.js`.
+This file is the working checklist. The reason and source for every rule ID is in `references/rules.md`; read the relevant section there when a rule is unclear, when you need to justify a decision (Z-01), or before deviating. Style presets: `references/styles.md` is a short index; read only the file of the chosen style in `references/styles/`. Color method, evidence and starting palettes: `references/color.md`. Reading, scanning, input and learning evidence: `references/reading-and-interaction.md`. Citations: `references/sources.md`. Measuring script: `scripts/audit.js`.
 
 Evidence tags: STD standard (WCAG 2.2), EMP study, THEORY established theory, PRA practitioner research, CONV convention (yields to project style).
 
@@ -16,7 +16,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 
 1. **Style** (S-01..S-06). Read `DESIGN.md` at the project root. If it names a style or "existing", use it. Otherwise read the short index `references/styles.md`, show the user the gallery (`assets/gallery.html` in this skill folder; open it in a browser, or tell the user to) and ask with AskUserQuestion: first the family (Clean and functional, Typographic and formal, Warm and natural, Bold and expressive), then the style. After the choice, read only that style's file in `references/styles/`. If the user gives a reference (URL, screenshot, video), report observed traits and the closest style, and let them confirm (S-05).
 2. **Plan**. Write the screen's job and its one decision (U-01). List the content it needs and research every fact in it before writing (W-04). Write three subject-specific details (M-07). Read `references/signatures-log.md`, then pick one signature decision with its reason (M-06, M-09).
-3. **DESIGN.md** (S-02). Record style, roots, tokens (fonts, colors with measured contrast per theme, radius, border, shadow, spacing, motion), the signature, and the M-07 details. Every value in code comes from here (S-03).
+3. **DESIGN.md** (S-02). When the palette is chosen or changed, read `references/color.md` first and record the brief, the starting hue, the shift and the evidence tags (C-16, C-22). Record style, roots, tokens (fonts, colors with measured contrast per theme, radius, border, shadow, spacing, motion), the signature, and the M-07 details. Every value in code comes from here (S-03).
 4. **Build** with the rules below.
 5. **Gate**. Run `scripts/audit.js` in the rendered page (set `window.__auditThemes = ['light', 'dark']` first to measure both themes in one call) and answer the delivery gate. Report the numbers. Then run the blur test (C-08: `document.body.style.filter = 'blur(6px)'`, take a screenshot, expect three flat tonal zones) and read the "Tells of slop" list against the screen. A screen that passes contrast and size but fails the accent count or the blur test is not done.
 
@@ -85,6 +85,8 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - T-08 Cap the line on the text (`max-width` in `ch`, about 60 to 75), not on the page; 16px side margin on a phone.
 - T-09 One UI sans from the product's own world (not the bare system stack unless DESIGN.md says why) plus at most one more family (a mono for identifiers, or the style's serif); self-hosted, `font-display: swap`, checked with the font blocked.
 - T-10 Body text left-aligned, never justified.
+- T-11 Make text scannable: descriptive headings, short paragraphs, and the key words at the start of lines, list items and links.
+- T-12 Body text is upright, in a common sans or a well made serif; no special "dyslexia" font; text can be enlarged and spaced without breaking the layout.
 
 **Color**
 - C-01 One neutral ramp, one accent, fixed semantic colors; every color a token.
@@ -102,6 +104,14 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - C-13 Placeholders are text: 4.5:1.
 - C-14 Solid grays per theme for text and control borders, not black or white at partial opacity.
 - C-15 Text on an image sits on a dark scrim, checked on the brightest spot (by hand).
+- C-16 Choose the main hue from a written brief (subject, audience, market, mood), tag the evidence for it, and ask a few users of the target market what it means to them; a color's meaning is a hypothesis, not a rule.
+- C-17 Budget lightness and chroma before hue: large areas are light or dark with low chroma, one small area carries high chroma.
+- C-18 Build every ramp by tone in a perceptual space (oklch or HCT) clamped to the gamut, and deliver a palette as roles with the measured contrast of each pair, never as a row of swatches; the dark theme uses the same hues.
+- C-19 Surfaces share one hue family and the single accent contrasts with them; "complementary" or "triadic" is never the reason for a palette.
+- C-20 Never separate states by hue alone: states differ in lightness too and carry an icon or a word; check red against green with a color-vision-deficiency simulation.
+- C-21 Use the conventional meanings for state (C-02) and treat brand meanings (blue for trust, red for excitement) as conventions to check against the market, not as laws.
+- C-22 Start a palette from `references/color.md` (a hue family per product type with measured contrast), shift the hue, and write the start and the shift in `DESIGN.md`; a starting palette is never shipped as it is.
+- C-23 Category colors for charts and legends: at most eight hues, different in lightness as well as hue, labelled directly, each hue matching the color people already attach to the word, and stable across the product (the Okabe and Ito set is a safe default).
 
 **Accessibility**
 - A-01 Everything works by keyboard; focus order follows reading order; focus always visible, never hidden.
@@ -109,7 +119,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - A-03 Every input has a visible label; a placeholder is never the label.
 - A-04 Meaningful images get `alt`, decorative ones `alt=""`; icon-only controls get an accessible name.
 - A-05 Semantic HTML before ARIA; status messages in a live region.
-- A-06 Respect `prefers-reduced-motion`; nothing flashes over 3 times a second; auto-motion over 5 s can be paused.
+- A-06 Respect `prefers-reduced-motion`; nothing flashes over 3 times a second; auto-motion over 5 s can be paused. Under reduced motion replace movement with a fade or an instant change: reduce, not remove.
 - A-07 Reflow at 320 px with no horizontal scroll; never block zoom.
 
 **Shape and depth**
@@ -123,7 +133,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - I-03 Every data view has empty (why + next action), loading, and error (what failed + fix) states.
 - I-04 Destructive actions need confirmation or undo; the confirm button names the action.
 - I-05 Never clear typed input after an error; never ask for the same information twice.
-- I-06 Motion only for state change or spatial relation, user-triggered, about 100 to 300 ms, no loops.
+- I-06 Motion only for state change or spatial relation, user-triggered, about 100 ms for feedback, 200 to 300 ms for a panel or dialog, never over 500 ms, no loops.
 - I-07 Skeleton that matches the real layout for data views; a spinner only inside a button or for an unknown shape; no looping shimmer under reduced motion.
 - I-08 Optimistic updates only for safe, undoable actions; never for payments or deletes.
 - I-09 An optimistic change shows as pending and rolls back with a one-tap retry on failure.
@@ -136,6 +146,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - I-16 A checkout or booking flow is a focused flow: global navigation shrinks to the logo and a way out, and nothing promotional sits between the user and the pay button.
 - I-17 On a small screen the total and the one primary button stay in view (a bar fixed to the bottom of the screen) and the breakdown is one tap away.
 - I-18 Nothing interrupts before the user has acted: no modal, guided tour, banner or permission prompt on arrival; ask for notifications only after a relevant action.
+- I-19 Teach in context, not up front: no tutorial or tour before the first action; empty states and inline hints carry the guidance, and any tour can be skipped and never blocks the page.
 
 **Forms**
 - F-01 One column, label above input, related fields grouped under a heading.
@@ -176,7 +187,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - L-06 A horizontal list or carousel lets the next card peek (about a third visible) so the swipe is implied; cards that fit exactly hide that more exists.
 
 **Navigation**
-- N-01 Choice sets hold only what the task needs; group or collapse beyond about 7 (CONV number).
+- N-01 Choice sets hold only what the task needs; group or collapse beyond about 5 to 7 (CONV number; working memory holds about 4 chunks).
 - N-02 User always knows where they are: active state, page title, breadcrumbs when deep.
 - N-03 Follow conventions users already know.
 - N-04 Every link and button does something real; unbuilt features removed or labelled.
@@ -199,6 +210,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - W-08 Costs that are not in the price (paid to a third party on the spot, a deposit, fuel, a driver's meal) are stated in their own block before the commit button, with the amount when it is known.
 - W-06 Headline and lead say what the product does for whom, in concrete words; no adjective slogans.
 - W-07 Proof is a named quote with a result and its unit; no unverifiable "trusted by N"; if there is none, leave it out.
+- W-09 Copy is concise, scannable and objective: about half the words, headings and lists, and facts instead of promotion.
 
 **Responsive and performance**
 - R-01 Smallest screen first; test at 320, 768, 1280 px.
@@ -246,6 +258,7 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] One written signature with its reason, not reused from the log for the same style (M-06, M-09)
 - [ ] Three subject-specific details used (M-07)
 - [ ] Copy and examples from the real subject, no generic filler (M-08)
+- [ ] Text has informative headings, short paragraphs and no promotional padding, and help is taught in context, not in a first-run tour (T-11, W-09, I-19)
 - [ ] Every non-obvious decision has a reason and evidence tag (Z-01)
 - [ ] Spacing and type use the defined scales (V-03, T-01)
 - [ ] MEASURE: all text passes C-03, body text 7:1 and inside P-01, in every theme (C-03, C-06, P-01)
@@ -258,6 +271,7 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] Destructive actions confirmed or undoable; input never lost (I-04, I-05)
 - [ ] Forms validate on blur with specific messages (F-03)
 - [ ] MEASURE: `rowMisaligned` is empty, so inputs in one row share a top edge (F-06)
+- [ ] The palette has a written brief, a starting hue with its source and shift, roles with measured pairs in both themes, and no state or series told apart by hue alone (C-16, C-18, C-20, C-22)
 - [ ] MEASURE: `accent` shows three or fewer elements painted with the accent and one is the primary action; `zones.withinRange` is true (dominant 45 to 75%, second 15 to 45%, accent up to 10%); the blur test shows three flat tonal zones (C-08, C-09, C-10)
 - [ ] MEASURE: at most five distinct `fontSizes` and two `weights` on the screen; `headingLeading` shows headings tighter than body (T-05, T-06, T-07)
 - [ ] MEASURE: `offGrid` is empty (V-08)
