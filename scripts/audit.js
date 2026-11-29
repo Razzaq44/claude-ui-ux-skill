@@ -138,7 +138,12 @@
     textElements: [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).color === accentColor && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).length
   } : null;
   const zones = { dominantPct: areas[0] ? areas[0].pct : 0, secondPct: areas[1] ? areas[1].pct : 0, accentPct };
-  zones.withinRange = zones.dominantPct >= 45 && zones.dominantPct <= 75 && zones.secondPct >= 15 && zones.secondPct <= 45 && (accentPct === null || accentPct <= 10);
+  const byArea = Object.entries(areaByColor).map(([color, a]) => ({ color, token: (colorOfToken[color] || []).join(' '), pct: +(100 * a / pageArea).toFixed(1) })).sort((x, y) => y.pct - x.pct);
+  const third = byArea.slice(2);
+  zones.thirdPct = +third.reduce((s, x) => s + x.pct, 0).toFixed(1);
+  zones.structuralPct = +(zones.thirdPct - (accentColor && third.some(x => x.color === accentColor) ? accentPct : 0)).toFixed(1);
+  zones.thirdZone = third.filter(x => x.pct >= 0.5 || x.color === accentColor).slice(0, 6);
+  zones.withinRange = zones.dominantPct >= 45 && zones.dominantPct <= 75 && zones.secondPct >= 15 && zones.secondPct <= 45 && zones.thirdPct <= 10 && (accentPct === null || accentPct <= 10);
 
   const focusables = [...document.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled])')].filter(visible).slice(0, 6);
   const previouslyFocused = document.activeElement;

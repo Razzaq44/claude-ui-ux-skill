@@ -105,7 +105,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - C-05 Accent for the primary action plus at most one other role.
 - C-06 Ship a dark theme from the same tokens via `prefers-color-scheme`; recheck C-03 in it.
 - C-07 No decorative gradients, glows, glass, or uniform shadows unless M-01 names their meaning.
-- C-08 Proportion about 60% neutral, 30% secondary surface, 10% accent; measured by the audit's `zones` (dominant 45 to 75%, second 15 to 45%, accent up to 10%) and the blur test shows three flat zones. A white page with white cards is one zone, not two.
+- C-08 Proportion about 60% neutral, 30% secondary surface, up to 10% for everything else (the accent plus any dark or colored structural band such as a banner or footer); measured by the audit's `zones` (dominant 45 to 75%, second 15 to 45%, `thirdPct` up to 10%, with `accentPct` and `structuralPct` reported apart) and the blur test shows three flat zones. A big dark band is not the accent: name its purpose in `DESIGN.md`. A white page with white cards is one zone, not two.
 - C-09 At most three accent-colored elements on a screen, one of them the primary action (per role in styles with several accents); count with the audit's `accent`, not `chromatic`.
 - C-10 Tint the neutrals with a few percent of the accent hue.
 - C-11 Accent and type personality come from the product's subject, with the reason in DESIGN.md; no library-default color (for example Tailwind blue-600 `#2563EB`, Material purple, Bootstrap blue) and no palette copied from another brand; derive it (start from a color the subject itself uses, then move the hue or saturation away from the default) and record the start.
@@ -294,7 +294,7 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] Forms validate on blur with specific messages (F-03)
 - [ ] MEASURE: `rowMisaligned` is empty, so inputs in one row share a top edge (F-06)
 - [ ] The palette has a written brief, a starting hue with its source and shift, roles with measured pairs in both themes, and no state or series told apart by hue alone (C-16, C-18, C-20, C-22)
-- [ ] MEASURE: `accent` shows three or fewer elements painted with the accent and one is the primary action; `zones.withinRange` is true (dominant 45 to 75%, second 15 to 45%, accent up to 10%); the blur test shows three flat tonal zones (C-08, C-09, C-10)
+- [ ] MEASURE: `accent` shows three or fewer elements painted with the accent and one is the primary action; `zones.withinRange` is true (dominant 45 to 75%, second 15 to 45%, third zone `thirdPct` up to 10%) and `zones.structuralPct` is explained in `DESIGN.md`; the blur test shows three flat tonal zones (C-08, C-09, C-10)
 - [ ] MEASURE: at most five distinct `fontSizes` and two `weights` on the screen; `headingLeading` shows headings tighter than body (T-05, T-06, T-07)
 - [ ] MEASURE: `offGrid` is empty (V-08)
 - [ ] MEASURE: `shadows` has at most two levels, or the style file allows a third (D-01); radii nested as outer = inner + padding where shapes sit in shapes (D-02)
