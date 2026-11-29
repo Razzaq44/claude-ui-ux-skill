@@ -64,6 +64,8 @@ Each rule has a **Why** line with its reason and an evidence tag. Keys in bracke
   Why: grounding a choice in an observed reference makes the decision explicit and reviewable (Z-01); copying assets infringes the owner's rights. THEORY.
 - S-06 If a reference fits no existing style, propose a new style using the template in `references/styles/_adding-a-style.md`, within the catalog limits there. It is added only after the user agrees and a gallery panel for it passes contrast and 320px measurement. Until then, build with the closest existing style and list the differences as named deviations in `DESIGN.md`.
   Why: a bounded catalog keeps choices fast (Hick-Hyman [HIC52, HYM53]) and every style accountable to the same STD rules [WCAG]. THEORY.
+- S-07 Where a style file and a visual rule (not a STD rule) differ, the style file wins and the difference is stated in `DESIGN.md` in one line. This covers shadow recipes (D-01), accent counts (C-09), weights (T-07), the second font family (T-09), status as flat fills (G-02), nested radius (D-02) and gradients (C-12). A STD rule is never overridden (S-04).
+  Why: the styles are deliberate, bounded variations (S-06 [HIC52, HYM53]); letting a default recipe silently override a style would turn every style back into one look, while STD rules protect users whatever the style (S-04 [WCAG]). THEORY, STD.
 
 ## Preferences (default look, not laws)
 
@@ -82,6 +84,10 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: every extra unit of information competes with the relevant ones (heuristic 8 [NIE94]); extraneous load reduces task performance (cognitive load theory [SWE88]). THEORY.
 - U-02 Reuse the project's existing components, tokens, and patterns before creating new ones.
   Why: consistency lets users transfer what they learned (heuristic 4 [NIE94]; WCAG 3.2.3 and 3.2.4 consistent navigation and identification [WCAG]). STD.
+- U-03 Lead with the one fact: name the single number or fact people open the screen for (the price, the next charge, the booking status, the deadline) and put it first, largest and alone. Details, history and settings follow it. Test: look at the top third of the first screen only; the fact is still there.
+  Why: people open a billing page for one number and then hunt for it; hierarchy built around the one task decision lowers extraneous load (heuristic 8 [NIE94], U-01) [DM, SWE88]. PRA.
+- U-04 A card or row states the latest fact that matters (what shipped and when, the next date, the current state), not a vanity number or chart that suggests nothing to do. If a number does not change what the user does next, remove it.
+  Why: extraneous load [SWE88]; every mark must carry information (M-01 [TUF83]); the deployment-card example puts the commit, branch and time above a "views this week" chart [DM]. THEORY.
 
 ## Visual hierarchy and layout
 
@@ -99,17 +105,31 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: whitespace is what makes groups and hierarchy visible (proximity [WER23]); filler adds load without information [SWE88]. THEORY.
 - V-07 The same kind of element looks and behaves the same everywhere.
   Why: heuristic 4 consistency and standards [NIE94]; WCAG 3.2.4 consistent identification [WCAG]. STD.
+- V-08 Spacing sits on a 4px base: a padding, margin or gap that is not a multiple of 4 (5, 13, 19 px) is an error, except 1 to 2px hairlines. The audit reports `offGrid` (vertical padding and margin, horizontal padding and gaps).
+  Why: V-03 asks for a closed scale; off-grid values are the usual sign of numbers typed by hand and they break repeated relationships (proximity [WER23]) [DM]. CONV.
 
 ## Typography
 
 - T-01 At most 2 font families and one fixed type scale.
   Why: each new face or size is a new signal the reader must decode; a scale makes hierarchy legible [BRI04]. CONV.
-- T-02 Body text at least 16px. Body line-height about 1.5; headings 1.2 to 1.3. Text must survive user overrides of line-height 1.5, paragraph spacing 2x, letter-spacing 0.12em, word-spacing 0.16em.
+- T-02 Body text at least 16px. Body line-height about 1.5; headings 1.2 to 1.3, display sizes down to 1.1 (T-06). Text must survive user overrides of line-height 1.5, paragraph spacing 2x, letter-spacing 0.12em, word-spacing 0.16em.
   Why: WCAG 1.4.12 text spacing (AA) and 1.4.8 line spacing (AAA) [WCAG]. STD (spacing). The 16px minimum is the browser default size, kept as a CONV baseline.
 - T-03 Reading text runs about 45 to 75 characters per line (aim near 66). Do not go above 80.
   Why: the 45-75 range is typographic tradition [BRI04]; WCAG 1.4.8 caps width at 80 [WCAG]. On screens, longer lines were often read faster and no reliable preference was found in one study [DYS01, SHA05], so the range is a comfort convention, not a speed optimum. STD (cap), CONV (range).
 - T-04 No all-caps for body text or labels longer than two words. Use sentence case.
   Why: text in all capitals is read more slowly than lowercase because word shapes are lost [TIN63]. EMP.
+- T-05 One ratio, at most five sizes on one screen. Build the type scale by repeating one ratio from the base size (16px, or the style file's larger base; for example 1.25: 16, 20, 25, 31, 39), write the ratio in `DESIGN.md`, and use at most five sizes on a single screen. Body, helper and table text stay at 16px or more (T-02); a badge or tag may use one smaller step (12 to 14px) if it still passes C-03 and counts as one of the five sizes. Seven sizes on one screen is noise, not hierarchy.
+  Why: a constant ratio keeps the relationship between levels the same, so hierarchy is read from size [BRI04]; each extra size is another signal to decode (T-01 logic) [DM]. The audit reports the distinct `fontSizes`. CONV.
+- T-06 Leading shrinks as size grows: body line-height about 1.5, headings about 1.2, display sizes about 1.1. One line-height used for every size leaves visible gaps in large titles.
+  Why: the gap between lines is judged against the glyph size, so a body ratio on a big title looks loose [BRI04, DM]; T-02 already gives 1.2 to 1.3 for headings, this adds that the larger the type, the tighter. The audit reports `headingLeading`. CONV.
+- T-07 Two weights per family: 400 and 600 by default (regular and semibold); a style file may choose another pair, such as regular and black. Hierarchy inside one size comes from weight; no third weight.
+  Why: a third weight is another signal for the reader to decode (T-01 logic) [DM]. The audit reports the distinct `weights`. CONV.
+- T-08 Cap the line on the text, not on the page: give the paragraph or text block a `max-width` in `ch` (about 60 to 75) and let the page grid stay wide. Lines longer than 75 characters lose the way back to the next line; if a longer line cannot be avoided, raise its line-height. On a phone keep a 16px margin on both sides.
+  Why: T-03 gives the range; the practitioner point is where to apply it, and that a page-wide cap also shrinks cards and tables that need the width [DM, BRI04]. CONV.
+- T-09 One UI sans, plus at most one more family where the product needs it: a mono if it shows identifiers, or the style file's serif for headings (two families at most, T-01). Choose the sans from the product's own world (a workshop wants a sturdy, warm face; a bank a calm, narrow one), not a default. A bare `system-ui` stack is what every starter template ships, so use it alone only when `DESIGN.md` records why. Pair one mono for IDs, codes and aligned figures only. Load the font for real: self-host the files with `font-display: swap`, and look at the page with the font blocked to see the fallback a visitor gets. Never load fonts through a render-blocking third-party script (R-03).
+  Why: a typeface that does not fit the subject, or that silently falls back to the default stack, makes a product sound generated before anyone reads a word, and a font that does not load is no decision at all [DM]; self-hosting with swap avoids the render-blocking cost (R-03 [CWV]). CONV.
+- T-10 Body text is left-aligned, never justified. Justified lines open uneven gaps between words (rivers) that are hard to follow, especially for readers with dyslexia.
+  Why: WCAG 1.4.8 visual presentation asks that text is not justified [WCAG]; V-05 already asks for a left edge [BRI04]. STD (AAA).
 
 ## Color
 
@@ -127,6 +147,29 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: respecting the user's system preference is user control (heuristic 3 [NIE94]); C-03 applies in every theme the page ships. STD (contrast), THEORY (preference).
 - C-07 No decorative gradients, glows, glass blur, or uniform shadows unless M-01 names what they communicate.
   Why: M-01 [TUF83, NOR13]. THEORY.
+- C-08 Proportion: about 60% of the screen is the neutral background, about 30% a secondary surface (cards, sidebar, panels) and about 10% the accent, kept for the one action or fact that matters. The three roles differ in weight. A third color that shows up at the same size as the other two makes the screen look cheap. Blur test: blur the screen (`document.body.style.filter = 'blur(6px)'`) and take a screenshot; it should read as three flat tonal zones in roughly that proportion, with the accent as the smallest.
+  Why: a dominant neutral with a small accent keeps the accent rare enough to be found first (isolation effect [VRE33], feature search [TRE80]). The 60-30-10 split is a practitioner rule of thumb [DM], so the numbers are a CONV; the blur test is a quick way to see hierarchy without reading the content. PRA, CONV (numbers).
+- C-09 Count the accent: at most three accent-colored elements (a fill, a colored text, a colored icon) on one screen, and one of them is the primary action. Seven accent elements mean nothing stands out. Count with the audit's `chromatic` numbers and neutralise elements until three remain. Semantic status colors (C-02) are counted apart, only where they carry a state. A style file with several fixed-role accents (Bauhaus, Neo-Brutalist, Playful, Retro) sets the count per role, at most three each.
+  Why: C-05 and M-03 say the accent is scarce; this gives the number so it can be measured [DM]. The limit of three is a practitioner rule of thumb. PRA, CONV (the number).
+- C-10 Tint the neutrals: the grays carry a few percent of the accent's hue (for example a dark gray with about 4% of the accent mixed in), so the surfaces and the accent read as one family. A pure neutral gray next to a saturated accent looks unrelated. A style whose structure lines are pure black (Bauhaus, Neo-Brutalist) keeps them.
+  Why: colors that share a hue are grouped as similar (Gestalt similarity [WER23]); a practitioner technique for palettes that look designed rather than assembled [DM]. CONV.
+- C-11 The accent and the type personality come from the product's subject (what it is about and who uses it), and the reason is written in `DESIGN.md`. A default blue or purple chosen because it is common, or a palette copied from another site's brand, is not a reason (S-05: take principles, never assets).
+  Why: a color that means something makes the product recognisable and keeps every screen on one decision (M-06, M-07) [DM]. CONV.
+- C-12 If a gradient is used at all (C-07 first: it must mean something), interpolate it in a perceptual space (`linear-gradient(in oklch ...)`), add a middle stop where the middle turns gray, route far-apart hues by the short path, add a little grain against banding, and check any text on it at the point of lowest contrast (C-03). A style that lists gradients under "Never" forbids them (S-03).
+  Why: browsers mix in sRGB by default, which turns the middle of a blue-to-yellow gradient into mud; oklch keeps it vivid [DM]; WCAG 1.4.3 for the text [WCAG]. CONV, STD (text).
+- C-13 Placeholder text is still text: 4.5:1 against the input's background (C-03). A light gray placeholder near 2:1 fails. The audit reports `placeholderLowContrast`.
+  Why: WCAG 1.4.3 contrast minimum applies to placeholder text [WCAG]; the reel's example is light gray on white at about 2:1 [DM]. STD.
+- C-14 Use solid grays chosen per theme for text and for the borders that identify a control, not black or white at partial opacity (decorative hairlines may be translucent). Text with alpha changes contrast with whatever sits behind it, so one measurement is never enough. The audit reports `alphaTextColors`.
+  Why: C-03 needs a measurable pair of colors [WCAG]; black at 50% gives a different ratio on every surface [DM]. CONV.
+- C-15 Text on an image sits on a dark scrim, and its contrast is checked on the brightest part of the image behind it. The audit ignores background images, so measure this by hand.
+  Why: WCAG 1.4.3 applies to the worst case behind the text, not the average [WCAG, DM]. STD.
+
+## Shape and depth
+
+- D-01 Where the style uses soft shadows, they are a small named scale: two levels (`shadow-1` resting, `shadow-2` raised), a third only if the style file asks. Every level is built the same way: two layers (a tight one of about 1px and a wide one of 8px or more, with the blur larger than the offset), tinted with the palette's dark neutral at low opacity (about 8%), never pure black at 25%. Light comes from above, so every shadow has x = 0 and a positive y. Each level has a stated meaning; a style's own shadow rule (none, hard offset, one colored level) replaces this recipe and P-03.
+  Why: one heavy black layer reads as dirt, two soft tinted layers read as depth; one light direction keeps it believable; elevation should mean "on top of" (M-01 [NOR13]) [DM]. The audit reports `shadowIssues` (single-layer and pure-black shadows). CONV.
+- D-02 Nested radius: when a rounded shape sits inside a rounded container, the outer radius is the inner radius plus the padding between them (inner 8 + padding 16 = outer 24). The same radius on both leaves an uneven gap at the corner. Where the inner shape is far from the corner, write in `DESIGN.md` that the rule is not applied and why. It applies only where the inner shape sits near the container's corner (padding of about 16px or less); the style's radius scale wins where they differ (P-02).
+  Why: concentric curves keep a constant gap around the corner; equal radii leave a thick wedge there [DM]. Geometry, but the exact practice is a CONV.
 
 ## Accessibility
 
@@ -159,6 +202,18 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: WCAG 3.3.7 redundant entry [WCAG]; heuristic 3 user control [NIE94]. STD.
 - I-06 Motion exists only to show a change of state or a spatial relationship, triggered by the user. Typical duration 100 to 300 ms. No endless loops.
   Why: animation helps users follow change when it is brief and purposeful [NNG-ANIM]; looping motion competes for attention [A-06]. PRA (purpose), CONV (duration).
+- I-07 A skeleton for content of known shape, a spinner only for an action. While a list, a card or a detail loads, show a skeleton that matches the real layout (a short bar for the name, a circle for the avatar, long lines for the text) so the page does not jump. A spinner belongs inside a button or where the shape is unknown. A bare "Loading..." line is not enough for a data view. Keep a live-region text for screen readers (A-05). A looping shimmer follows A-06 and I-06; a static skeleton is enough.
+  Why: a skeleton shows what is coming and keeps the layout stable (layout shift [CWV]); the claim that skeletons feel faster is practitioner opinion and the evidence on perceived speed is mixed [DM]. CONV.
+- I-08 Optimistic updates only for safe actions. For an action that rarely fails and can be undone (like, check, reorder) change the screen at once instead of waiting about 800 ms for the server. Never for a payment, a delete, or anything irreversible: wait for the server and show progress (I-02).
+  Why: the response limits are 0.1 s feels instant and 1 s keeps the flow [NIE93]; a wrong optimistic result on an irreversible action costs more than the wait (error prevention, heuristic 5 [NIE94]) [DM]. PRA.
+- I-09 Mark an optimistic change as pending (for example 60% opacity until the server confirms), and when the request fails put the screen back at once and offer a retry in one tap.
+  Why: heuristic 1, visibility of system status, and heuristic 9, recovery from errors [NIE94]; the user must see what is not yet true [DM]. THEORY.
+- I-10 Warn before it fails: when the system already knows something will fail (a card that expires before the next charge, a quota nearly used, a hold about to end), say so at the place where it can be fixed, with the fixing action beside it ("Update card"), not afterwards in an email.
+  Why: preventing the error is better than a good error message (heuristic 5 [NIE94]); the warning is useful only where the fix is one click away [DM]. THEORY.
+- I-11 Show the consequence before the confirm: a confirmation states what will change, in numbers (the prorated amount, the refund, the new date), before the user presses the confirm button. This extends I-04.
+  Why: error prevention and user control [NIE94]; WCAG 3.3.4 for legal and financial data [WCAG]; the prorated amount shown before confirming is the practitioner example [DM]. STD (3.3.4), PRA.
+- I-12 Before something irreversible or financial happens, show one review screen that lists who, how much, the fee and when. After the submit, show the status as a timeline of named steps with the current one marked (Sent, Processing, Completed); never leave the user on a bare "Pending".
+  Why: error prevention and visibility of system status (heuristics 5 and 1 [NIE94]); WCAG 3.3.4 for financial data [WCAG]; the banking example [DM]. STD, PRA.
 
 ## Forms
 
@@ -174,6 +229,44 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: match between system and real world (heuristic 2 [NIE94]); the label is the signifier of what will happen [NOR13]. THEORY.
 - F-06 Fields side by side in a row share one top edge and one height. Helper text goes below the whole row, or in a slot that every field in the row has. It never sits inside one field in a way that pushes that field's input out of line with its neighbours. Do not fix it by bottom-aligning the row (`align-items: flex-end`) when the fields have different heights.
   Why: aligned edges are read as one group and give the eye a continuous line to scan (Gestalt continuity and alignment [WER23]); a single input shifted by its helper text looks like a different kind of field and breaks consistency (heuristic 4 [NIE94]). Found when a search field's helper text lifted it above its row neighbours. THEORY.
+- F-07 Inputs are 44px tall with 16px text. Text under 16px makes iOS Safari zoom the page on focus. The audit reports `inputsSmallText`.
+  Why: A-02 and T-02 combined [WCAG]; the zoom on focus under 16px is a known mobile browser behaviour [DM]. STD (44), CONV (the zoom claim).
+- F-08 The border of an input meets 3:1 against its background at rest, not only on focus; focus adds the ring from B-05, and after blur an error turns the border to the error color and adds the message linked with `aria-describedby` (F-03).
+  Why: WCAG 1.4.11 non-text contrast and 3.3.1 error identification [WCAG]; a rest border of about 1.5:1 is the common failure [DM]. STD.
+
+## Buttons
+
+- B-01 The hit area is 44x44px even when the painted button is smaller (a 32px button with padding that extends the clickable box to 44px). The padding belongs to the element itself so the measured box is 44px (A-02).
+  Why: WCAG 2.5.5 target size is about the clickable target [WCAG]; Fitts's law [FIT54]. STD.
+- B-02 The label says the action: a verb and its object ("Create workspace", "Pay Rp 1.050.000"), never "Submit", "OK" or "Yes". One action keeps one name (W-02, F-05).
+  Why: the label is the signifier of what will happen [NOR13]; match with the real world (heuristic 2 [NIE94]) [DM]. THEORY.
+- B-03 One filled primary button per view or section. The secondary action is an outline or plain text beside it ("Cancel"), never a second filled button, and a link-looking text is not used for the primary action (V-01).
+  Why: Hick-Hyman [HIC52, HYM53]; a single salient target is found preattentively [TRE80]. EMP.
+- B-04 Loading keeps its width: while a request runs the label is replaced by a spinner inside a button of the same width, the button is disabled, and one click sends exactly one request (check the request count in tests).
+  Why: a button that changes width moves under the pointer and causes missed clicks and layout shift [CWV]; disabling prevents duplicate submissions (heuristic 5 [NIE94], I-02) [DM]. EMP.
+- B-05 Focus is a ring: a 2px solid outline in the accent (the text color where the accent does not reach 3:1 against what it sits on) with a 2px offset on every focusable element (button, input, link, chip). Changing only the border shade or color does not count as a visible focus.
+  Why: WCAG 2.4.7 focus visible, 2.4.11 focus not obscured and 1.4.11 non-text contrast (3:1) [WCAG]; a shade-only change is easy to miss [DM]. STD.
+- B-06 Disabled says why: a disabled control has a visible reason beside it or in a hint linked with `aria-describedby` ("Choose a return date first"), and looks different in more than contrast. The audit reports `disabledWithoutReason`.
+  Why: heuristic 1 and heuristic 9 [NIE94]; a dead control with no explanation is a silent failure. WCAG exempts a disabled control from contrast, but not the need to understand the form (3.3.2 [WCAG]) [DM]. THEORY.
+- B-07 Secondary actions of a card or row (open, logs, settings, copy) go behind one overflow menu. The card keeps at most one visible action, and the menu button has an accessible name (A-04) and a 44px target (A-02).
+  Why: fewer equal choices on every card (Hick-Hyman [HIC52, HYM53]) and one filled primary per screen (B-03) [DM]. PRA.
+
+## Status badges and states
+
+- G-01 Four hues, four meanings: success (green), warning (amber), danger (red), neutral (gray). Every status maps to one of them; no other hue marks a status (C-02). An info state uses the neutral hue, or the style file's info hue.
+  Why: color meaning is a learned convention that must stay stable (heuristic 4 [NIE94]); more hues than meanings makes the column unreadable at a glance [DM]. THEORY.
+- G-02 Tint, do not fill: a status badge is a tint of its hue (about 12% as the background) with the stronger shade of the same hue as text, and the text contrast is measured (C-03). A solid fill is kept for the one primary action (C-09). Where the style defines status as flat fills (Bauhaus, Neo-Brutalist, Retro) the style's recipe wins and G-03 still applies.
+  Why: a solid fill gives every status the weight of a primary button; a tint keeps the status quiet and the name first [DM, VRE33]. CONV.
+- G-03 One icon per status next to its word (paid: check, pending: clock, failed: cross), from one icon set at 16 to 20px, hidden from screen readers when the word is present (M-04, A-04). Never color alone.
+  Why: WCAG 1.4.1 use of color [WCAG, BIR12]. STD.
+- G-04 Label the state, not the action: "Paid", "Pending", "Failed" say what is true now; "Pay" and "Fail" say what to do or what happened.
+  Why: match with the real world and visibility of system status [NIE94] [DM]. THEORY.
+- G-05 The badge never beats the name: its text is not larger or heavier than the name of the item it qualifies. It modifies the item; it is not the item.
+  Why: hierarchy by size and weight (V-02) [DM]. CONV.
+- G-06 In a dense list or grid of cards, a small colored dot plus one word is enough for status. The word stays (G-03).
+  Why: many repeated statuses stay quiet while still not relying on color alone (WCAG 1.4.1 [WCAG]) [DM]. CONV.
+- G-07 A list of transactions or events carries three facts on every row: who or what, how much, and which way (a + or - sign and the word, not only a color).
+  Why: WCAG 1.4.1 use of color [WCAG]; the banking example shows direction before anything else is read [DM]. STD, PRA.
 
 ## Navigation and information architecture
 
@@ -185,6 +278,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: users spend most of their time on other sites and expect yours to work the same way (Jakob's law [NIE00]). PRA.
 - N-04 Every link and button has a real destination or behavior. Unbuilt features are removed or labelled as not available.
   Why: a control is a promise (signifier [NOR13]); broken promises lower credibility [FOG03]. EMP.
+- N-05 A toolbar or menu shows the 3 to 5 tools people use every day, gives one of them the accent, puts a word under or beside every icon (except the universally known ones, M-04), moves rare tools behind "More", groups what is left by job, and gives experts keyboard shortcuts. Twelve equal icons make people hunt.
+  Why: decision time rises with the number of equal choices (Hick-Hyman [HIC52, HYM53]); labelled icons are recognised better (M-04 [WIE99]) [DM]. EMP, PRA.
 
 ## Copy
 
@@ -196,6 +291,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: heuristic 9 help users recognize, diagnose, and recover from errors [NIE94]; WCAG 3.3.3 [WCAG]. STD.
 - W-04 No invented metrics, testimonials, people, or claims. Placeholder content is labelled as placeholder. No decorative emoji in UI text.
   Why: fabricated or unverifiable claims lower perceived credibility of the whole site [FOG03]; emoji used as decoration fails M-01 [TUF83]. EMP.
+- W-05 No fake urgency or scarcity. A countdown exists only for a real deadline (a booking hold, a sale that really ends) and does not reset on reload. "Only N left" appears only when it is true. A discount is shown only against the lowest price of the last 30 days. A code that "expires tonight" really does.
+  Why: invented urgency is a dark pattern that lowers credibility once noticed (W-04 [FOG03]); the 30-day lowest-price comparison is the EU practice the reel cites [DM]. EMP (credibility), CONV (the 30-day rule is jurisdiction-specific).
 
 ## Responsive and performance
 

@@ -8,11 +8,11 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The part Claude reads every time: a five-step workflow, 71 one-line rules, and a delivery checklist |
+| `SKILL.md` | The part Claude reads every time: a five-step workflow, 115 one-line rules, and a delivery checklist |
 | `references/rules.md` | The same rules with the reason and evidence behind each one |
 | `references/styles.md` | A short index of the twelve styles. Each style has its own file in `references/styles/` with roots, tokens, a "never" list, and reference sites, so only the chosen one is read |
 | `references/sources.md` | Citations, with a note on which ones I actually verified |
-| `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, and the fonts, radii, borders and shadows actually used |
+| `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, the fonts, radii, borders and shadows actually used, and (added November 2026) the number of accent-colored elements, distinct font sizes and weights, heading leading, off-grid spacing, shadow levels, inputs with text under 16px and disabled controls with no stated reason |
 | `assets/gallery.html` | Open it in a browser to see all twelve styles side by side, then pick one |
 
 ## How it works

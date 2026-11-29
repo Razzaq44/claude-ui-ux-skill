@@ -58,6 +58,51 @@
   const deadLinks = [...document.querySelectorAll('a')].filter(a => { const h = a.getAttribute('href'); return !h || h === '#'; }).map(a => a.textContent.trim().slice(0, 30));
   const emoji = (document.body.innerText.match(/\p{Extended_Pictographic}/gu) || []).filter(e => e !== '©' && e !== '®' && e !== '™').length;
 
+
+  const nearGrid = v => Math.abs(v / 4 - Math.round(v / 4)) < 0.02;
+  const offGridMap = {}, weights = {}, fillHues = {}, textHues = {}, fillColors = {};
+  let fillElements = 0, textElements = 0;
+  const hslOf = c => {
+    const r = c.r / 255, g = c.g / 255, b = c.b / 255, max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+    if (max === min) return { h: 0, s: 0, l };
+    const d = max - min, s2 = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return { h: Math.round(h * 60), s: s2, l };
+  };
+  const chromatic = c => { const x = hslOf(c); return x.s >= 0.4 && x.l > 0.08 && x.l < 0.97 ? x : null; };
+  document.querySelectorAll('body *').forEach(el => {
+    if (!visible(el)) return;
+    const cs = getComputedStyle(el);
+    ['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight', 'marginTop', 'marginBottom', 'rowGap', 'columnGap'].forEach(prop => {
+      if (cs[prop] === 'normal' || cs[prop] === 'auto') return;
+      const v = parseFloat(cs[prop]);
+      if (v > 2 && !nearGrid(v)) offGridMap[v + 'px'] = (offGridMap[v + 'px'] || 0) + 1;
+    });
+    const bg = parse(cs.backgroundColor);
+    if (bg && bg.a >= 0.5) {
+      const x = chromatic(bg);
+      if (x) { fillElements++; const k = 'hue' + Math.round(x.h / 30) * 30; fillHues[k] = (fillHues[k] || 0) + 1; fillColors[cs.backgroundColor] = (fillColors[cs.backgroundColor] || 0) + 1; }
+    }
+    const hasOwnText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    if (hasOwnText) {
+      weights[cs.fontWeight] = (weights[cs.fontWeight] || 0) + 1;
+      const fg = parse(cs.color);
+      const x = fg && chromatic(fg);
+      if (x) { textElements++; const k = 'hue' + Math.round(x.h / 30) * 30; textHues[k] = (textHues[k] || 0) + 1; }
+    }
+  });
+  const inputsSmallText = [...document.querySelectorAll('input,select,textarea')].filter(i => visible(i) && !['checkbox', 'radio', 'hidden'].includes(i.type) && parseFloat(getComputedStyle(i).fontSize) < 16).map(i => i.name || i.id || i.type);
+  const headingLeading = [...document.querySelectorAll('h1,h2,h3')].filter(visible).slice(0, 6).map(h => { const cs = getComputedStyle(h), size = parseFloat(cs.fontSize), lh = cs.lineHeight === 'normal' ? 1.2 * size : parseFloat(cs.lineHeight); return { tag: h.tagName, size, ratio: +(lh / size).toFixed(2) }; });
+  const bodyP = document.querySelector('main p, p');
+  const bodyLeading = bodyP ? +(parseFloat(getComputedStyle(bodyP).lineHeight) / parseFloat(getComputedStyle(bodyP).fontSize)).toFixed(2) : null;
+  const disabledWithoutReason = [...document.querySelectorAll('button[disabled],input[disabled],select[disabled],textarea[disabled],[aria-disabled=true]')].filter(e => visible(e) && !e.getAttribute('aria-describedby') && !e.getAttribute('title')).map(e => (e.textContent || e.name || e.type || '').trim().slice(0, 30));
+
+  const placeholderLowContrast = [...document.querySelectorAll('input[placeholder],textarea[placeholder]')].filter(visible).map(i => { const ph = parse(getComputedStyle(i, '::placeholder').color); return ph ? { name: i.name || i.id || i.type, ratio: +ratio({ r: ph.r, g: ph.g, b: ph.b }, bgOf(i)).toFixed(2) } : null; }).filter(x => x && x.ratio < 4.5);
+  const justified = [...document.querySelectorAll('p,li,dd')].filter(e => visible(e) && getComputedStyle(e).textAlign === 'justify').length;
+  const alphaTextColors = [...document.querySelectorAll('body *')].filter(e => { if (!visible(e) || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return false; const c = parse(getComputedStyle(e).color); return c && c.a < 1; }).length;
+  const defaultFontNames = ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif', 'ui-monospace', 'Menlo', 'Consolas', 'monospace', 'ui-sans-serif', 'serif'];
+  const onlyDefaultFonts = Object.keys(fonts).every(f => defaultFontNames.includes(f));
+  const shadowIssues = { singleLayer: Object.keys(shadows).filter(sh => sh.split('rgb').length - 1 < 2).length, pureBlack: Object.keys(shadows).filter(sh => sh.includes('rgba(0, 0, 0')).length };
   return JSON.stringify({
     url: location.pathname,
     theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
@@ -65,6 +110,12 @@
     contrast: { checked, fails: contrastFails.length, failures: contrastFails.slice(0, 10), bodyText },
     smallTargets: { count: smallTargets.length, items: smallTargets.slice(0, 10) },
     unlabeledInputs: unlabeled, rowMisaligned, deadLinks, emoji,
+    type: { distinctSizes: Object.keys(sizes).length, distinctWeights: Object.keys(weights).length, weights, headingLeading, bodyLeading, headingLeadingTooLoose: headingLeading.filter(h => h.ratio > 1.3).length },
+    spacing: { offGridCount: Object.keys(offGridMap).length, offGrid: offGridMap },
+    chromatic: { fillElements, textElements, total: fillElements + textElements, fillHues, textHues, fillColors },
+    shadowLevels: Object.keys(shadows).length,
+    inputsSmallText, disabledWithoutReason,
+    placeholderLowContrast, justified, alphaTextColors, onlyDefaultFonts, shadowIssues,
     inventory: { fonts, fontSizes: sizes, radii, borderWidths: borders, shadows }
   });
 })()

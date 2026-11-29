@@ -6,11 +6,11 @@ The STD rules in SKILL.md (contrast, target size, focus, reflow) always win over
 
 - **Roots**: platform design systems built for product UIs: Material Design (elevation, 8dp grid) and Fluent / Carbon style enterprise systems [MAT].
 - **Fits**: dashboards, admin panels, SaaS tools, internal apps, data-heavy screens.
-- **Type**: one humanist or neo-grotesque sans (system-ui, Segoe UI, Roboto, Inter). Compact scale (12 / 14 / 16 / 20 / 24).
+- **Type**: one humanist or neo-grotesque sans (system-ui, Segoe UI, Roboto, Inter). Scale from one ratio starting at 16px (T-05); the 12 and 14px steps of Material are not used for body, helper or table text (T-02).
 - **Color**: cool neutral ramp, one brand accent (often blue or teal), full semantic set (error, warning, success, info) used strictly for state.
 - **Radius**: 4px controls, 8px cards and dialogs.
 - **Border**: 1px neutral on inputs, tables, cards.
-- **Shadow**: up to three elevation levels, each with a meaning: resting card, raised (menu, popover), modal. Overrides P-03 because elevation is part of the system's meaning [MAT].
+- **Shadow**: two elevation levels, each with a meaning: resting card and raised (menu, popover, sticky summary); a third modal level only for dialogs (D-01). Overrides P-03 because elevation is part of the system's meaning [MAT].
 - **Density**: compact to medium. Tables, filters, and toolbars are expected.
 - **Motion**: functional transitions 100-200ms for menus, dialogs, expansion.
 - **Imagery**: icons with labels, charts, empty-state illustrations only if they explain the next action.
