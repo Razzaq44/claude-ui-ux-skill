@@ -41,6 +41,8 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - M-08 Copy and sample data come from the real subject, found by research, not guessed; no generic marketing lines or lorem ipsum; a label like "sample" only where the owner's own facts (name, address, policy) cannot be known.
 - M-09 Do not reuse a signature logged for the same style in another project; log yours after the user accepts.
 - M-10 Show the product, not the adjectives: no Fast / Secure / Easy icon cards; show the real UI and one concrete result.
+- M-11 An item without its image never leaves a hole or a loud box. In a grid of cards the image block stays at the same aspect ratio as the others, in a quiet neutral fill (a skeleton look, no animation) with a small image icon and a short text such as "No photo yet", so every card has the same height and the rows stay level. In a plain list of rows the empty image column collapses instead of repeating a labelled box on every row. The detail page keeps one honest note. M-05 and M-08 still forbid stock art as a substitute.
+- M-12 A listing of products shows each product's own image on its card, so users see what they would get without opening each one, and the detail page shows several views of it (for a car: front, side, rear, interior) in a gallery with thumbnails. A product that really has no image follows M-11.
 
 **Style and consistency**
 - S-01 Use `DESIGN.md` if present; otherwise ask the user to choose a style before coding.
@@ -55,6 +57,11 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - P-01 Body text contrast 7:1 to 14:1, ideally 10:1 to 13:1.
 - P-02 Radius 4px small items, 8px buttons and containers, 12px max; never pill-everything, never 0-everywhere.
 - P-03 At most one subtle shadow level, only for floating elements.
+- P-04 (temporary) Hover on navigation links, chips, plain-text buttons and cards is a change of background tint, border or shadow, not an underline. Links inside running text stay underlined at rest (WCAG 1.4.1); the current item of a navigation is marked by weight and a background tint, not an underline (N-02).
+- P-05 (temporary) The pager has clickable page numbers, and the page-size choice (12, 24, 48, 96; default 12, so a card grid of 1, 2, 3 or 4 columns has no half-empty row except on the last page) sits above the list in its header row so a visitor can choose from the start. Previous is not shown on the first page and Next is not shown on the last; their empty slots keep the numbers from shifting under the pointer. With many pages the numbers are windowed (the first, the last, the current page and its neighbours, with gaps, seven slots in all) and never run from 1 to N; a thousand pages still show seven numbers. The pager sits at the right under the list. On a phone the numbers give way to Previous, "Page 2 of 4" and Next.
+- P-06 (temporary) A promotion or campaign banner is the page's highlight and sits at the top of the page, above the search and the list; the page's one fact (U-03) follows it. A notice the user must act on stays content-styled and next to what it concerns (V-09).
+- P-07 (temporary) Form and panel actions (Apply filters, Clear filters, Save, Cancel) sit at the right end of their row, the plain secondary first and the primary last (rightmost), in every form and panel of the product, on every screen width; this is the owner's choice (2026-11-29) over the left alignment that B-08 describes for forms, with the order of the dialog convention.
+- P-08 (temporary) A product listing with filters is laid out like this: the type chips, the count and the page size share one row above everything (the chips scroll sideways when short of room, the count and page size stay at the right); below it a vertical filter panel on the left starts level with the first card and does not stick; the cards sit in a grid of 2 columns. On a phone the panel is a collapsed toggle without a card around it. Selects in the panel apply as soon as they change; numeric fields apply with Enter or the panel's primary button (B-03).
 
 **Before designing**
 - U-01 State the screen's job and the one decision on it; build hierarchy around it.
@@ -62,6 +69,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - U-03 Lead with the one fact people open the screen for (price, next charge, status, deadline): first, largest, alone.
 - U-04 A card or row states the latest fact that matters, not a vanity number or chart.
 - U-05 Ask first the choice that changes the price or the availability (for example self-drive or with a driver) in the search form, and show prices that already include it.
+- U-06 In a row of metric tiles one tile is the primary (largest number, first) and the others are secondary; same size, same weight and a different icon color on each tile give no hierarchy.
 
 **Hierarchy and layout**
 - V-01 One primary action per screen or section.
@@ -73,6 +81,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - V-07 Same kind of element looks and behaves the same everywhere.
 - V-08 Spacing on a 4px base; a padding, margin or gap that is not a multiple of 4 is an error.
 - V-09 An important notice (a card or hold about to expire, a failure, a changed price) is styled as content, in the page's own layout and type and next to what it concerns, not as an ad (a bright full-width block, promotional imagery, a banner at the top).
+- V-10 Status text about a list (a count, or a range such as "13–24 of 37 cars") sits in the list's header row, aligned to the end, next to the filters or chips, not on a line of its own.
 
 **Typography**
 - T-01 At most 2 font families and one fixed type scale.
@@ -112,6 +121,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - C-21 Use the conventional meanings for state (C-02) and treat brand meanings (blue for trust, red for excitement) as conventions to check against the market, not as laws.
 - C-22 Start a palette from `references/color.md` (a hue family per product type with measured contrast), shift the hue, and write the start and the shift in `DESIGN.md`; a starting palette is never shipped as it is.
 - C-23 Category colors for charts and legends: at most eight hues, different in lightness as well as hue, labelled directly, each hue matching the color people already attach to the word, and stable across the product (the Okabe and Ito set is a safe default).
+- C-24 A texture, pattern or image behind content is a style decision. It is chosen from the chosen style's row in `references/backgrounds.md`, written in `DESIGN.md` with its reason, used on one region only (the hero, an empty state or a page edge), never directly behind body text, a form or a table, and checked at its lightest and darkest point under any text in both themes. A flat page with a clear hierarchy is not a defect.
 
 **Accessibility**
 - A-01 Everything works by keyboard; focus order follows reading order; focus always visible, never hidden.
@@ -147,6 +157,9 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - I-17 On a small screen the total and the one primary button stay in view (a bar fixed to the bottom of the screen) and the breakdown is one tap away.
 - I-18 Nothing interrupts before the user has acted: no modal, guided tour, banner or permission prompt on arrival; ask for notifications only after a relevant action.
 - I-19 Teach in context, not up front: no tutorial or tour before the first action; empty states and inline hints carry the guidance, and any tour can be skipped and never blocks the page.
+- I-20 A button that commits a result names the figure it commits: "Pay Rp 1.200.000", "Show 9 cars"; on a filter panel the number updates live as choices change and reaches zero before a dead end is submitted.
+- I-21 Put the fastest path above the fields: a wallet or saved payment, recent searches and nearby places come first, so one tap replaces typing; the empty state of a search is a list, not a blank box.
+- I-22 A multi-step input on a small screen shows one task at a time, and each finished step folds into one line (label and chosen value) that reopens on tap, so the current step is the only open one.
 
 **Forms**
 - F-01 One column, label above input, related fields grouped under a heading.
@@ -159,15 +172,21 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - F-08 Input border 3:1 at rest; error turns the border red after blur, message linked by `aria-describedby`.
 - F-09 Fill in what the system already knows (a lookup from a postcode, saved details, defaults, autofill) and count the keystrokes before and after; a field the user types that the system could supply is a defect.
 - F-10 A submit or search that cannot proceed says why next to the control and moves focus to the cause; it never does nothing silently.
+- F-11 A select keeps its arrow clear of the border. Remove the native arrow (`appearance: none`), draw one chevron in `currentColor` (a bordered pseudo-element on a wrapper, `pointer-events: none` so the whole control still opens) at least 16px from the edge, and give the select enough right padding that the text never runs under it. Check it in both themes.
+- F-12 A submit button never moves: error messages go in space reserved under their field or in one summary that links to each field, and on a long form the button sits in a fixed bar.
+- F-13 Style the autofilled state (`:autofill`): a filled field keeps the theme's surface and text tokens, text stays at 4.5:1 (C-03) and the label stays visible.
+- F-14 A digit code or identifier (verification code, postal code, card, phone) is `type="text"` with `inputmode="numeric"` (or `tel`), a `pattern` and the right `autocomplete` (for example `one-time-code`), never `type="number"`.
+- F-15 A screen whose one job is to type something (a note, a search, a new record) opens with focus in its first field, with no extra "Create" step before typing; the hint sits in the field (placeholder color, 4.5:1, C-13) and goes on the first key. On a phone only when the keyboard does not hide the page.
 
 **Buttons**
 - B-01 Hit area 44x44 even if the painted button is smaller; the padding belongs to the element.
 - B-02 Label is verb plus object ("Create workspace"), never "Submit" or "OK".
-- B-03 One filled primary per view; the secondary is an outline or plain text.
+- B-03 One filled primary per section: every form or panel with its own submit (a search card, a filter panel, a dialog) has one, and that submit is the filled button even when the page has another primary elsewhere; the secondary action in that section (Clear, Cancel) is an outline or plain text, and a section's submit is never demoted to plain text because the page already has a primary.
 - B-04 Loading keeps the button width, disables it, and one click sends one request.
 - B-05 Focus is a 2px accent outline (text color if the accent is under 3:1) with 2px offset; a border shade change alone does not count.
 - B-06 A disabled control says why, next to it or by `aria-describedby`.
 - B-07 Secondary actions of a card or row go behind one overflow menu; at most one visible action.
+- B-08 Where a form's actions sit: in a form or panel inside the page flow, align the actions with the left edge of the fields (primary first, then the plain secondary), which is where eye-tracking and survey-form work say people look for the button; in a dialog, sheet or step footer, right-align them with the primary farthest right. Use one order across the product; a placement chosen by the owner (P-07) is applied everywhere and written in DESIGN.md.
 
 **Status badges**
 - G-01 Four hues, four meanings: success, warning, danger, neutral (info uses neutral).
@@ -196,10 +215,11 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - N-07 Where the user chooses between alternatives (plans, car types, options), show about three to five up front with the recommended one marked and the rest behind one "more" control.
 - N-08 Navigation holds destinations, not commands: a command such as Sign out lives in the account area (or an account menu), not in the row of destination links, and a button never takes the look of a link beside real links.
 - N-09 The header has two groups with a wider gap between them than inside them: destinations next to the brand, and tools (language, theme) then the account at the far right, the account last; the order is the same on every page.
-- N-10 On a phone the header is the brand plus one row of navigation: what does not fit becomes a conventional icon (M-04) or moves to the footer; a hidden label stays visible to assistive tech, and an icon-only current item gets a non-text mark such as an underline. Measure the rows at 375 and 320px.
+- N-10 On a phone the header is the brand plus one row of navigation: what does not fit becomes a conventional icon (M-04) or moves to the footer; a hidden label stays visible to assistive tech, and an icon-only current item gets a non-text mark that is not an underline (a background tint or a 2px bar, P-04). Measure the rows at 375 and 320px.
 - N-11 A language switch shows the other language's own name or its short code, keeps the choice (cookie or address), sets the page's lang attribute, and sits in the header only when there is room, otherwise in the footer.
 - N-12 A header sticks only where the screen has height to spare (desktop width, about 1024px and up): a solid surface, no transparency over page content, and `scroll-padding-top` equal to its height so focus and anchors are never hidden under it; on a phone it scrolls away.
 - N-13 On a phone, 3 to 5 top-level destinations live in a bottom tab bar (icon plus word, the current one marked by more than color, safe-area padding, content never hidden under it); it is left out of task pages (detail, checkout, forms), which carry their own way back; beyond 5 destinations, a last tab opens a drawer.
+- N-14 Paging a long list: show the range ("13–24 of 37", V-10), keep the page in the address, and move the view to the top of the results after a page change, below any sticky header (N-12). Filters, the type chips and a sort come first, because they shorten the list more than paging does. The page size and the look of the pager are the owner's temporary preference, P-05.
 
 **Copy**
 - W-01 User's words, plain language, active voice, sentence case.
@@ -207,15 +227,16 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - W-03 Errors never blame, never show raw codes; state cause and fix.
 - W-04 Nothing is stated as fact that was not checked: a number, price, policy, rating, testimonial or person comes from the product's data or code or from a source you read. A page the product needs (help, FAQ, terms, descriptions) is not left empty because the facts are unknown: research first, write from what you found, record the sources, and mark as sample what the owner must confirm. No decorative emoji.
 - W-05 No fake urgency: countdowns only for real deadlines (and no reset on reload), "only N left" only if true, discounts only against the 30-day lowest price.
-- W-08 Costs that are not in the price (paid to a third party on the spot, a deposit, fuel, a driver's meal) are stated in their own block before the commit button, with the amount when it is known.
 - W-06 Headline and lead say what the product does for whom, in concrete words; no adjective slogans.
 - W-07 Proof is a named quote with a result and its unit; no unverifiable "trusted by N"; if there is none, leave it out.
+- W-08 Costs that are not in the price (paid to a third party on the spot, a deposit, fuel, a driver's meal) are stated in their own block before the commit button, with the amount when it is known.
 - W-09 Copy is concise, scannable and objective: about half the words, headings and lists, and facts instead of promotion.
 
 **Responsive and performance**
 - R-01 Smallest screen first; test at 320, 768, 1280 px.
 - R-02 Images, video, embeds have dimensions or `aspect-ratio`; lazy-load only below the fold.
 - R-03 No render-blocking third-party scripts.
+- R-04 On a phone, the primary action sits in the lower half within thumb reach, fixed bars and sheets add the safe-area inset (`env(safe-area-inset-bottom)`) so nothing hides under the home bar, and an input never triggers page zoom (16px text, F-07).
 
 ## Tells of slop (check these before showing the work)
 
@@ -240,6 +261,7 @@ These are what the rules above are meant to catch. If the screen shows one, fix 
 - A headline of adjectives ("Supercharge your workflow"), Fast / Secure / Easy icon cards, or "trusted by 10,000+ users" with no source (W-06, M-10, W-07).
 - A decorative gradient blob behind the hero instead of color on the product (C-07, C-09).
 - Two equal buttons side by side, or a purple-to-pink gradient on a button (B-03, C-12).
+- A form or panel whose submit is plain text or outlined because another section of the page already has a filled primary (B-03).
 - A table with zebra stripes, centered numbers, blank cells, wrapping rows or a permanent column of icons (L-01 to L-05).
 - A notice the user must see that looks like an ad, or a card carousel whose cards fit exactly with no peek (V-09, L-06).
 - A white page with white cards: one flat zone instead of two (C-08).
@@ -277,7 +299,7 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] MEASURE: `offGrid` is empty (V-08)
 - [ ] MEASURE: `shadows` has at most two levels, or the style file allows a third (D-01); radii nested as outer = inner + padding where shapes sit in shapes (D-02)
 - [ ] MEASURE: `inputsSmallText` and `disabledWithoutReason` are empty (F-07, B-06)
-- [ ] Buttons: verb plus object labels, one filled primary, loading keeps width and sends one request, focus is a ring (B-02 to B-05); statuses are tinted, carry an icon and a state word (G-01 to G-05)
+- [ ] Buttons: verb plus object labels, one filled primary per section (each form or panel with its own submit), loading keeps width and sends one request, focus is a ring (B-02 to B-05); statuses are tinted, carry an icon and a state word (G-01 to G-05)
 - [ ] Data views load with a skeleton of the real layout, optimistic updates only for safe actions, consequences shown before confirm (I-07, I-08, I-11)
 - [ ] The first screen leads with the one fact people came for (U-03)
 - [ ] MEASURE: `placeholderLowContrast` is empty, `alphaTextColors` is 0, `shadowIssues` shows no single-layer or pure-black shadow, `justified` is 0, and `onlyDefaultFonts` is false or explained in DESIGN.md (C-13, C-14, D-01, T-10, T-09)
