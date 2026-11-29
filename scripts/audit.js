@@ -103,6 +103,13 @@
   const defaultFontNames = ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif', 'ui-monospace', 'Menlo', 'Consolas', 'monospace', 'ui-sans-serif', 'serif'];
   const onlyDefaultFonts = Object.keys(fonts).every(f => defaultFontNames.includes(f));
   const shadowIssues = { singleLayer: Object.keys(shadows).filter(sh => sh.split('rgb').length - 1 < 2).length, pureBlack: Object.keys(shadows).filter(sh => sh.includes('rgba(0, 0, 0')).length };
+  const isNumberCell = t => { const x = t.replace('Rp', '').replace(/[ .,%+-]/g, ''); return x.length > 0 && [...x].every(ch => ch >= '0' && ch <= '9'); };
+  const tableCells = [...document.querySelectorAll('td')].filter(visible);
+  const numberCells = tableCells.filter(td => isNumberCell(td.textContent.trim()));
+  const tableNumbersNotRight = numberCells.filter(td => !['right', 'end'].includes(getComputedStyle(td).textAlign)).length;
+  const tableNumbersNotTabular = numberCells.filter(td => !getComputedStyle(td).fontVariantNumeric.includes('tabular-nums')).length;
+  const tableEmptyCells = tableCells.filter(td => td.textContent.trim() === '' && !td.querySelector('img,svg,input,button')).length;
+  const tableZebra = [...document.querySelectorAll('table')].some(t => { const rows = [...t.querySelectorAll('tbody tr')].filter(visible); if (rows.length < 4) return false; const bgs = rows.map(r => getComputedStyle(r).backgroundColor); return bgs.every((b, i) => i < 2 || b === bgs[i - 2]) && bgs[0] !== bgs[1]; });
   return JSON.stringify({
     url: location.pathname,
     theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
@@ -116,6 +123,7 @@
     shadowLevels: Object.keys(shadows).length,
     inputsSmallText, disabledWithoutReason,
     placeholderLowContrast, justified, alphaTextColors, onlyDefaultFonts, shadowIssues,
+    tables: { cells: tableCells.length, tableNumbersNotRight, tableNumbersNotTabular, tableEmptyCells, tableZebra },
     inventory: { fonts, fontSizes: sizes, radii, borderWidths: borders, shadows }
   });
 })()

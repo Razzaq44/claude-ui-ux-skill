@@ -8,7 +8,7 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The part Claude reads every time: a five-step workflow, 115 one-line rules, and a delivery checklist |
+| `SKILL.md` | The part Claude reads every time: a five-step workflow, 126 one-line rules, and a delivery checklist |
 | `references/rules.md` | The same rules with the reason and evidence behind each one |
 | `references/styles.md` | A short index of the twelve styles. Each style has its own file in `references/styles/` with roots, tokens, a "never" list, and reference sites, so only the chosen one is read |
 | `references/sources.md` | Citations, with a note on which ones I actually verified |

@@ -47,6 +47,8 @@ Each rule has a **Why** line with its reason and an evidence tag. Keys in bracke
   Why: words are part of the design; generic copy makes any layout read as a template, and vague claims lower credibility [FOG03]; heuristic 2 asks for the user's real-world language [NIE94]. EMP.
 - M-09 Signature log: before choosing the M-06 decision, read `references/signatures-log.md`. Do not reuse a signature already logged for the same style in another project unless the user asks. After the user accepts the design, append one line: date, project, style, signature.
   Why: a preset applied the same way everywhere becomes a new template; tracking signatures keeps each project's identity its own (S-03 consistency applies within a project, not across projects). CONV.
+- M-10 Show the product, not the adjectives. Where a page would list features as icon cards with one-word claims (Fast, Secure, Easy), show the real product instead: a screenshot or the actual component with real data, and one concrete result.
+  Why: generic feature cards fit every product, which is the sign of a template (M-07); a real screen proves the claim [DM]. PRA, CONV.
 
 ## Style selection and consistency (do this first)
 
@@ -170,6 +172,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: one heavy black layer reads as dirt, two soft tinted layers read as depth; one light direction keeps it believable; elevation should mean "on top of" (M-01 [NOR13]) [DM]. The audit reports `shadowIssues` (single-layer and pure-black shadows). CONV.
 - D-02 Nested radius: when a rounded shape sits inside a rounded container, the outer radius is the inner radius plus the padding between them (inner 8 + padding 16 = outer 24). The same radius on both leaves an uneven gap at the corner. Where the inner shape is far from the corner, write in `DESIGN.md` that the rule is not applied and why. It applies only where the inner shape sits near the container's corner (padding of about 16px or less); the style's radius scale wins where they differ (P-02).
   Why: concentric curves keep a constant gap around the corner; equal radii leave a thick wedge there [DM]. Geometry, but the exact practice is a CONV.
+- D-03 In dense data screens (tables, lists, panels) structure comes from 1px low-contrast borders (about 8% of the text color) and surface steps, not from shadows. Shadows are kept for layers that float (menus, dialogs, sticky bars).
+  Why: dozens of shadowed rows read as noise; a hairline does the grouping (common region [PAL92], M-02) [DM]. The audit's `shadows` shows whether rows carry one. CONV.
 
 ## Accessibility
 
@@ -214,6 +218,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: error prevention and user control [NIE94]; WCAG 3.3.4 for legal and financial data [WCAG]; the prorated amount shown before confirming is the practitioner example [DM]. STD (3.3.4), PRA.
 - I-12 Before something irreversible or financial happens, show one review screen that lists who, how much, the fee and when. After the submit, show the status as a timeline of named steps with the current one marked (Sent, Processing, Completed); never leave the user on a bare "Pending".
   Why: error prevention and visibility of system status (heuristics 5 and 1 [NIE94]); WCAG 3.3.4 for financial data [WCAG]; the banking example [DM]. STD, PRA.
+- I-13 Feedback timing: a hover or press shows within about 80 ms, any transition finishes within 150 ms, and nothing overshoots or bounces in a utility screen. Larger changes follow I-06.
+  Why: the 0.1 s response limit [NIE93]; the Linear example uses 80 ms hover, 150 ms at most and no overshoot [DM]. PRA, CONV.
 
 ## Forms
 
@@ -268,6 +274,19 @@ These are the owner's taste defaults. They apply unless the project's design sys
 - G-07 A list of transactions or events carries three facts on every row: who or what, how much, and which way (a + or - sign and the word, not only a color).
   Why: WCAG 1.4.1 use of color [WCAG]; the banking example shows direction before anything else is read [DM]. STD, PRA.
 
+## Tables and lists
+
+- L-01 Numbers are right-aligned with tabular figures (`font-variant-numeric: tabular-nums`), text is left-aligned, and a header aligns with its column.
+  Why: right-aligned digits line up by place value, so a column reads like a receipt and can be compared at a glance [DM, BRI04]. The audit reports `tableNumbersNotRight` and `tableNumbersNotTabular`. CONV.
+- L-02 Rows are separated by one hairline and a hover or focus state. No zebra stripes unless the table is very wide (about 12 columns or more).
+  Why: stripes compete with the content and make every row shout; a hairline plus hover does the job [DM]. The audit reports `tableZebra`. CONV.
+- L-03 Row height is a decision. The default is tall enough that a row holding a control meets A-02 (44px). An opt-in compact density may go down to 32px only if controls stay 24px or more with spacing (WCAG 2.5.8); a comfortable density (about 56px) suits review work. Name the densities after the work (for example Ops, Everyday, Review) in `DESIGN.md`.
+  Why: density reads as competence to experts, but cramped rows hurt touch targets [WCAG 2.5.8, DM]. STD (target floor), CONV.
+- L-04 An empty cell shows a dash, not a blank, so "missing" differs from zero and from "still loading". Long text truncates to one line with the full text on hover and focus; numbers and IDs never truncate; a row never wraps to a second line.
+  Why: a blank cell is a question to the reader; one line per row keeps the grid scannable (visibility of status, heuristic 1 [NIE94]) [DM]. The audit reports `tableEmptyCells`. CONV.
+- L-05 Row actions appear on hover and on keyboard focus and are always reachable by keyboard; on touch they sit behind a kebab menu (B-07). There is no permanent column of identical icons, and the sort arrow shows only on the active column.
+  Why: fifty rows of identical icons are noise; reveal on focus keeps keyboard users equal to pointer users (A-01 [WCAG]) [DM]. STD (keyboard), CONV.
+
 ## Navigation and information architecture
 
 - N-01 Each set of parallel choices (navigation, filter chips, tabs) contains only what the task needs. When a set grows beyond what can be scanned at a glance (about 7 items), group it under headings or collapse it.
@@ -280,6 +299,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: a control is a promise (signifier [NOR13]); broken promises lower credibility [FOG03]. EMP.
 - N-05 A toolbar or menu shows the 3 to 5 tools people use every day, gives one of them the accent, puts a word under or beside every icon (except the universally known ones, M-04), moves rare tools behind "More", groups what is left by job, and gives experts keyboard shortcuts. Twelve equal icons make people hunt.
   Why: decision time rises with the number of equal choices (Hick-Hyman [HIC52, HYM53]); labelled icons are recognised better (M-04 [WIE99]) [DM]. EMP, PRA.
+- N-06 A dense app (back office, admin) offers keyboard shortcuts for frequent actions, shows each shortcut beside its action (menu or tooltip), and has one command palette (for example Ctrl or Cmd K) that reaches every action.
+  Why: accelerators for expert users are heuristic 7 [NIE94]; "the UI answers first" is the Linear pattern [DM]. THEORY, PRA.
 
 ## Copy
 
@@ -293,6 +314,10 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: fabricated or unverifiable claims lower perceived credibility of the whole site [FOG03]; emoji used as decoration fails M-01 [TUF83]. EMP.
 - W-05 No fake urgency or scarcity. A countdown exists only for a real deadline (a booking hold, a sale that really ends) and does not reset on reload. "Only N left" appears only when it is true. A discount is shown only against the lowest price of the last 30 days. A code that "expires tonight" really does.
   Why: invented urgency is a dark pattern that lowers credibility once noticed (W-04 [FOG03]); the 30-day lowest-price comparison is the EU practice the reel cites [DM]. EMP (credibility), CONV (the 30-day rule is jurisdiction-specific).
+- W-06 The headline and the lead line say what the product does and for whom, in concrete words ("Close the month in one afternoon"). No adjective slogans ("Supercharge your workflow with AI"). Test: the line contains at least one word about the product's real task.
+  Why: M-08 forbids generic marketing lines; a headline made of adjectives could belong to any product and says nothing the visitor can check (credibility [FOG03]) [DM]. PRA.
+- W-07 Proof is a real, attributable fact: a named quote with a role and a result with its unit ("We closed August in three hours. It used to take a week."), not a bare count such as "trusted by 10,000+ users" that nobody can check. With no real quote, leave the proof out (W-04).
+  Why: unverifiable claims lower credibility [FOG03]; one specific, attributable quote is believable [DM]. EMP, PRA.
 
 ## Responsive and performance
 

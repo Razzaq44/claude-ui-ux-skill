@@ -39,6 +39,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - M-07 Three concrete details from the subject's own vocabulary, used as content or structure. If they fit any product, revise.
 - M-08 Copy and sample data come from the real subject; no generic marketing lines or lorem ipsum; label honest placeholders.
 - M-09 Do not reuse a signature logged for the same style in another project; log yours after the user accepts.
+- M-10 Show the product, not the adjectives: no Fast / Secure / Easy icon cards; show the real UI and one concrete result.
 
 **Style and consistency**
 - S-01 Use `DESIGN.md` if present; otherwise ask the user to choose a style before coding.
@@ -111,6 +112,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 **Shape and depth**
 - D-01 Soft shadows (when the style has them) are a named scale of two levels (a third only if the style asks): two layers each, tinted neutral at about 8%, never pure black at 25%, light from above (x = 0, y > 0); a style's own shadow rule replaces this.
 - D-02 Nested radius: outer = inner + padding; only where the inner shape is near the corner; the style's radius scale wins; record when waived.
+- D-03 Dense data screens get structure from 1px low-contrast borders and surface steps, not shadows; shadows only for floating layers.
 
 **Interaction and states**
 - I-01 Distinct hover, focus, active, and disabled states.
@@ -125,6 +127,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - I-10 Warn before it fails (expiring card, quota, hold), at the place and with the action that fixes it.
 - I-11 Show the consequence in numbers before the confirm button.
 - I-12 A review screen (who, how much, fee, when) before anything irreversible; then a status timeline with the current step marked.
+- I-13 Hover and press respond in about 80 ms, transitions end within 150 ms, no overshoot in utility screens.
 
 **Forms**
 - F-01 One column, label above input, related fields grouped under a heading.
@@ -154,12 +157,20 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - G-06 Dense lists: a small colored dot plus one word for status.
 - G-07 A transaction row carries who or what, how much, and which way (+ or -, not only color).
 
+**Tables and lists**
+- L-01 Numbers right-aligned with tabular figures, text left-aligned.
+- L-02 One hairline between rows plus hover; no zebra unless about 12 columns or more.
+- L-03 Row height is a decision: 44px default with controls, opt-in compact (32px, controls 24px or more) and comfortable (about 56px).
+- L-04 An empty cell shows a dash; truncate to one line with the full text on hover and focus; numbers and IDs never truncate.
+- L-05 Row actions reveal on hover and focus (kebab on touch); no permanent icon column; sort arrow only on the active column.
+
 **Navigation**
 - N-01 Choice sets hold only what the task needs; group or collapse beyond about 7 (CONV number).
 - N-02 User always knows where they are: active state, page title, breadcrumbs when deep.
 - N-03 Follow conventions users already know.
 - N-04 Every link and button does something real; unbuilt features removed or labelled.
 - N-05 Toolbars: 3 to 5 daily tools, one accent, a word on every icon (except universal ones), rare tools behind "More", grouped by job, shortcuts for experts.
+- N-06 Dense apps: shortcuts shown beside actions and one command palette that reaches every action.
 
 **Copy**
 - W-01 User's words, plain language, active voice, sentence case.
@@ -167,6 +178,8 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - W-03 Errors never blame, never show raw codes; state cause and fix.
 - W-04 No invented metrics, testimonials, people, or claims; label placeholders; no decorative emoji.
 - W-05 No fake urgency: countdowns only for real deadlines (and no reset on reload), "only N left" only if true, discounts only against the 30-day lowest price.
+- W-06 Headline and lead say what the product does for whom, in concrete words; no adjective slogans.
+- W-07 Proof is a named quote with a result and its unit; no unverifiable "trusted by N"; if there is none, leave it out.
 
 **Responsive and performance**
 - R-01 Smallest screen first; test at 320, 768, 1280 px.
@@ -193,6 +206,10 @@ These are what the rules above are meant to catch. If the screen shows one, fix 
 - A countdown, "only 3 left" or a "50% off" that the data does not back (W-05).
 - A card with a vanity chart and no latest fact; a toolbar of twelve equal icons (U-04, N-05).
 - Justified body text; a gray placeholder near 2:1 (T-10, C-13).
+- A headline of adjectives ("Supercharge your workflow"), Fast / Secure / Easy icon cards, or "trusted by 10,000+ users" with no source (W-06, M-10, W-07).
+- A decorative gradient blob behind the hero instead of color on the product (C-07, C-09).
+- Two equal buttons side by side, or a purple-to-pink gradient on a button (B-03, C-12).
+- A table with zebra stripes, centered numbers, blank cells, wrapping rows or a permanent column of icons (L-01 to L-05).
 
 ## Delivery gate (run before saying the work is done)
 
@@ -228,6 +245,8 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] The first screen leads with the one fact people came for (U-03)
 - [ ] MEASURE: `placeholderLowContrast` is empty, `alphaTextColors` is 0, `shadowIssues` shows no single-layer or pure-black shadow, `justified` is 0, and `onlyDefaultFonts` is false or explained in DESIGN.md (C-13, C-14, D-01, T-10, T-09)
 - [ ] No countdown, scarcity or discount that the data does not back (W-05); irreversible actions have a review screen and a status timeline (I-12)
+- [ ] MEASURE: for any table, `tableNumbersNotRight`, `tableNumbersNotTabular`, `tableEmptyCells` are 0 and `tableZebra` is false unless the table is about 12 columns wide (L-01, L-02, L-04)
+- [ ] No adjective headline, generic icon feature cards or unsourced "trusted by N" claim; the page shows the real product (W-06, W-07, M-10)
 - [ ] No dead links, no fake data, no decorative emoji (N-04, W-04)
 - [ ] Choice sets scannable, grouped when large (N-01)
 - [ ] Copy plain, action-named, consistent (W-01, W-02, W-03)
