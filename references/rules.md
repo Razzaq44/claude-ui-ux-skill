@@ -284,6 +284,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: a field the system can fill is a defect (F-09); in the reels' Stripe demo wallets cut 6 fields to 1 tap, and the Airbnb search showed recent searches before any keystroke. Demo figures, so CONV. PRA.
 - I-22 A multi-step input on a small screen shows one task at a time, and each finished step folds into one line (label and chosen value) that reopens on tap, so the current step is the only open one.
   Why: one decision at a time lowers the load per screen, and the folded line keeps the answer visible and editable. Complements I-15 (all steps visible joined by a line). Seen in the Design Motion Airbnb search reel (where, when, who), 2026-11-29. PRA, CONV.
+- I-23 A promotion code field is optional and plain: a labelled field with an apply button under the rental choices, never a prompt or pop-up before the user has chosen; the outcome is said in words next to the field (applied, not used because a bigger discount already applies, or the exact reason it was refused), the discount is its own line with a minus sign before the total, and the number the server returns replaces any estimate once it arrives. A sale shows its real end as a date and time, not a ticking timer (W-05).
+  Why: the customer must see what changed and why (feedback, I-02; F-10 for a refused input), and a discount folded into a new total cannot be checked (I-11, G-07). Enter in the field applies the code and never books, because a booking is irreversible (I-04, I-12). Derived from building vouchers and automatic discounts in go-rent-web, not from a study. PRA, CONV.
 
 ## Forms
 
