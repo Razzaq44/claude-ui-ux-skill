@@ -1,6 +1,8 @@
 // Run in the rendered page (browser devtools or a browser tool's JS execution). Returns a JSON string.
 // Usage: eval(await (await fetch('/path/to/audit.js')).text())  or paste the file body.
+// Both themes in one call: set window.__auditThemes = ['light', 'dark'] first; the script sets data-theme on <html> for each, measures with transitions switched off, then restores it.
 (() => {
+  const audit = () => {
   const parse = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
   const lum = ({ r, g, b }) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   // Background images and gradients are ignored; compositing uses background colors only, so pages with text over images need a manual worst-case check.
@@ -110,9 +112,46 @@
   const tableNumbersNotTabular = numberCells.filter(td => !getComputedStyle(td).fontVariantNumeric.includes('tabular-nums')).length;
   const tableEmptyCells = tableCells.filter(td => td.textContent.trim() === '' && !td.querySelector('img,svg,input,button')).length;
   const tableZebra = [...document.querySelectorAll('table')].some(t => { const rows = [...t.querySelectorAll('tbody tr')].filter(visible); if (rows.length < 4) return false; const bgs = rows.map(r => getComputedStyle(r).backgroundColor); return bgs.every((b, i) => i < 2 || b === bgs[i - 2]) && bgs[0] !== bgs[1]; });
-  return JSON.stringify({
+  const toRgb = value => { const p = document.createElement('span'); p.style.color = value; document.body.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return c; };
+  const tokenNames = {};
+  const rootStyle = getComputedStyle(document.documentElement);
+  const collectTokens = rules => { for (const rule of rules) { if (rule.style) for (const n of rule.style) if (n.startsWith('--') && !(n in tokenNames)) tokenNames[n] = true; if (rule.cssRules) collectTokens(rule.cssRules); } };
+  for (const sheet of document.styleSheets) { try { collectTokens(sheet.cssRules); } catch (e) { } }
+  const colorOfToken = {};
+  Object.keys(tokenNames).forEach(n => { const v = rootStyle.getPropertyValue(n).trim(); if (!v || !CSS.supports('color', v)) return; const c = toRgb(`var(${n})`); (colorOfToken[c] = colorOfToken[c] || []).push(n); });
+  const accentName = ['--cta', '--accent', '--primary', '--brand'].find(n => rootStyle.getPropertyValue(n).trim());
+  const accentColor = accentName ? toRgb(`var(${accentName})`) : null;
+
+  const pageBgColor = (() => { const b = parse(getComputedStyle(document.body).backgroundColor), h = parse(getComputedStyle(document.documentElement).backgroundColor); const c = b && b.a > 0 ? getComputedStyle(document.body).backgroundColor : h && h.a > 0 ? getComputedStyle(document.documentElement).backgroundColor : 'rgb(255, 255, 255)'; return c; })();
+  const pageArea = Math.max(1, document.documentElement.scrollWidth * document.documentElement.scrollHeight);
+  const painted = new Map();
+  document.querySelectorAll('body *').forEach(el => { if (!visible(el)) return; const c = getComputedStyle(el).backgroundColor, p = parse(c); if (!p || p.a < 0.5) return; const r = el.getBoundingClientRect(); if (r.width * r.height >= 1) painted.set(el, [c, r.width * r.height]); });
+  const areaByColor = {};
+  painted.forEach(([c, a], el) => { let inner = 0; painted.forEach(([, a2], f) => { if (f !== el && el.contains(f) && (f.parentElement === el || !painted.has(f.parentElement))) inner += a2; }); areaByColor[c] = (areaByColor[c] || 0) + Math.max(0, a - inner); });
+  const paintedTotal = Object.values(areaByColor).reduce((x, y) => x + y, 0);
+  areaByColor[pageBgColor] = (areaByColor[pageBgColor] || 0) + Math.max(0, pageArea - paintedTotal);
+  const areas = Object.entries(areaByColor).map(([color, a]) => ({ color, token: (colorOfToken[color] || []).join(' '), pct: +(100 * a / pageArea).toFixed(1) })).filter(x => x.pct >= 1 || x.color === accentColor).sort((x, y) => y.pct - x.pct);
+  const accentPct = accentColor ? +(100 * (areaByColor[accentColor] || 0) / pageArea).toFixed(1) : null;
+  const accent = accentColor ? {
+    token: accentName, color: accentColor, areaPct: accentPct,
+    fillElements: [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).backgroundColor === accentColor).length,
+    textElements: [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).color === accentColor && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).length
+  } : null;
+  const zones = { dominantPct: areas[0] ? areas[0].pct : 0, secondPct: areas[1] ? areas[1].pct : 0, accentPct };
+  zones.withinRange = zones.dominantPct >= 45 && zones.dominantPct <= 75 && zones.secondPct >= 15 && zones.secondPct <= 45 && (accentPct === null || accentPct <= 10);
+
+  const focusables = [...document.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled])')].filter(visible).slice(0, 6);
+  const previouslyFocused = document.activeElement;
+  const focusRing = { checked: focusables.length, measured: 0, none: [], lowContrast: [], note: '' };
+  const measureFocus = el => { const cs = getComputedStyle(el); const name = (el.textContent || el.name || el.type || el.tagName).trim().slice(0, 30); focusRing.measured++; const hasOutline = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2; if (!hasOutline && cs.boxShadow === 'none') { focusRing.none.push(name); return; } if (hasOutline) { const oc = parse(cs.outlineColor); if (oc) { const cr = ratio(oc, bgOf(el.parentElement || el)); if (cr < 3) focusRing.lowContrast.push({ name, ratio: +cr.toFixed(2) }); } } };
+  if (previouslyFocused && previouslyFocused !== document.body && previouslyFocused.matches(':focus-visible')) measureFocus(previouslyFocused);
+  focusables.forEach(el => { el.focus(); if (el.matches(':focus-visible')) measureFocus(el); });
+  if (!focusRing.measured) focusRing.note = 'script focus did not match :focus-visible; press Tab in the browser tool, then run the audit again so the focused control is measured';
+  if (previouslyFocused && previouslyFocused.focus && previouslyFocused !== document.body) previouslyFocused.focus(); else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+
+  return {
     url: location.pathname,
-    theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+    theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     viewport: innerWidth, horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
     contrast: { checked, fails: contrastFails.length, failures: contrastFails.slice(0, 10), bodyText },
     smallTargets: { count: smallTargets.length, items: smallTargets.slice(0, 10) },
@@ -120,10 +159,19 @@
     type: { distinctSizes: Object.keys(sizes).length, distinctWeights: Object.keys(weights).length, weights, headingLeading, bodyLeading, headingLeadingTooLoose: headingLeading.filter(h => h.ratio > 1.3).length },
     spacing: { offGridCount: Object.keys(offGridMap).length, offGrid: offGridMap },
     chromatic: { fillElements, textElements, total: fillElements + textElements, fillHues, textHues, fillColors },
+    accent, areas, zones, focusRing,
     shadowLevels: Object.keys(shadows).length,
     inputsSmallText, disabledWithoutReason,
     placeholderLowContrast, justified, alphaTextColors, onlyDefaultFonts, shadowIssues,
     tables: { cells: tableCells.length, tableNumbersNotRight, tableNumbersNotTabular, tableEmptyCells, tableZebra },
     inventory: { fonts, fontSizes: sizes, radii, borderWidths: borders, shadows }
-  });
+  };
+  };
+  const run = () => { const s = document.createElement('style'); s.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}'; document.head.appendChild(s); try { return audit(); } finally { s.remove(); } };
+  const themes = window.__auditThemes;
+  if (!Array.isArray(themes) || !themes.length) return JSON.stringify(run());
+  const original = document.documentElement.dataset.theme, results = {};
+  themes.forEach(t => { document.documentElement.dataset.theme = t; results[t] = run(); });
+  if (original === undefined) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = original;
+  return JSON.stringify(results);
 })()

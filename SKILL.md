@@ -15,29 +15,30 @@ Evidence tags: STD standard (WCAG 2.2), EMP study, THEORY established theory, PR
 Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen; read it first.
 
 1. **Style** (S-01..S-06). Read `DESIGN.md` at the project root. If it names a style or "existing", use it. Otherwise read the short index `references/styles.md`, show the user the gallery (`assets/gallery.html` in this skill folder; open it in a browser, or tell the user to) and ask with AskUserQuestion: first the family (Clean and functional, Typographic and formal, Warm and natural, Bold and expressive), then the style. After the choice, read only that style's file in `references/styles/`. If the user gives a reference (URL, screenshot, video), report observed traits and the closest style, and let them confirm (S-05).
-2. **Plan**. Write the screen's job and its one decision (U-01). Write three subject-specific details (M-07). Read `references/signatures-log.md`, then pick one signature decision with its reason (M-06, M-09).
+2. **Plan**. Write the screen's job and its one decision (U-01). List the content it needs and research every fact in it before writing (W-04). Write three subject-specific details (M-07). Read `references/signatures-log.md`, then pick one signature decision with its reason (M-06, M-09).
 3. **DESIGN.md** (S-02). Record style, roots, tokens (fonts, colors with measured contrast per theme, radius, border, shadow, spacing, motion), the signature, and the M-07 details. Every value in code comes from here (S-03).
 4. **Build** with the rules below.
-5. **Gate**. Run `scripts/audit.js` in the rendered page and answer the delivery gate. Report the numbers. Then run the blur test (C-08: `document.body.style.filter = 'blur(6px)'`, take a screenshot, expect three flat tonal zones) and read the "Tells of slop" list against the screen. A screen that passes contrast and size but fails the accent count or the blur test is not done.
+5. **Gate**. Run `scripts/audit.js` in the rendered page (set `window.__auditThemes = ['light', 'dark']` first to measure both themes in one call) and answer the delivery gate. Report the numbers. Then run the blur test (C-08: `document.body.style.filter = 'blur(6px)'`, take a screenshot, expect three flat tonal zones) and read the "Tells of slop" list against the screen. A screen that passes contrast and size but fails the accent count or the blur test is not done.
 
 ## Rules (one line each; reasons in references/rules.md)
 
 **Quick mode**
-- Q-01 A small change (one component or a few lines of an existing screen, in a project that already has `DESIGN.md`, no new screen and no new kind of component) skips the plan, the style file, and the full gate. Rules S-03 and all STD rules still apply. Run `scripts/audit.js` on the changed page in the affected theme(s) and report only the numbers the change could move: contrast for color changes, control size for size changes, overflow for layout changes, `rowMisaligned` for form rows, and the `inventory` for any new value. A new screen, a new component kind, a new value, or no `DESIGN.md` means the full workflow. When unsure, use the full workflow.
+- Q-01 A small change (one component or a few lines of an existing screen, in a project that already has `DESIGN.md`, no new screen and no new kind of component) skips the plan, the style file, and the full gate. Rules S-03 and all STD rules still apply. Run `scripts/audit.js` on the changed page in the affected theme(s) and report only the numbers the change could move: contrast for color changes, control size for size changes, overflow for layout changes, `rowMisaligned` for form rows, and the `inventory` for any new value. A new screen, a new component kind, a new value, or no `DESIGN.md` means the full workflow. Changing the palette, the accent, the page background or the fonts, or adding or removing a theme, is never quick mode, however few lines it touches. When unsure, use the full workflow.
 
 **Rule zero**
 - Z-01 Write a one-line reason and evidence tag for every design decision not covered here.
 - Z-02 Tag weak or mixed evidence CONV; never present a convention as a law.
+- Z-03 When a request conflicts with a rule, name the rule and what it will cost in one sentence before building, and let the user choose; the choice stands and the deviation is written in DESIGN.md (S-07).
 
 **Meaning**
 - M-01 Every border, fill, shadow, radius, divider, color, icon, badge, or animation must say something to the user, or it is removed. Preferences (P-xx) are the stated exception.
 - M-02 Containers only where proximity alone cannot group the content.
 - M-03 Emphasis (accent, bold, badge) only where something genuinely differs.
-- M-04 Icons carry a text label unless universally known, and always an accessible name.
+- M-04 Icons carry a text label unless the icon is conventional (search, close, menu, back, a sun or moon for the theme, and others used the same way across the web); a conventional icon needs an accessible name, a tooltip and a 44px target, and where space is short (narrow screen, toolbar, dense row) it replaces its label instead of letting the label wrap. An icon that is not conventional keeps its label.
 - M-05 Images show the real subject; no unrelated stock illustration.
 - M-06 Exactly one deliberate character decision, written down with its reason; everything else quiet.
 - M-07 Three concrete details from the subject's own vocabulary, used as content or structure. If they fit any product, revise.
-- M-08 Copy and sample data come from the real subject; no generic marketing lines or lorem ipsum; label honest placeholders.
+- M-08 Copy and sample data come from the real subject, found by research, not guessed; no generic marketing lines or lorem ipsum; a label like "sample" only where the owner's own facts (name, address, policy) cannot be known.
 - M-09 Do not reuse a signature logged for the same style in another project; log yours after the user accepts.
 - M-10 Show the product, not the adjectives: no Fast / Secure / Easy icon cards; show the real UI and one concrete result.
 
@@ -60,6 +61,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - U-02 Reuse existing components, tokens, and patterns first.
 - U-03 Lead with the one fact people open the screen for (price, next charge, status, deadline): first, largest, alone.
 - U-04 A card or row states the latest fact that matters, not a vanity number or chart.
+- U-05 Ask first the choice that changes the price or the availability (for example self-drive or with a driver) in the search form, and show prices that already include it.
 
 **Hierarchy and layout**
 - V-01 One primary action per screen or section.
@@ -70,6 +72,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - V-06 Leave whitespace; do not fill space because it is empty.
 - V-07 Same kind of element looks and behaves the same everywhere.
 - V-08 Spacing on a 4px base; a padding, margin or gap that is not a multiple of 4 is an error.
+- V-09 An important notice (a card or hold about to expire, a failure, a changed price) is styled as content, in the page's own layout and type and next to what it concerns, not as an ad (a bright full-width block, promotional imagery, a banner at the top).
 
 **Typography**
 - T-01 At most 2 font families and one fixed type scale.
@@ -91,10 +94,10 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - C-05 Accent for the primary action plus at most one other role.
 - C-06 Ship a dark theme from the same tokens via `prefers-color-scheme`; recheck C-03 in it.
 - C-07 No decorative gradients, glows, glass, or uniform shadows unless M-01 names their meaning.
-- C-08 Proportion about 60% neutral, 30% secondary surface, 10% accent; blur test shows three flat zones.
-- C-09 At most three accent-colored elements on a screen, one of them the primary action (per role in styles with several accents).
+- C-08 Proportion about 60% neutral, 30% secondary surface, 10% accent; measured by the audit's `zones` (dominant 45 to 75%, second 15 to 45%, accent up to 10%) and the blur test shows three flat zones. A white page with white cards is one zone, not two.
+- C-09 At most three accent-colored elements on a screen, one of them the primary action (per role in styles with several accents); count with the audit's `accent`, not `chromatic`.
 - C-10 Tint the neutrals with a few percent of the accent hue.
-- C-11 Accent and type personality come from the product's subject, with the reason in DESIGN.md; no default blue and no palette copied from another brand.
+- C-11 Accent and type personality come from the product's subject, with the reason in DESIGN.md; no library-default color (for example Tailwind blue-600 `#2563EB`, Material purple, Bootstrap blue) and no palette copied from another brand; derive it (start from a color the subject itself uses, then move the hue or saturation away from the default) and record the start.
 - C-12 A gradient (only if it means something) interpolates in oklch, has a middle stop if it grays, gets grain, and its text is checked at the weakest point; a style that forbids gradients wins.
 - C-13 Placeholders are text: 4.5:1.
 - C-14 Solid grays per theme for text and control borders, not black or white at partial opacity.
@@ -128,6 +131,11 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - I-11 Show the consequence in numbers before the confirm button.
 - I-12 A review screen (who, how much, fee, when) before anything irreversible; then a status timeline with the current step marked.
 - I-13 Hover and press respond in about 80 ms, transitions end within 150 ms, no overshoot in utility screens.
+- I-14 A modal, drawer or popover dims the page behind it (a scrim) so the content in focus is the figure; the dialog keeps full contrast and the page behind falls to about 3:1 or below.
+- I-15 A multi-step flow shows all its steps joined by a line, finished steps marked done and the current one marked.
+- I-16 A checkout or booking flow is a focused flow: global navigation shrinks to the logo and a way out, and nothing promotional sits between the user and the pay button.
+- I-17 On a small screen the total and the one primary button stay in view (a bar fixed to the bottom of the screen) and the breakdown is one tap away.
+- I-18 Nothing interrupts before the user has acted: no modal, guided tour, banner or permission prompt on arrival; ask for notifications only after a relevant action.
 
 **Forms**
 - F-01 One column, label above input, related fields grouped under a heading.
@@ -138,6 +146,8 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - F-06 Fields side by side in a row share one top edge and one height. Helper text goes below the whole row or in a slot every field in the row has, never inside one field where it pushes that field's input out of line. Measured: `rowMisaligned` in the audit must be empty.
 - F-07 Inputs 44px tall with 16px text (smaller text makes iOS zoom).
 - F-08 Input border 3:1 at rest; error turns the border red after blur, message linked by `aria-describedby`.
+- F-09 Fill in what the system already knows (a lookup from a postcode, saved details, defaults, autofill) and count the keystrokes before and after; a field the user types that the system could supply is a defect.
+- F-10 A submit or search that cannot proceed says why next to the control and moves focus to the cause; it never does nothing silently.
 
 **Buttons**
 - B-01 Hit area 44x44 even if the painted button is smaller; the padding belongs to the element.
@@ -163,6 +173,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - L-03 Row height is a decision: 44px default with controls, opt-in compact (32px, controls 24px or more) and comfortable (about 56px).
 - L-04 An empty cell shows a dash; truncate to one line with the full text on hover and focus; numbers and IDs never truncate.
 - L-05 Row actions reveal on hover and focus (kebab on touch); no permanent icon column; sort arrow only on the active column.
+- L-06 A horizontal list or carousel lets the next card peek (about a third visible) so the swipe is implied; cards that fit exactly hide that more exists.
 
 **Navigation**
 - N-01 Choice sets hold only what the task needs; group or collapse beyond about 7 (CONV number).
@@ -171,13 +182,21 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - N-04 Every link and button does something real; unbuilt features removed or labelled.
 - N-05 Toolbars: 3 to 5 daily tools, one accent, a word on every icon (except universal ones), rare tools behind "More", grouped by job, shortcuts for experts.
 - N-06 Dense apps: shortcuts shown beside actions and one command palette that reaches every action.
+- N-07 Where the user chooses between alternatives (plans, car types, options), show about three to five up front with the recommended one marked and the rest behind one "more" control.
+- N-08 Navigation holds destinations, not commands: a command such as Sign out lives in the account area (or an account menu), not in the row of destination links, and a button never takes the look of a link beside real links.
+- N-09 The header has two groups with a wider gap between them than inside them: destinations next to the brand, and tools (language, theme) then the account at the far right, the account last; the order is the same on every page.
+- N-10 On a phone the header is the brand plus one row of navigation: what does not fit becomes a conventional icon (M-04) or moves to the footer; a hidden label stays visible to assistive tech, and an icon-only current item gets a non-text mark such as an underline. Measure the rows at 375 and 320px.
+- N-11 A language switch shows the other language's own name or its short code, keeps the choice (cookie or address), sets the page's lang attribute, and sits in the header only when there is room, otherwise in the footer.
+- N-12 A header sticks only where the screen has height to spare (desktop width, about 1024px and up): a solid surface, no transparency over page content, and `scroll-padding-top` equal to its height so focus and anchors are never hidden under it; on a phone it scrolls away.
+- N-13 On a phone, 3 to 5 top-level destinations live in a bottom tab bar (icon plus word, the current one marked by more than color, safe-area padding, content never hidden under it); it is left out of task pages (detail, checkout, forms), which carry their own way back; beyond 5 destinations, a last tab opens a drawer.
 
 **Copy**
 - W-01 User's words, plain language, active voice, sentence case.
 - W-02 Buttons are verbs naming the result; one action keeps one name.
 - W-03 Errors never blame, never show raw codes; state cause and fix.
-- W-04 No invented metrics, testimonials, people, or claims; label placeholders; no decorative emoji.
+- W-04 Nothing is stated as fact that was not checked: a number, price, policy, rating, testimonial or person comes from the product's data or code or from a source you read. A page the product needs (help, FAQ, terms, descriptions) is not left empty because the facts are unknown: research first, write from what you found, record the sources, and mark as sample what the owner must confirm. No decorative emoji.
 - W-05 No fake urgency: countdowns only for real deadlines (and no reset on reload), "only N left" only if true, discounts only against the 30-day lowest price.
+- W-08 Costs that are not in the price (paid to a third party on the spot, a deposit, fuel, a driver's meal) are stated in their own block before the commit button, with the amount when it is known.
 - W-06 Headline and lead say what the product does for whom, in concrete words; no adjective slogans.
 - W-07 Proof is a named quote with a result and its unit; no unverifiable "trusted by N"; if there is none, leave it out.
 
@@ -200,7 +219,7 @@ These are what the rules above are meant to catch. If the screen shows one, fix 
 - A bare "Loading..." line where a skeleton of the real layout belongs (I-07).
 - A first screen where the one fact people came for is not first (U-03).
 - Padding of 5, 13 or 19px; body text of 13 or 14px (V-08, T-05).
-- Invented promotions, ratings, "from" prices or badges the data does not have (W-04, M-08).
+- Invented promotions, ratings, "from" prices or badges the data does not have; or a needed page left empty or generic instead of researched (W-04, M-08).
 - A default system-font stack with no reason written down, or a font that does not load (T-09).
 - A shadow of pure black at 25% in one layer (D-01).
 - A countdown, "only 3 left" or a "50% off" that the data does not back (W-05).
@@ -210,10 +229,13 @@ These are what the rules above are meant to catch. If the screen shows one, fix 
 - A decorative gradient blob behind the hero instead of color on the product (C-07, C-09).
 - Two equal buttons side by side, or a purple-to-pink gradient on a button (B-03, C-12).
 - A table with zebra stripes, centered numbers, blank cells, wrapping rows or a permanent column of icons (L-01 to L-05).
+- A notice the user must see that looks like an ad, or a card carousel whose cards fit exactly with no peek (V-09, L-06).
+- A white page with white cards: one flat zone instead of two (C-08).
+- A popup, tour or permission prompt before the user has done anything; a search that does nothing and says nothing (I-18, F-10).
 
 ## Delivery gate (run before saying the work is done)
 
-Self-reported answers are not accepted. MEASURE items are checked by running `scripts/audit.js` in the rendered page, in every theme the page ships, at normal width and at 320 px; report the numbers it returns. The script reports the active theme; if it is not the one you meant, switch and rerun. It ignores background images, so text over images needs a manual darkest and lightest check. Compare its `inventory` with `DESIGN.md` for S-03. Without a browser, mark the item "not measured".
+Self-reported answers are not accepted. MEASURE items are checked by running `scripts/audit.js` in the rendered page, in every theme the page ships, at normal width and at 320 px; report the numbers it returns. Set `window.__auditThemes = ['light', 'dark']` before running to measure both themes in one call: the script sets `data-theme` on the root element, switches transitions off while it measures (a transition still running makes a false contrast failure), and restores the theme. A page you cannot reach (it needs a sign-in, for example) is written as "not measured" with the reason, never skipped silently. It ignores background images, so text over images needs a manual darkest and lightest check. Compare its `inventory` with `DESIGN.md` for S-03. Without a browser, mark the item "not measured".
 
 Answer each item yes, no, or not measured. Fix every no, or state why it is accepted.
 
@@ -231,11 +253,12 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] MEASURE: every control at least 44x44 px; a self-reported "not a standalone control" is not accepted, only the audit's number (A-02)
 - [ ] MEASURE: no horizontal scroll at 320 px on every page (A-07, R-01)
 - [ ] Keyboard usable, focus visible and not obscured, labels present (A-01, A-03)
+- [ ] MEASURE: press Tab in the browser, then run the audit: `focusRing.measured` is above 0 and `focusRing.none` and `focusRing.lowContrast` are empty (a focus call from a script does not count as keyboard focus) (A-01, B-05)
 - [ ] Hover, focus, active, disabled, loading, empty, and error states exist (I-01, I-02, I-03)
 - [ ] Destructive actions confirmed or undoable; input never lost (I-04, I-05)
 - [ ] Forms validate on blur with specific messages (F-03)
 - [ ] MEASURE: `rowMisaligned` is empty, so inputs in one row share a top edge (F-06)
-- [ ] MEASURE: accent-colored elements on the screen, from `chromatic`, are three or fewer and one is the primary action; the blur test shows three flat tonal zones (C-08, C-09, C-10)
+- [ ] MEASURE: `accent` shows three or fewer elements painted with the accent and one is the primary action; `zones.withinRange` is true (dominant 45 to 75%, second 15 to 45%, accent up to 10%); the blur test shows three flat tonal zones (C-08, C-09, C-10)
 - [ ] MEASURE: at most five distinct `fontSizes` and two `weights` on the screen; `headingLeading` shows headings tighter than body (T-05, T-06, T-07)
 - [ ] MEASURE: `offGrid` is empty (V-08)
 - [ ] MEASURE: `shadows` has at most two levels, or the style file allows a third (D-01); radii nested as outer = inner + padding where shapes sit in shapes (D-02)
@@ -248,7 +271,9 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] MEASURE: for any table, `tableNumbersNotRight`, `tableNumbersNotTabular`, `tableEmptyCells` are 0 and `tableZebra` is false unless the table is about 12 columns wide (L-01, L-02, L-04)
 - [ ] No adjective headline, generic icon feature cards or unsourced "trusted by N" claim; the page shows the real product (W-06, W-07, M-10)
 - [ ] No dead links, no fake data, no decorative emoji (N-04, W-04)
-- [ ] Choice sets scannable, grouped when large (N-01)
+- [ ] Choice sets scannable, grouped when large (N-01); a short default set with the recommended one marked (N-07)
+- [ ] Carousels let the next card peek, dialogs dim the page behind, important notices are not styled as ads, flows show connected steps, forms fill in what is known (L-06, I-14, V-09, I-15, F-09)
+- [ ] The choice that changes price or availability is asked first; checkout is a focused flow with a fixed total and button on a small screen; costs outside the price are stated before the commit button; nothing interrupts on arrival; a blocked submit says why (U-05, I-16, I-17, W-08, I-18, F-10); the nav row holds destinations only (N-08); the header is grouped, one row at 375px, and its language switch is named and remembered (N-09, N-10, N-11); the header sticks only at desktop width with scroll padding (N-12); on a phone 3 to 5 destinations sit in a bottom tab bar that task pages leave out (N-13)
 - [ ] Copy plain, action-named, consistent (W-01, W-02, W-03)
 
 Report the gate result to the user as a short list, naming any item that failed or was not verified.

@@ -8,11 +8,11 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The part Claude reads every time: a five-step workflow, 126 one-line rules, and a delivery checklist |
+| `SKILL.md` | The part Claude reads every time: a five-step workflow, 145 one-line rules, and a delivery checklist |
 | `references/rules.md` | The same rules with the reason and evidence behind each one |
 | `references/styles.md` | A short index of the twelve styles. Each style has its own file in `references/styles/` with roots, tokens, a "never" list, and reference sites, so only the chosen one is read |
 | `references/sources.md` | Citations, with a note on which ones I actually verified |
-| `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, the fonts, radii, borders and shadows actually used, and (added November 2026) the number of accent-colored elements, distinct font sizes and weights, heading leading, off-grid spacing, shadow levels, inputs with text under 16px and disabled controls with no stated reason |
+| `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, the fonts, radii, borders and shadows actually used, and (added November 2026) the number of accent-colored elements, distinct font sizes and weights, heading leading, off-grid spacing, shadow levels, inputs with text under 16px and disabled controls with no stated reason, plus (added after a restyle in November 2026) the area of each painted color with a 60-30-10 check (`zones`), the elements painted with the accent token (`accent`), the focus ring of the focused controls (`focusRing`), and both themes in one call (`window.__auditThemes`) |
 | `assets/gallery.html` | Open it in a browser to see all twelve styles side by side, then pick one |
 
 ## How it works
@@ -39,7 +39,7 @@ On Windows the global folder is `C:\Users\<you>\.claude\skills\ui-ux-rules`.
 
 ## Using the audit script
 
-Open your page in a browser, then paste the contents of `scripts/audit.js` into the console, or run it through whatever browser tool your agent has. It returns JSON. Run it once per theme (light and dark) and once at a 320px viewport. Two things to know:
+Open your page in a browser, then paste the contents of `scripts/audit.js` into the console, or run it through whatever browser tool your agent has. It returns JSON. Set `window.__auditThemes = ['light', 'dark']` first to measure both themes in one call, and run it once at a 320px viewport. Two things to know:
 
 - It reports which theme was actually active. Browsers sometimes switch back on their own, so check that field.
 - It ignores background images. Text sitting on a photo needs a manual check against the darkest and lightest part of the image.

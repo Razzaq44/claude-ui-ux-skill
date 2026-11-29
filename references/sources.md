@@ -9,6 +9,7 @@ Verification status (checked November 2026):
 
 - [BAR06] V. Bar, M., & Neta, M. (2006). Humans prefer curved visual objects. Psychological Science, 17(8), 645-648. doi:10.1111/j.1467-9280.2006.01759.x
 - [BAY-FORM] V. Baymard Institute. Form usability research, including marking both required and optional fields. baymard.com/blog/required-optional-form-fields
+- [BEN98] K. Benway, J. P., & Lane, D. M. (1998). Banner blindness: web searchers often miss "obvious" links. Internetworking, 1(3).
 - [BIR12] V. Birch, J. (2012). Worldwide prevalence of red-green color deficiency. Journal of the Optical Society of America A, 29(3), 313-320. About 8% of European Caucasian men and 0.4% of women; 4-6.5% of men of Chinese and Japanese ethnicity.
 - [BRI04] K. Bringhurst, R. (2004). The Elements of Typographic Style (3rd ed.). Hartley & Marks.
 - [COW01] S. Cowan, N. (2001). The magical number 4 in short-term memory. Behavioral and Brain Sciences, 24(1). See also Cowan (2015) retrospective, PMC4486516.
@@ -25,6 +26,7 @@ Verification status (checked November 2026):
 - [MAT] V. Google. Material Design 3. m3.material.io
 - [MIL56] K. Miller, G. A. (1956). The magical number seven, plus or minus two. Psychological Review, 63(2).
 - [NIE93] K. Nielsen, J. (1993). Usability Engineering, chapter 5. Response time limits 0.1 / 1 / 10 s; summary page nngroup.com/articles/response-times-3-important-limits is live (V).
+- [MUI] V. Motion Ui Interface (2026). Reel "Six laws. Six side-by-side proofs", Facebook, facebook.com/reel/1672868617603233. Viewed on 2026-11-29: closure (0% vs 32% of the next card), figure-ground (17.4:1 to 2.5:1), banner blindness (0 vs 2 looks), Parkinson's law (30 keys to 7), connectedness, choice overload (3% vs 30%). The numbers are the reel's own demo figures, not checked against the original studies.
 - [NIE94] V. Nielsen, J. (1994). 10 usability heuristics for user interface design. nngroup.com/articles/ten-usability-heuristics
 - [NIE00] V. Nielsen, J. (2000). End of web design (origin of Jakob's law). nngroup.com/articles/end-of-web-design
 - [NNG-ANIM] V. Nielsen Norman Group. Animation duration: most UI animations 100-500 ms; simple feedback about 100 ms; large screen changes 200-300 ms. nngroup.com/articles/animation-duration
@@ -35,6 +37,10 @@ Verification status (checked November 2026):
 - [PEN06] V. Penzo, M. (2006). Label placement in forms. UXmatters. uxmatters.com/mt/archives/2006/07/label-placement-in-forms.php
 - [PIE14] V. Piepenbrock, C., Mayr, S., & Buchner, A. (2014). Positive display polarity is particularly advantageous for small character sizes: implications for display design. Human Factors, 56(5), 942-951.
 - [SHA05] S. Shaikh, A. D., & Chaparro, B. S. (2005). The effects of line length on reading online news. Usability News, 7(2). 20 participants; 95 characters per line was read fastest; no reliable preference was found.
+- [OBS26] Observation by the author (2026-11-29): tiketux.com (home, route search, checkout form) and tiket.com (home, car rentals search, vendor choice, rental detail), viewed logged out in a desktop browser, one route each; payment pages were not opened and nothing was measured with the audit script. A report of what two live products do, not a study.
+- [PAL94] K. Palmer, S. E., & Rock, I. (1994). Rethinking perceptual organization: the role of uniform connectedness. Psychonomic Bulletin & Review, 1(1), 29-55.
+- [PAR55] K. Parkinson, C. N. (1955). Parkinson's Law. The Economist, 19 November 1955.
+- [RUB15] K. Rubin, E. (1915). Synsoplevede Figurer. Gyldendalske Boghandel.
 - [SHN16] K. Shneiderman, B., et al. (2016). Designing the User Interface (6th ed.): eight golden rules. Pearson.
 - [SWE88] K. Sweller, J. (1988). Cognitive load during problem solving. Cognitive Science, 12(2).
 - [TIN63] S. Tinker, M. A. (1963). Legibility of Print. Iowa State University Press. All-capital text slows reading; capitals are identified from farther away, which is why short glanceable labels are an exception.
