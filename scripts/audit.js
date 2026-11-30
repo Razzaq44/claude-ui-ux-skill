@@ -159,7 +159,7 @@
   return {
     url: location.pathname,
     theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
-    viewport: innerWidth, horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
+    viewport: innerWidth, horizontalOverflow: ['clip', 'hidden'].includes(getComputedStyle(document.documentElement).overflowX) ? 0 : document.documentElement.scrollWidth - innerWidth, rootClipsX: ['clip', 'hidden'].includes(getComputedStyle(document.documentElement).overflowX) ? document.documentElement.scrollWidth - innerWidth : null,
     contrast: { checked, bands, fails: contrastFails.length, failures: contrastFails.slice(0, 10), bodyText },
     smallTargets: { count: smallTargets.length, items: smallTargets.slice(0, 10) },
     unlabeledInputs: unlabeled, rowMisaligned, deadLinks, emoji,
