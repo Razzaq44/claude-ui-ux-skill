@@ -39,7 +39,11 @@
     // A checkbox or radio wrapped in its label is hit through the whole label, so the label is the target.
     const wrap = (el.type === 'checkbox' || el.type === 'radio') && el.closest('label');
     const r = (wrap || el).getBoundingClientRect();
-    if (r.height < 44 || r.width < 44) smallTargets.push({ text: (el.textContent || el.name || el.type || '').trim().slice(0, 30), w: Math.round(r.width), h: Math.round(r.height) });
+    // A stretched link (its ::after covers the row or card) is hit through that whole box, so the pseudo-element is the target.
+    const pseudo = el.tagName === 'A' ? getComputedStyle(el, '::after') : null;
+    const stretched = pseudo && pseudo.content !== 'none' && pseudo.position === 'absolute' ? { w: parseFloat(pseudo.width), h: parseFloat(pseudo.height) } : null;
+    const w = stretched && stretched.w > r.width ? stretched.w : r.width, h = stretched && stretched.h > r.height ? stretched.h : r.height;
+    if (h < 44 || w < 44) smallTargets.push({ text: (el.textContent || el.name || el.type || '').trim().slice(0, 30), w: Math.round(w), h: Math.round(h) });
   });
 
   const controls = [...document.querySelectorAll('input,select,textarea')].filter(c => visible(c) && !['checkbox', 'radio', 'hidden'].includes(c.type));
