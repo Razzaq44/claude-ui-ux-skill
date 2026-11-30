@@ -104,6 +104,8 @@
   const alphaTextColors = [...document.querySelectorAll('body *')].filter(e => { if (!visible(e) || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return false; const c = parse(getComputedStyle(e).color); return c && c.a < 1; }).length;
   const defaultFontNames = ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif', 'ui-monospace', 'Menlo', 'Consolas', 'monospace', 'ui-sans-serif', 'serif'];
   const onlyDefaultFonts = Object.keys(fonts).every(f => defaultFontNames.includes(f));
+  const floating = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); if (['absolute', 'fixed', 'sticky'].includes(s.position) || (s.position === 'relative' && s.zIndex !== 'auto') || n.tagName === 'DIALOG') return true; } return false; };
+  const shadowedStatic = [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).boxShadow !== 'none' && !floating(e)).slice(0, 10).map(e => (e.tagName + '.' + String(e.className).split(' ')[0]).toLowerCase());
   const shadowIssues = { singleLayer: Object.keys(shadows).filter(sh => sh.split('rgb').length - 1 < 2).length, pureBlack: Object.keys(shadows).filter(sh => sh.includes('rgba(0, 0, 0')).length };
   const isNumberCell = t => { const x = t.replace('Rp', '').replace(/[ .,%+-]/g, ''); return x.length > 0 && [...x].every(ch => ch >= '0' && ch <= '9'); };
   const tableCells = [...document.querySelectorAll('td')].filter(visible);
@@ -167,7 +169,7 @@
     spacing: { offGridCount: Object.keys(offGridMap).length, offGrid: offGridMap },
     chromatic: { fillElements, textElements, total: fillElements + textElements, fillHues, textHues, fillColors },
     accent, areas, palette, corners, focusRing,
-    shadowLevels: Object.keys(shadows).length,
+    shadowLevels: Object.keys(shadows).length, shadowedStatic,
     inputsSmallText, disabledWithoutReason,
     placeholderLowContrast, justified, alphaTextColors, onlyDefaultFonts, shadowIssues,
     tables: { cells: tableCells.length, tableNumbersNotRight, tableNumbersNotTabular, tableEmptyCells, tableZebra },

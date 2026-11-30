@@ -309,7 +309,7 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] MEASURE: `accent` shows three or fewer elements painted with the action color and one is the primary action; `palette.hueFamilies` is 6 or fewer and the painted colors in `palette.colors` are explained by the roles in `DESIGN.md`; the blur test shows large shapes with one clearly strongest (C-08, C-09, C-10)
 - [ ] MEASURE: at most five distinct `fontSizes` and two `weights` on the screen; `headingLeading` shows headings tighter than body (T-05, T-06, T-07)
 - [ ] MEASURE: `offGrid` is empty (V-08)
-- [ ] MEASURE: `shadows` has at most two levels, or the style file allows a third (D-01); radii nested as outer = inner + padding where shapes sit in shapes (D-02)
+- [ ] MEASURE: `shadows` has at most two levels, or the style file allows a third (D-01), and `shadowedStatic` is empty: only a floating element (a popover, a dialog, a card laid over another block, a sticky card) has a shadow (D-03); radii nested as outer = inner + padding where shapes sit in shapes (D-02)
 - [ ] MEASURE: `inputsSmallText` and `disabledWithoutReason` are empty (F-07, B-06)
 - [ ] Buttons: verb plus object labels, one filled primary per section (each form or panel with its own submit), loading keeps width and sends one request, focus is a ring (B-02 to B-05); statuses are tinted, carry an icon and a state word (G-01 to G-05)
 - [ ] Data views load with a skeleton of the real layout, optimistic updates only for safe actions, consequences shown before confirm (I-07, I-08, I-11)
