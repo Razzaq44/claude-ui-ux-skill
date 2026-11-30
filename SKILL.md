@@ -185,6 +185,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - F-13 Style the autofilled state (`:autofill`): a filled field keeps the theme's surface and text tokens, text stays at 4.5:1 (C-03) and the label stays visible.
 - F-14 A digit code or identifier (verification code, postal code, card, phone) is `type="text"` with `inputmode="numeric"` (or `tel`), a `pattern` and the right `autocomplete` (for example `one-time-code`), never `type="number"`.
 - F-15 A screen whose one job is to type something (a note, a search, a new record) opens with focus in its first field, with no extra "Create" step before typing; the hint sits in the field (placeholder color, 4.5:1, C-13) and goes on the first key. On a phone only when the keyboard does not hide the page.
+- F-16 A date field opens its calendar on a click anywhere in the input, not only on an icon; a rental or stay is chosen as one range in one calendar (the first click sets the start, the second the end), with past days and days that cannot be booked disabled, the range tinted, a line naming the chosen days, and the month with most free days shown first. Typing the date stays possible, Escape closes the calendar, and on a touch screen the native picker is used.
 
 **Buttons**
 - B-01 Hit area 44x44 even if the painted button is smaller; the padding belongs to the element.
