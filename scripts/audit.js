@@ -11,7 +11,7 @@
   const visible = el => { const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.display === 'none') return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const count = (map, k) => { map[k] = (map[k] || 0) + 1; };
 
-  const contrastFails = []; let checked = 0; let bodyText = null;
+  const contrastFails = []; const bands = { below4_5: 0, from4_5to7: 0, atLeast7: 0 }; let checked = 0; let bodyText = null;
   const fonts = {}, sizes = {}, radii = {}, borders = {}, shadows = {};
   document.querySelectorAll('body *').forEach(el => {
     if (!visible(el)) return;
@@ -27,7 +27,7 @@
     if (fg.a < 1) fg = { r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) };
     const size = parseFloat(cs.fontSize), bold = parseInt(cs.fontWeight) >= 700;
     const large = size >= 24 || (size >= 18.66 && bold);
-    const cr = ratio(fg, bg); checked++;
+    const cr = ratio(fg, bg); checked++; if (cr < 4.5) bands.below4_5++; else if (cr < 7) bands.from4_5to7++; else bands.atLeast7++;
     if (cr < (large ? 3 : 4.5)) contrastFails.push({ text: el.textContent.trim().slice(0, 40), ratio: +cr.toFixed(2), size });
     if (!bodyText && el.matches('main p, article p') && el.textContent.trim().length > 60) bodyText = { text: el.textContent.trim().slice(0, 40), ratio: +cr.toFixed(2) };
   });
@@ -137,16 +137,16 @@
     fillElements: [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).backgroundColor === accentColor).length,
     textElements: [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).color === accentColor && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).length
   } : null;
-  const chromaOf = c => { const p = parse(c); if (!p) return 0; const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const r = f(p.r), g = f(p.g), bl = f(p.b); const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * bl), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * bl), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * bl); return Math.hypot(1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s); };
-  const roleOf = c => c === accentColor ? 'accent' : chromaOf(c) < 0.03 ? 'neutral' : 'brand';
-  const roleTotals = { neutral: 0, brand: 0, accent: 0 };
-  Object.entries(areaByColor).forEach(([c, a]) => { roleTotals[roleOf(c)] += a; });
+  const labOf = c => { const p = parse(c); if (!p) return { C: 0, h: 0 }; const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const r = f(p.r), g = f(p.g), bl = f(p.b); const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * bl), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * bl), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * bl); const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, b2 = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s; return { C: Math.hypot(a, b2), h: (Math.atan2(b2, a) * 180 / Math.PI + 360) % 360 }; };
   const pctOf = a => +(100 * a / pageArea).toFixed(1);
-  const brandMin = typeof window.__auditBrandMin === 'number' ? window.__auditBrandMin : 10;
-  const zones = { neutralPct: pctOf(roleTotals.neutral), brandPct: pctOf(roleTotals.brand), accentPct: pctOf(roleTotals.accent), brandMin };
-  zones.brandColors = Object.entries(areaByColor).filter(([c]) => roleOf(c) === 'brand' && pctOf(areaByColor[c]) >= 0.5).map(([color, a]) => ({ color, token: (colorOfToken[color] || []).join(' '), pct: pctOf(a) })).sort((x, y) => y.pct - x.pct).slice(0, 6);
-  zones.withinRange = zones.neutralPct >= 45 && zones.neutralPct <= 75 && zones.brandPct >= brandMin && zones.brandPct <= 40 && zones.accentPct <= 10;
+  const painters = Object.entries(areaByColor).map(([color, a]) => ({ color, token: (colorOfToken[color] || []).join(' '), pct: pctOf(a), ...labOf(color) })).filter(x => x.pct >= 0.5).sort((x, y) => y.pct - x.pct);
+  const hueGroups = [];
+  painters.filter(x => x.C >= 0.03).forEach(x => { const g = hueGroups.find(h => Math.min(Math.abs(h.hue - x.h), 360 - Math.abs(h.hue - x.h)) <= 25); if (g) { g.pct = +(g.pct + x.pct).toFixed(1); g.colors.push(x.color); } else hueGroups.push({ hue: Math.round(x.h), pct: x.pct, colors: [x.color] }); });
+  const palette = { neutralPct: +painters.filter(x => x.C < 0.03).reduce((s, x) => s + x.pct, 0).toFixed(1), chromaticPct: +painters.filter(x => x.C >= 0.03).reduce((s, x) => s + x.pct, 0).toFixed(1), colors: painters.slice(0, 12).map(x => ({ color: x.color, token: x.token, pct: x.pct, hue: Math.round(x.h), chroma: +x.C.toFixed(3) })), hueFamilies: hueGroups.length, hueGroups: hueGroups.sort((x, y) => y.pct - x.pct), withinLimit: hueGroups.length <= 6 };
 
+  const cornerSupport = CSS.supports('corner-shape', 'squircle');
+  const roundedEls = [...document.querySelectorAll('body *')].filter(e => visible(e) && parseFloat(getComputedStyle(e).borderTopLeftRadius) > 0 && (r => parseFloat(getComputedStyle(e).borderTopLeftRadius) < Math.min(r.width, r.height) / 2 - 1)(e.getBoundingClientRect()));
+  const corners = { supported: cornerSupport, withRadius: roundedEls.length, notSquircle: cornerSupport ? roundedEls.filter(e => !/^(squircle|superellipse\(2\))$/.test(getComputedStyle(e).cornerShape)).length : null };
   const focusables = [...document.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled])')].filter(visible).slice(0, 6);
   const previouslyFocused = document.activeElement;
   const focusRing = { checked: focusables.length, measured: 0, none: [], lowContrast: [], note: '' };
@@ -160,13 +160,13 @@
     url: location.pathname,
     theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     viewport: innerWidth, horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
-    contrast: { checked, fails: contrastFails.length, failures: contrastFails.slice(0, 10), bodyText },
+    contrast: { checked, bands, fails: contrastFails.length, failures: contrastFails.slice(0, 10), bodyText },
     smallTargets: { count: smallTargets.length, items: smallTargets.slice(0, 10) },
     unlabeledInputs: unlabeled, rowMisaligned, deadLinks, emoji,
     type: { distinctSizes: Object.keys(sizes).length, distinctWeights: Object.keys(weights).length, weights, headingLeading, bodyLeading, headingLeadingTooLoose: headingLeading.filter(h => h.ratio > 1.3).length },
     spacing: { offGridCount: Object.keys(offGridMap).length, offGrid: offGridMap },
     chromatic: { fillElements, textElements, total: fillElements + textElements, fillHues, textHues, fillColors },
-    accent, areas, zones, focusRing,
+    accent, areas, palette, corners, focusRing,
     shadowLevels: Object.keys(shadows).length,
     inputsSmallText, disabledWithoutReason,
     placeholderLowContrast, justified, alphaTextColors, onlyDefaultFonts, shadowIssues,

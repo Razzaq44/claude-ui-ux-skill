@@ -8,7 +8,7 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The part Claude reads every time: a five-step workflow, 181 one-line rules, and a delivery checklist |
+| `SKILL.md` | The part Claude reads every time: a five-step workflow, 183 one-line rules, and a delivery checklist |
 | `references/rules.md` | The same rules with the reason and evidence behind each one |
 | `references/color.md` | How to choose a palette (method, what the research supports, meanings of hue families, ten measured starting palettes, chart colors) |
 | `references/reading-and-interaction.md` | What the research adds on reading, scanning, input, motion, icons and onboarding: a table of findings, their strength and the rule each one touches |
@@ -16,7 +16,7 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 | `references/styles.md` | A short index of the twelve styles. Each style has its own file in `references/styles/` with roots, tokens, a "never" list, and reference sites, so only the chosen one is read |
 | `references/sources.md` | Citations, with a note on which ones I actually verified |
 | `references/signatures-log.md` | The signature decision logged for each project and style, so one is not reused (M-09) |
-| `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, the fonts, radii, borders and shadows actually used, and (added November 2026) the number of accent-colored elements, distinct font sizes and weights, heading leading, off-grid spacing, shadow levels, inputs with text under 16px and disabled controls with no stated reason, plus (added after a restyle in November 2026) the area of each painted color with a 60-30-10 check (`zones`), the elements painted with the accent token (`accent`), the focus ring of the focused controls (`focusRing`), and both themes in one call (`window.__auditThemes`) |
+| `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, the fonts, radii, borders and shadows actually used, and (added November 2026) the number of accent-colored elements, distinct font sizes and weights, heading leading, off-grid spacing, shadow levels, inputs with text under 16px and disabled controls with no stated reason, plus (added after a restyle in November 2026) the painted colors with their areas and hue families (`palette`) and the contrast in three bands (`contrast.bands`), the elements painted with the accent token (`accent`), the focus ring of the focused controls (`focusRing`), and both themes in one call (`window.__auditThemes`) |
 | `assets/gallery.html` | Open it in a browser to see all twelve styles side by side, then pick one |
 
 ## How it works
