@@ -17,7 +17,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 1. **Style** (S-01..S-06). Read `DESIGN.md` at the project root. If it names a style or "existing", use it. Otherwise read the short index `references/styles.md`, show the user the gallery (`assets/gallery.html` in this skill folder; open it in a browser, or tell the user to) and ask with AskUserQuestion: first the family (Clean and functional, Typographic and formal, Warm and natural, Bold and expressive), then the style. After the choice, read only that style's file in `references/styles/`. If the user gives a reference (URL, screenshot, video), report observed traits and the closest style, and let them confirm (S-05).
 2. **Plan**. Write the screen's job and its one decision (U-01). List the content it needs and research every fact in it before writing (W-04). Write three subject-specific details (M-07). Read `references/signatures-log.md`, then pick one signature decision with its reason (M-06, M-09).
 3. **DESIGN.md** (S-02). When the palette is chosen or changed, read `references/color.md` first and record the brief, the starting hue, the shift and the evidence tags (C-16, C-22). Record style, roots, tokens (fonts, colors with measured contrast per theme, radius, border, shadow, spacing, motion), the signature, and the M-07 details. Every value in code comes from here (S-03).
-4. **Build** with the rules below.
+4. **Build** with the rules below, reading the P-xx preferences first: each one overrides the rule it touches (for example P-07 over B-08).
 5. **Gate**. Run `scripts/audit.js` in the rendered page (set `window.__auditThemes = ['light', 'dark']` first to measure both themes in one call) and answer the delivery gate. Report the numbers. Then run the blur test (C-08: `document.body.style.filter = 'blur(6px)'`, take a screenshot, expect three flat tonal zones) and read the "Tells of slop" list against the screen. A screen that passes contrast and size but fails the accent count or the blur test is not done.
 
 ## Rules (one line each; reasons in references/rules.md)
@@ -53,7 +53,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - S-06 A reference that fits no style becomes a proposal via the Style template; build with the closest style until approved.
 - S-07 A style file wins over a visual default (D-01, C-09, T-07, T-09, G-02, D-02, C-12); state the difference in DESIGN.md; a STD rule never loses.
 
-**Preferences** (owner defaults; a chosen style's radius, border, and shadow replace P-02 and P-03)
+**Preferences** (owner defaults; a chosen style's radius, border, and shadow replace P-02 and P-03). A preference wins over any other rule on the same topic, because it is the owner's own choice (B-08 gives way to P-07, N-14 to P-05); the difference is written in `DESIGN.md` (S-07). Read this list before building a form, a list, a pager, a banner or a hover state.
 - P-01 Body text contrast 7:1 to 14:1, ideally 10:1 to 13:1.
 - P-02 Radius 4px small items, 8px buttons and containers, 12px max; never pill-everything, never 0-everywhere.
 - P-03 At most one subtle shadow level, only for floating elements.
@@ -187,7 +187,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - B-05 Focus is a 2px accent outline (text color if the accent is under 3:1) with 2px offset; a border shade change alone does not count.
 - B-06 A disabled control says why, next to it or by `aria-describedby`.
 - B-07 Secondary actions of a card or row go behind one overflow menu; at most one visible action.
-- B-08 Where a form's actions sit: in a form or panel inside the page flow, align the actions with the left edge of the fields (primary first, then the plain secondary), which is where eye-tracking and survey-form work say people look for the button; in a dialog, sheet or step footer, right-align them with the primary farthest right. Use one order across the product; a placement chosen by the owner (P-07) is applied everywhere and written in DESIGN.md.
+- B-08 Where a form's actions sit (unless the owner preference P-07 is in force, which is the default for this owner's projects and then wins, so read P-07 first): in a form or panel inside the page flow, align the actions with the left edge of the fields (primary first, then the plain secondary), which is where eye-tracking and survey-form work say people look for the button; in a dialog, sheet or step footer, right-align them with the primary farthest right. Use one order across the product; a placement chosen by the owner (P-07) is applied everywhere and written in DESIGN.md.
 
 **Status badges**
 - G-01 Four hues, four meanings: success, warning, danger, neutral (info uses neutral).
