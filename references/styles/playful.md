@@ -16,4 +16,5 @@ The STD rules in SKILL.md (contrast, target size, focus, reflow) always win over
 - **Imagery**: simple illustrations or geometric shapes tied to the content.
 - **Signature options**: one geometric shape motif repeated in the hero; a celebratory success state; colored section backgrounds.
 - **Never**: thin hairlines, dense tables, cold corporate greys, more than three accents.
+- **Tempered for a trusted product (booking, commerce)**: two hues only (a brand blue and one warm action color), radii 12px controls and 20px cards, 2px tinted borders, soft shadows tinted with the brand hue, a rounded sans at a 17px base, the side panel and chips on the Secondary tint instead of white, pills only for chips and tags, and one motif from the subject at the joints (M-13). Contrast, 44px targets and the squircle shape (D-04) are unchanged. Built and accepted for a car-rental storefront on 2026-11-30.
 - **References**: duolingo.com (checked Nov 2026); land-book.com filtered by playful or illustration.
