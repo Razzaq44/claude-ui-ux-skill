@@ -137,13 +137,15 @@
     fillElements: [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).backgroundColor === accentColor).length,
     textElements: [...document.querySelectorAll('body *')].filter(e => visible(e) && getComputedStyle(e).color === accentColor && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).length
   } : null;
-  const zones = { dominantPct: areas[0] ? areas[0].pct : 0, secondPct: areas[1] ? areas[1].pct : 0, accentPct };
-  const byArea = Object.entries(areaByColor).map(([color, a]) => ({ color, token: (colorOfToken[color] || []).join(' '), pct: +(100 * a / pageArea).toFixed(1) })).sort((x, y) => y.pct - x.pct);
-  const third = byArea.slice(2);
-  zones.thirdPct = +third.reduce((s, x) => s + x.pct, 0).toFixed(1);
-  zones.structuralPct = +(zones.thirdPct - (accentColor && third.some(x => x.color === accentColor) ? accentPct : 0)).toFixed(1);
-  zones.thirdZone = third.filter(x => x.pct >= 0.5 || x.color === accentColor).slice(0, 6);
-  zones.withinRange = zones.dominantPct >= 45 && zones.dominantPct <= 75 && zones.secondPct >= 15 && zones.secondPct <= 45 && zones.thirdPct <= 10 && (accentPct === null || accentPct <= 10);
+  const chromaOf = c => { const p = parse(c); if (!p) return 0; const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const r = f(p.r), g = f(p.g), bl = f(p.b); const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * bl), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * bl), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * bl); return Math.hypot(1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s); };
+  const roleOf = c => c === accentColor ? 'accent' : chromaOf(c) < 0.03 ? 'neutral' : 'brand';
+  const roleTotals = { neutral: 0, brand: 0, accent: 0 };
+  Object.entries(areaByColor).forEach(([c, a]) => { roleTotals[roleOf(c)] += a; });
+  const pctOf = a => +(100 * a / pageArea).toFixed(1);
+  const brandMin = typeof window.__auditBrandMin === 'number' ? window.__auditBrandMin : 10;
+  const zones = { neutralPct: pctOf(roleTotals.neutral), brandPct: pctOf(roleTotals.brand), accentPct: pctOf(roleTotals.accent), brandMin };
+  zones.brandColors = Object.entries(areaByColor).filter(([c]) => roleOf(c) === 'brand' && pctOf(areaByColor[c]) >= 0.5).map(([color, a]) => ({ color, token: (colorOfToken[color] || []).join(' '), pct: pctOf(a) })).sort((x, y) => y.pct - x.pct).slice(0, 6);
+  zones.withinRange = zones.neutralPct >= 45 && zones.neutralPct <= 75 && zones.brandPct >= brandMin && zones.brandPct <= 40 && zones.accentPct <= 10;
 
   const focusables = [...document.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled])')].filter(visible).slice(0, 6);
   const previouslyFocused = document.activeElement;

@@ -14,7 +14,7 @@ Evidence tags as in `rules.md`: STD, EMP (study), THEORY, PRA (practitioner), CO
 6. **Fix the accent's lightness by the text on it.** In the light theme an accent near oklch lightness 0.55 to 0.62 usually gives 5:1 against white text; in the dark theme, 0.66 to 0.75 against dark text. Measure; do not estimate (C-03).
 7. **Keep the semantic hues fixed** (section 4) and check them for color vision deficiency (C-20).
 8. **Derive the dark theme from the same hues** (C-06): neutral lightness about 0.17 for the page and 0.21 for cards, text near 0.94, a lighter accent with dark text on it. Re-measure every pair.
-9. **Verify**: contrast of every role pair, the area split and the accent count with the audit (C-08, C-09), the blur test, and a color-vision-deficiency simulation (C-20).
+9. **Verify**: contrast of every role pair, the role split (neutral, brand, accent) and the accent count with the audit (C-08, C-09), the blur test, and a color-vision-deficiency simulation (C-20).
 
 A palette is delivered as roles with the measured contrast of each pair, never as a row of swatches (C-18); see section 7 for why.
 
@@ -103,10 +103,23 @@ A widely shared kind of palette post shows six swatches as a stack: three steps 
 
 So the post is a mood board. It names no roles, no pairs and no contrast, which is what turns swatches into a palette (C-18). The structure itself is sound for a dark theme: a cool dark family with one warm accent, the warm hue standing apart so it is noticed (isolation effect).
 
-## 8. Checks before delivery
+## 8. Candidates from a harmony scheme (C-19)
+
+Take the base hue H from the brief (C-11) and make the brand color at the tone the brand zone needs (middle chroma, text on it measured). The accent takes its hue from the scheme; the neutrals keep the brand hue at a few percent chroma (C-10).
+
+| Scheme | Accent hue | What it gives |
+|---|---|---|
+| Analogous | H + 30 (or H - 30) | calm and cohesive; the accent separates mostly by lightness and chroma, so the action needs the strongest chroma |
+| Complementary | H + 180 | the clearest accent against the brand zone; use it small |
+| Split-complementary | H + 150 or H + 210 | contrast like complementary with less tension |
+| Triadic | H + 120 or H + 240 | lively; keep one of the three hues for the accent only |
+
+The offsets are the conventional positions on the wheel (CONV), and the research does not promise that a scheme is beautiful (rule C-19). Show the candidates on the real screen and let the user choose, then measure every pair.
+
+## 9. Checks before delivery
 
 - Every role pair measured, in both themes (C-03, C-06).
-- Area split and accent count from the audit; the blur test shows three flat zones (C-08, C-09).
+- Area split and accent count from the audit; the blur test shows a neutral ground, one brand zone and a small accent (C-08, C-09).
 - Color-vision-deficiency simulation of the semantic and chart colors; every state also has a word or an icon (C-20).
 - The start hue, its source, the shift and the evidence tag are written in `DESIGN.md` (C-11, C-16).
 - No palette copied from a brand and no library default (C-11).

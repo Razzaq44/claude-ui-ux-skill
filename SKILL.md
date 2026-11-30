@@ -106,8 +106,8 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - C-05 Accent for the primary action plus at most one other role.
 - C-06 Ship a dark theme from the same tokens via `prefers-color-scheme`; recheck C-03 in it.
 - C-07 No decorative gradients, glows, glass, or uniform shadows unless M-01 names their meaning.
-- C-08 Proportion about 60% neutral, 30% secondary surface, up to 10% for everything else (the accent plus any dark or colored structural band such as a banner or footer); measured by the audit's `zones` (dominant 45 to 75%, second 15 to 45%, `thirdPct` up to 10%, with `accentPct` and `structuralPct` reported apart) and the blur test shows three flat zones. A big dark band is not the accent: name its purpose in `DESIGN.md`. A white page with white cards is one zone, not two.
-- C-09 At most three accent-colored elements on a screen, one of them the primary action (per role in styles with several accents); count with the audit's `accent`, not `chromatic`.
+- C-08 60-30-10 is a split of color roles across the screen, and the page ground counts: about 60% neutral (page and card surfaces together, tinted per C-10), about 30% the brand color in structural places (the search or hero band, header, sidebar, section bands, footer), up to 10% the accent (the primary action and the one fact that matters). Measured by the audit's `zones` (`neutralPct` 45 to 75, `brandPct` 10 to 40, `accentPct` up to 10; a dense data screen declares a lower brand share with `window.__auditBrandMin` and says why in `DESIGN.md`); the blur test shows a neutral ground, one brand zone and a small accent. A card still differs from its page by a tone step or a border (D-03).
+- C-09 At most three accent-colored elements on a screen, one of them the primary action (per role in styles with several accents); count with the audit's `accent`, not `chromatic`. The brand color in structural bands (C-08) is not an accent element.
 - C-10 Tint the neutrals with a few percent of the accent hue.
 - C-11 Accent and type personality come from the product's subject, with the reason in DESIGN.md; no library-default color (for example Tailwind blue-600 `#2563EB`, Material purple, Bootstrap blue) and no palette copied from another brand; derive it (start from a color the subject itself uses, then move the hue or saturation away from the default) and record the start.
 - C-12 A gradient (only if it means something) interpolates in oklch, has a middle stop if it grays, gets grain, and its text is checked at the weakest point; a style that forbids gradients wins.
@@ -115,14 +115,15 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - C-14 Solid grays per theme for text and control borders, not black or white at partial opacity.
 - C-15 Text on an image sits on a dark scrim, checked on the brightest spot (by hand).
 - C-16 Choose the main hue from a written brief (subject, audience, market, mood), tag the evidence for it, and ask a few users of the target market what it means to them; a color's meaning is a hypothesis, not a rule.
-- C-17 Budget lightness and chroma before hue: large areas are light or dark with low chroma, one small area carries high chroma.
+- C-17 Budget lightness and chroma by role before hue: neutrals have very low chroma, the brand zone has middle chroma at a lightness that keeps its text readable, the accent has the highest chroma on the smallest area.
 - C-18 Build every ramp by tone in a perceptual space (oklch or HCT) clamped to the gamut, and deliver a palette as roles with the measured contrast of each pair, never as a row of swatches; the dark theme uses the same hues.
-- C-19 Surfaces share one hue family and the single accent contrasts with them; "complementary" or "triadic" is never the reason for a palette.
+- C-19 A harmony scheme is a generator, never the reason: from the base hue (C-11) make three or four candidates (analogous, complementary, split-complementary, triadic) as brand and accent pairs with neutrals tinted by the brand hue, apply each to the real screen, let the user choose, and write the scheme and why in `DESIGN.md`. Every candidate is measured (C-03, C-18, C-20).
 - C-20 Never separate states by hue alone: states differ in lightness too and carry an icon or a word; check red against green with a color-vision-deficiency simulation.
 - C-21 Use the conventional meanings for state (C-02) and treat brand meanings (blue for trust, red for excitement) as conventions to check against the market, not as laws.
-- C-22 Start a palette from `references/color.md` (a hue family per product type with measured contrast), shift the hue, and write the start and the shift in `DESIGN.md`; a starting palette is never shipped as it is.
+- C-22 Start a palette from `references/color.md` (a hue family per product type with measured contrast) or from the subject's own color, shift the hue, generate candidates by C-19, and write the start, the shift and the chosen scheme in `DESIGN.md`; a starting palette is never shipped as it is.
 - C-23 Category colors for charts and legends: at most eight hues, different in lightness as well as hue, labelled directly, each hue matching the color people already attach to the word, and stable across the product (the Okabe and Ito set is a safe default).
 - C-24 A texture, pattern or image behind content is a style decision. It is chosen from the chosen style's row in `references/backgrounds.md`, written in `DESIGN.md` with its reason, used on one region only (the hero, an empty state or a page edge), never directly behind body text, a form or a table, and checked at its lightest and darkest point under any text in both themes. A flat page with a clear hierarchy is not a defect.
+- C-25 Each screen has one expressive zone where the brand color, a photo graded to the brand hue, a pattern (C-24) or display type is used at full strength: the search band of a storefront, the sign-in panel, an empty state, a report header. It marks where the screen's one decision starts (U-01), is written in `DESIGN.md` with its purpose, holds the M-06 signature, keeps its text measured (C-03, C-15), and fields and tables sit on a neutral surface inside or below it, never directly on a pattern.
 
 **Accessibility**
 - A-01 Everything works by keyboard; focus order follows reading order; focus always visible, never hidden.
@@ -266,7 +267,8 @@ These are what the rules above are meant to catch. If the screen shows one, fix 
 - A form or panel whose submit is plain text or outlined because another section of the page already has a filled primary (B-03).
 - A table with zebra stripes, centered numbers, blank cells, wrapping rows or a permanent column of icons (L-01 to L-05).
 - A notice the user must see that looks like an ad, or a card carousel whose cards fit exactly with no peek (V-09, L-06).
-- A white page with white cards: one flat zone instead of two (C-08).
+- A page with no brand color anywhere: white page, white cards and one small accent, so the screen is all neutral and the brand has no zone (C-08, C-25).
+- The brand color scattered over many small things (chips, prices, icons) instead of one zone (C-08, C-25).
 - A popup, tour or permission prompt before the user has done anything; a search that does nothing and says nothing (I-18, F-10).
 
 ## Delivery gate (run before saying the work is done)
@@ -276,7 +278,7 @@ Self-reported answers are not accepted. MEASURE items are checked by running `sc
 Answer each item yes, no, or not measured. Fix every no, or state why it is accepted.
 
 - [ ] `DESIGN.md` exists with the chosen style and its tokens (S-01, S-02)
-- [ ] MEASURE: every computed font family, radius, border width, and box-shadow appears in `DESIGN.md`; list any that does not (S-03)
+- [ ] MEASURE: `accent` shows three or fewer elements painted with the accent and one is the primary action; `zones.withinRange` is true (`neutralPct` 45 to 75, `brandPct` 10 to 40 or the lower share declared in `DESIGN.md`, `accentPct` up to 10); the screen has one expressive zone named in `DESIGN.md`; the blur test shows a neutral ground, one brand zone and a small accent (C-08, C-09, C-10, C-25)
 - [ ] Every visual device has a stated purpose (M-01, M-02, C-07)
 - [ ] Emphasis is scarce: one primary action, accent limited to its roles (V-01, M-03, C-05)
 - [ ] One written signature with its reason, not reused from the log for the same style (M-06, M-09)
