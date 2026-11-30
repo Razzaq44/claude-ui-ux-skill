@@ -168,6 +168,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - I-21 Put the fastest path above the fields: a wallet or saved payment, recent searches and nearby places come first, so one tap replaces typing; the empty state of a search is a list, not a blank box.
 - I-22 A multi-step input on a small screen shows one task at a time, and each finished step folds into one line (label and chosen value) that reopens on tap, so the current step is the only open one.
 - I-23 A promotion code field is optional and plain: a labelled field with an apply button under the rental choices, never a prompt or pop-up before the user has chosen; the outcome is said in words next to the field (applied, not used because a bigger discount already applies, or the exact reason it was refused), the discount is its own line with a minus sign before the total, and the number the server returns replaces any estimate once it arrives. A sale shows its real end as a date and time, not a ticking timer (W-05).
+- I-24 A page that holds a pending action (pay before the hold ends) opens with the identity of the thing (its photo, name, dates and status in one card), and puts the action card with the time left and the amount right after it on a phone and beside it, sticky, on a desktop; the details and the history come after, and the card's own secondary action (cancel) sits in it, before the primary action, at the right end (P-07).
 
 **Forms**
 - F-01 One column, label above input, related fields grouped under a heading.
