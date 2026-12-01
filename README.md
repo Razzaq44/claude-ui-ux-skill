@@ -8,7 +8,7 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The part Claude reads every time: a five-step workflow, 210 one-line rules, and a delivery checklist |
+| `SKILL.md` | The part Claude reads every time: a five-step workflow, 211 one-line rules, and a delivery checklist |
 | `references/rules.md` | The same rules with the reason and evidence behind each one |
 | `references/color.md` | How to choose a palette (method, what the research supports, meanings of hue families, ten measured starting palettes, chart colors) |
 | `references/reading-and-interaction.md` | What the research adds on reading, scanning, input, motion, icons and onboarding: a table of findings, their strength and the rule each one touches |

@@ -155,6 +155,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - D-02 Nested radius: outer = inner + padding; only where the inner shape is near the corner; the style's radius scale wins; record when waived.
 - D-03 Dense data screens get structure from 1px low-contrast borders and surface steps, not shadows; shadows only for floating layers.
 - D-04 Corners are squircles: set `corner-shape: squircle` on every element that has a `border-radius` (cards, buttons, inputs, chips, dialogs, images in a card) inside `@supports (corner-shape: squircle)`, and keep the plain `border-radius` from the style's scale as the baseline for browsers without it. One radius token and one shape token for the whole product (V-07); a circle or a pill (avatar, switch track) stays round; nested radius follows D-02 and is measured on the same shape. The audit's `corners` counts the elements with a radius that are not squircles.
+- D-05 In a dark theme a card or panel is a lighter step than the page (measure about 1.45:1 against it, between 1.3:1 and 1.5:1, with text still at 7:1 and field borders at 3:1) and keeps a one pixel light edge on its top (`inset 0 1px 0` white at about 7%); a dark shadow alone does not lift a card off a near-black page, so never rely on it.
 
 **Interaction and states**
 - I-01 Distinct hover, focus, active, and disabled states.
