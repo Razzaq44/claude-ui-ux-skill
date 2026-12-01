@@ -57,6 +57,12 @@ Each rule has a **Why** line with its reason and an evidence tag. Keys in bracke
   Why: owner preference, 2026-11-29, in line with M-05 (images show the real subject); the car-rental listing of tiket.com shows a picture of each car on its row [OBS26]. Several views answer the questions one picture cannot (size, boot, interior). PRA, CONV.
 - M-13 A signature motif is drawn with the platform (a dashed border, a shape in CSS) and repeated at the structural joints (connectors between steps, the edge of a section) with one meaning, in at most five places, so it reads as a system and costs no assets; a motif used once is decoration (M-01). Check what the shape says by itself: a dashed line inside a card or under a panel title reads as a ticket or coupon perforation, so it is used only where the subject really is a path or a sequence.
   Why: M-06 asks for one deliberate character decision; repeating it at the joints is what makes it a recognisable identity, while a single use is easy to miss and a motif with no meaning breaks M-01. The first build used a dashed road line (the subject's own road marking) under the search band, between photo and price of every car card, between the booking steps and under panel titles; the owner liked the banner and filter but said the dashed line inside the cards looked like a ticket and the product is not one (2026-11-30), so it was kept only for the band and the steps. PRA, CONV.
+- M-14 Write the character in two or three concrete words from the product's own world ("calm, exact, a little warm"); clean, modern, sleek, minimal and premium are not allowed, because they describe every template.
+  Why: a word that fits every product decides nothing, so the palette, type and imagery fall back to the template default; concrete words can be checked against the result. Together with M-07 this is the test: swap in another product's name, and if the screen still fits, push the subject harder. PRA [UNS].
+- M-15 One icon set, one size and one stroke width across a product, each icon in its text role's color (never its own hue), and one icon box width in every row so the labels start on one line; an icon that adds nothing is dropped, and a category that needs color gets a small status dot.
+  Why: mixed sizes, strokes and colors read as several products and make rows ragged; the box width is what aligns labels (V-07, M-01, M-04). PRA [UNS].
+- M-16 A generated image shows one subject from the product's world in one style for the page, with no text, fake button or logo baked in and its background matched to the page; show the prompt, model and size and ask before running a tool that costs money, save the result into the project's assets, and with no tool leave a plain empty slot of the exact size and give the prompt in the report. Details in `references/generated-visuals.md`.
+  Why: a stock-looking blob says nothing about the product (M-05); text inside an image cannot be read by a screen reader or translated (A-04); a hard-edged image with a different black looks pasted on; a costly call needs consent. PRA [UNS].
 
 ## Style selection and consistency (do this first)
 
@@ -147,6 +153,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: V-06 asks for rest around content, but rest that dominates the box reads as unfinished and wastes the screen above the fold, so the one thing the screen is for (U-01) moves down. The owner's observation, 2026-11-30, on a filter with two fields in a panel as wide as the page. Preference-level evidence (PRA); the 60% figure is a working threshold, not a measured law, so adjust it for sparse screens that are sparse on purpose (a sign-in page, an empty state).
 - V-12 The first screen is one composed hero: the page's highlight (a promotion banner) runs the full width flush under the header, with no margin or radius, shown at its full size (capped at about 480px tall), and the primary form (the search) is a card that overlaps its bottom edge by 10 to 20% of the banner's height, with the banner's own controls kept clear above the overlap; with no highlight the form sits on a brand band. Nothing else sits between the header and the form. A rotating banner shows only its dots; it stops on hover and focus, for good after a dot is clicked, and not at all for reduced motion.
   Why: a full-width highlight with the form as the next block makes one object out of the two things a visitor meets first, instead of a stack of boxes with gaps. The form card laid over the banner's bottom edge is how tiketux.com treats its hero; at 64px on a short banner (about 23%) the owner found the banner looked cut off, and with no overlap at all preferred the first look back at 10 to 20% (2026-11-30), so that is the range. Removing the pause, previous and next buttons departs from A-06 (WCAG 2.2.2) by the owner's choice (Z-03); the stop on hover, focus and dot click keeps part of its intent. PRA, CONV, STD (A-06).
+- V-13 An app or dashboard keeps real app proportions: a sidebar of about 240 to 280px, fluid content capped near 1440 to 1600px, a header of 56 to 64px, the page as long as its content; it is never shrunk into a narrow centered column (a window drawn on a backdrop stays visibly a window, with desktop proportions inside).
+  Why: a dashboard in a phone-width column wastes the screen the user works in for hours and cannot show the data side by side. PRA [UNS].
 
 ## Typography
 
@@ -174,6 +182,10 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: people read the web in an F, an E or an inverted L by default and in horizontal stripes of headings (a "layer cake") when the page makes headings informative; the Nielsen Norman Group's follow-up tracked 232 users across thousands of pages, and the pattern held in right-to-left languages too [NNG-F]. It is a default and not a law, and real heatmaps are rarely a perfect letter. EMP.
 - T-12 Body text is upright (no italic paragraphs) and set in a common sans or a well made serif. No special "dyslexia" font is used, and the layout holds when the user enlarges the text or widens the spacing (T-02).
   Why: in an experiment with 48 readers with dyslexia and 12 fonts, sans serif, monospaced and roman styles beat serif, proportional and italic ones, and Helvetica, Courier, Arial, Verdana and Computer Modern were recommended [REL13]; fonts made for dyslexia were not easier to read in later studies, while larger text and wider spacing helped. EMP (one experiment, later mixed).
+- T-13 Letter spacing is 0 for text under 16px (slightly positive for small muted text); negative tracking only on display text, about -0.02em from 40px and -0.03em from 56px; Arabic and other joined scripts are always 0.
+  Why: tight tracking on small text closes the counters and hurts legibility (T-02); tracking pulls joined letters apart and breaks the word. PRA [UNS].
+- T-14 Numbers share one format across a screen (the same grouping, decimals and currency form: not $48,210 beside $124,860.40, nor 07 beside 7) and use tabular figures where they line up.
+  Why: a column or a row of numbers in mixed formats cannot be compared at a glance (L-01 for the alignment). PRA [UNS].
 
 ## Color
 
@@ -309,6 +321,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: the customer must see what changed and why (feedback, I-02; F-10 for a refused input), and a discount folded into a new total cannot be checked (I-11, G-07). Enter in the field applies the code and never books, because a booking is irreversible (I-04, I-12). Derived from building vouchers and automatic discounts in go-rent-web, not from a study. PRA, CONV.
 - I-24 A page that holds a pending action (pay before the hold ends) opens with the identity of the thing (its photo, name, dates and status in one card), and puts the action card with the time left and the amount right after it on a phone and beside it, sticky, on a desktop; the details and the history come after, and the card's own secondary action (cancel) sits in it, before the primary action, at the right end (P-07).
   Why: the time limit and the amount are what the visitor came back for (U-03); a page that shows them below the details, or without the car, makes the visitor scroll to act and look anonymous (M-12). The same order serves I-17 (the action stays in reach on a phone). Built and accepted for a car-rental booking page on 2026-11-30 (owner review of the booking pages). PRA, CONV.
+- I-25 Motion transitions name their properties (color, background, border, opacity, transform), never `transition: all`; never animate width, height, top, left, margins or large blurs; no scale-on-hover on cards; one easing curve and a few durations per product, and at most one entrance on load (a short fade and rise with a small stagger, not every card from another side).
+  Why: animating layout properties forces layout every frame and stutters on weak devices; a catch-all transition animates properties nobody meant to; a bounce or a scale on a card says "toy" in a utility screen (I-06, I-13). PRA [UNS].
 
 ## Forms
 
@@ -384,6 +398,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: many repeated statuses stay quiet while still not relying on color alone (WCAG 1.4.1 [WCAG]) [DM]. CONV.
 - G-07 A list of transactions or events carries three facts on every row: who or what, how much, and which way (a + or - sign and the word, not only a color).
   Why: WCAG 1.4.1 use of color [WCAG]; the banking example shows direction before anything else is read [DM]. STD, PRA.
+- G-08 A count or meta value is quiet text (often mono and muted), not a glowing pill; a keyboard shortcut is a small keycap; a stat card is a label, a figure and its change, with no sparkline, tally or icon added to fill it.
+  Why: decoration around a number competes with the number (M-01, U-04). PRA [UNS].
 
 ## Tables and lists
 
@@ -399,6 +415,8 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: fifty rows of identical icons are noise; reveal on focus keeps keyboard users equal to pointer users (A-01 [WCAG]) [DM]. STD (keyboard), CONV.
 - L-06 A horizontal list or carousel lets the next card peek (about a third visible) so the swipe is implied; cards that fit exactly hide that more exists.
   Why: closure, the eye completes a shape that is cut off, so a card cut by the edge reads as "more beyond" [WER23]. The reel measured 0% of the next card showing against 32% in its demo; the figure comes from that one demo, so "about a third" is CONV. THEORY (closure), CONV (the number).
+- L-07 Charts have a hierarchy: one main chart is the biggest thing on the screen and any other data block is different in kind (a ranked list with thin bars, a short table), never a second chart of the same size; the thing that matters (the current month, the tracked line) gets the accent and the rest sits in neutral steps; the type fits the data (trend line, comparison bars, share as one stacked bar or a list, a goal as a progress bar); grid and labels are muted and direct; no rainbow bars inside one series, no glow, and a placeholder chart is replaced by data that says something.
+  Why: equal charts side by side leave nothing leading (V-02, U-03); one hue per chart makes the highlight findable; the chart type is chosen by the question the data answers. C-23 covers category colors when series must be told apart. PRA [UNS].
 
 ## Navigation and information architecture
 
@@ -451,6 +469,17 @@ These are the owner's taste defaults. They apply unless the project's design sys
   Why: a cost found after committing reads as a hidden fee; tiket.com lists "These fees must be paid to the vendor/driver: fuel, driver's meal Rp75,000" above the total. Show only costs the data holds (W-04). Observed on tiketux.com and tiket.com (car rentals), 2026-11-29, logged out, one route each; a pattern seen on two live products, not a measured effect, so it is PRA and CONV.
 - W-09 Copy is concise, scannable and objective. Say it in about half the words, give it headings and lists, and replace promotional wording with facts a reader can check.
   Why: in a rewritten tourism site concise text raised measured usability 58%, a scannable layout 47% and objective wording 27%, and all three together 124% (three studies, 81 users) [MOR97]. The study is from 1997 and the site was small, so EMP (older), but the three changes still match how people read [NNG-F].
+- W-10 Short strings (headings, labels, buttons, captions) have no trailing period; paragraphs of several sentences keep theirs. No exclamation marks in interface text, and no greeting headline ("Welcome back, Dina!"): the title names the context, such as the page or the period.
+  Why: a period on a label reads as a sentence and slows scanning (T-11); exclamation and greeting add noise and make the tone shout (W-01, W-09). PRA [UNS].
+- W-11 A change states what it is compared with ("+12% vs last month", "3 fewer than last week"), and hype words (supercharge, seamless, unlock, magic, revolutionize, game-changing, "AI-powered" on everything) are replaced by what the thing does.
+  Why: a number without a reference cannot be judged (U-04); a hype word is a claim nobody can check (W-04, W-06). PRA [UNS].
+
+## Right to left
+
+- X-01 A right-to-left screen sets `dir="rtl"` and `lang` on the root, uses logical properties, mirrors the layout and only directional icons, fills progress from the right, and isolates mixed text (`<bdi>`, signed numbers in `<bdi dir="ltr">`). Details in `references/rtl.md`.
+  Why: an LTR layout with swapped words runs the text one way and the chrome the other; the browser needs `dir` and `lang` to align, break punctuation and choose fonts (WCAG 3.1.1 language of page). STD, PRA [UNS].
+- X-02 On a right-to-left screen: a family drawn for the script with real weights, letter spacing 0, no italic, body 15 to 17px (never below 16px where T-05 applies) at line height 1.6 to 1.8, one digit system formatted with `Intl.NumberFormat`, the script's own punctuation, one register of copy, and scripture copied exactly from a verified source with no effect on it.
+  Why: Arabic joins letters and carries marks above and below the line, so Latin spacing, leading and fallback fonts break it; invented scripture is a factual error (W-04). PRA [UNS].
 
 ## Responsive and performance
 

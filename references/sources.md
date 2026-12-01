@@ -101,6 +101,8 @@ Keys used in `styles.md` and `styles/*.md`. These are web articles and public pa
 - [NNG-GLASS] Nielsen Norman Group. Glassmorphism.
 - [SWISS] Swiss National Library, "The International Style 1950-1970"; Wikipedia, International Typographic Style.
 
+- [UNS] Sokolovsky, D. (@heydamir). unslop, a skill that turns AI-looking UI into a designed interface. CC BY 4.0. https://github.com/heydamir/unslop. Practitioner guidance, not peer reviewed; its numeric values (sizes, tracking, durations) were taken as starting points and checked against the rules here.
+
 ## Removed
 
 - [NNG-SIZE] Nielsen Norman Group font size guideline: the page could not be found (404). The 16px body minimum is now tagged CONV (browser default).

@@ -8,12 +8,14 @@ I made it because AI-generated UI tends to look fine in a screenshot and fall ap
 
 | Path | What it is |
 |---|---|
-| `SKILL.md` | The part Claude reads every time: a five-step workflow, 196 one-line rules, and a delivery checklist |
+| `SKILL.md` | The part Claude reads every time: a five-step workflow, 209 one-line rules, and a delivery checklist |
 | `references/rules.md` | The same rules with the reason and evidence behind each one |
 | `references/color.md` | How to choose a palette (method, what the research supports, meanings of hue families, ten measured starting palettes, chart colors) |
 | `references/reading-and-interaction.md` | What the research adds on reading, scanning, input, motion, icons and onboarding: a table of findings, their strength and the rule each one touches |
 | `references/backgrounds.md` | The 22 background treatments from a reel, mapped to the styles, with what each costs and the limits on using one |
 | `references/styles.md` | A short index of the twelve styles. Each style has its own file in `references/styles/` with roots, tokens, a "never" list, and reference sites, so only the chosen one is read |
+| `references/rtl.md` | Rules for Arabic, Persian, Urdu and Hebrew screens: direction, icons, mixed text, type, digits, punctuation, scripture (X-01, X-02) |
+| `references/generated-visuals.md` | When and how to use a generated image: the one-sentence subject, styles that work, prompts, objects, consent and fallback (M-16) |
 | `references/sources.md` | Citations, with a note on which ones I actually verified |
 | `references/signatures-log.md` | The signature decision logged for each project and style, so one is not reused (M-09) |
 | `scripts/audit.js` | A script you run in the rendered page. It reports contrast, control sizes, horizontal overflow, misaligned form rows, the fonts, radii, borders and shadows actually used, and (added November 2026) the number of accent-colored elements, distinct font sizes and weights, heading leading, off-grid spacing, shadow levels, inputs with text under 16px and disabled controls with no stated reason, plus (added after a restyle in November 2026) the painted colors with their areas and hue families (`palette`) and the contrast in three bands (`contrast.bands`), the elements painted with the accent token (`accent`), the focus ring of the focused controls (`focusRing`), and both themes in one call (`window.__auditThemes`) |
@@ -74,3 +76,7 @@ Issues and pull requests are welcome, especially:
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## Credits
+
+Rules M-14 to M-16, T-13, T-14, W-10, W-11, I-25, L-07, G-08, V-13, X-01 and X-02, and the two files `references/rtl.md` and `references/generated-visuals.md`, adapt ideas from unslop by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0: https://github.com/heydamir/unslop.

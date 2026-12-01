@@ -6,7 +6,7 @@ description: Mandatory, evidence-backed UI/UX rules for any interface work. Use 
 
 Every rule below is MANDATORY. Break one only when the user explicitly asks, and state the deviation in one line. Where the project already has a design system, follow it and still apply every rule it does not contradict.
 
-This file is the working checklist. The reason and source for every rule ID is in `references/rules.md`; read the relevant section there when a rule is unclear, when you need to justify a decision (Z-01), or before deviating. Style presets: `references/styles.md` is a short index; read only the file of the chosen style in `references/styles/`. Color method, evidence and starting palettes: `references/color.md`. Reading, scanning, input and learning evidence: `references/reading-and-interaction.md`. Citations: `references/sources.md`. Measuring script: `scripts/audit.js`.
+This file is the working checklist. The reason and source for every rule ID is in `references/rules.md`; read the relevant section there when a rule is unclear, when you need to justify a decision (Z-01), or before deviating. Style presets: `references/styles.md` is a short index; read only the file of the chosen style in `references/styles/`. Color method, evidence and starting palettes: `references/color.md`. Reading, scanning, input and learning evidence: `references/reading-and-interaction.md`. Citations: `references/sources.md`. Right-to-left screens: `references/rtl.md`. Generated images: `references/generated-visuals.md`. Measuring script: `scripts/audit.js`.
 
 Evidence tags: STD standard (WCAG 2.2), EMP study, THEORY established theory, PRA practitioner research, CONV convention (yields to project style).
 
@@ -44,6 +44,9 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - M-11 An item without its image never leaves a hole or a loud box. In a grid of cards the image block stays at the same aspect ratio as the others, in a quiet neutral fill (a skeleton look, no animation) with a small image icon and a short text such as "No photo yet", so every card has the same height and the rows stay level. In a plain list of rows the image column stays, as the same quiet skeleton block with no text and no animation, so the rows stay level and the titles do not jump sideways (owner preference, 2026-11-30). The detail page keeps one honest note. M-05 and M-08 still forbid stock art as a substitute.
 - M-12 A listing of products shows each product's own image on its card, so users see what they would get without opening each one, and the detail page shows several views of it (for a car: front, side, rear, interior) in a gallery with thumbnails. A product that really has no image follows M-11.
 - M-13 A signature motif is drawn with the platform (a dashed border, a shape in CSS) and repeated at the structural joints (connectors between steps, the edge of a section) with one meaning, in at most five places, so it reads as a system and costs no assets; a motif used once is decoration (M-01). Check what the shape says by itself: a dashed line inside a card or under a panel title reads as a ticket or coupon perforation, so it is used only where the subject really is a path or a sequence.
+- M-14 Write the character in two or three concrete words from the product's own world ("calm, exact, a little warm"); clean, modern, sleek, minimal and premium are not allowed, because they describe every template.
+- M-15 One icon set, one size and one stroke width across a product, each icon in its text role's color (never its own hue), and one icon box width in every row so the labels start on one line; an icon that adds nothing is dropped, and a category that needs color gets a small status dot.
+- M-16 A generated image shows one subject from the product's world in one style for the page, with no text, fake button or logo baked in and its background matched to the page; show the prompt, model and size and ask before running a tool that costs money, save the result into the project's assets, and with no tool leave a plain empty slot of the exact size and give the prompt in the report. Details in `references/generated-visuals.md`.
 
 **Style and consistency**
 - S-01 Use `DESIGN.md` if present; otherwise ask the user to choose a style before coding.
@@ -92,6 +95,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - V-10 Status text about a list (a count, or a range such as "13–24 of 37 cars") sits in the list's header row, aligned to the end, next to the filters or chips, not on a line of its own.
 - V-11 White space is for grouping and rest, not for filling a box: when about 60% of a panel, filter bar, card, form or row is empty (two short fields stranded in a wide container, a lone button on a row of its own, a column of fields narrower than the box), the layout has failed even if every gap is on the grid (V-03, V-08). Put the fields of a short form or filter in one row that flexes to fill the width, with their labels, hints and the actions in the same row, narrow the container to its content, or add what the room is for. Check every panel at desktop width: controls and text should cover well over half of its inner area, and a grid never leaves empty cells.
 - V-12 The first screen is one composed hero: the page's highlight (a promotion banner) runs the full width flush under the header, with no margin or radius, shown at its full size (capped at about 480px tall), and the primary form (the search) is a card that overlaps its bottom edge by 10 to 20% of the banner's height, with the banner's own controls kept clear above the overlap; with no highlight the form sits on a brand band. Nothing else sits between the header and the form. A rotating banner shows only its dots; it stops on hover and focus, for good after a dot is clicked, and not at all for reduced motion.
+- V-13 An app or dashboard keeps real app proportions: a sidebar of about 240 to 280px, fluid content capped near 1440 to 1600px, a header of 56 to 64px, the page as long as its content; it is never shrunk into a narrow centered column (a window drawn on a backdrop stays visibly a window, with desktop proportions inside).
 
 **Typography**
 - T-01 At most 2 font families and one fixed type scale.
@@ -106,6 +110,8 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - T-10 Body text left-aligned, never justified.
 - T-11 Make text scannable: descriptive headings, short paragraphs, and the key words at the start of lines, list items and links.
 - T-12 Body text is upright, in a common sans or a well made serif; no special "dyslexia" font; text can be enlarged and spaced without breaking the layout.
+- T-13 Letter spacing is 0 for text under 16px (slightly positive for small muted text); negative tracking only on display text, about -0.02em from 40px and -0.03em from 56px; Arabic and other joined scripts are always 0.
+- T-14 Numbers share one format across a screen (the same grouping, decimals and currency form: not $48,210 beside $124,860.40, nor 07 beside 7) and use tabular figures where they line up.
 
 **Color**
 - C-01 One neutral ramp, one accent, fixed semantic colors; every color a token.
@@ -175,6 +181,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - I-22 A multi-step input on a small screen shows one task at a time, and each finished step folds into one line (label and chosen value) that reopens on tap, so the current step is the only open one.
 - I-23 A promotion code field is optional and plain: a labelled field with an apply button under the rental choices, never a prompt or pop-up before the user has chosen; the outcome is said in words next to the field (applied, not used because a bigger discount already applies, or the exact reason it was refused), the discount is its own line with a minus sign before the total, and the number the server returns replaces any estimate once it arrives. A sale shows its real end as a date and time, not a ticking timer (W-05).
 - I-24 A page that holds a pending action (pay before the hold ends) opens with the identity of the thing (its photo, name, dates and status in one card), and puts the action card with the time left and the amount right after it on a phone and beside it, sticky, on a desktop; the details and the history come after, and the card's own secondary action (cancel) sits in it, before the primary action, at the right end (P-07).
+- I-25 Motion transitions name their properties (color, background, border, opacity, transform), never `transition: all`; never animate width, height, top, left, margins or large blurs; no scale-on-hover on cards; one easing curve and a few durations per product, and at most one entrance on load (a short fade and rise with a small stagger, not every card from another side).
 
 **Forms**
 - F-01 One column, label above input, related fields grouped under a heading.
@@ -214,6 +221,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - G-05 The badge is never larger or heavier than the item name.
 - G-06 Dense lists: a small colored dot plus one word for status.
 - G-07 A transaction row carries who or what, how much, and which way (+ or -, not only color).
+- G-08 A count or meta value is quiet text (often mono and muted), not a glowing pill; a keyboard shortcut is a small keycap; a stat card is a label, a figure and its change, with no sparkline, tally or icon added to fill it.
 
 **Tables and lists**
 - L-01 Numbers right-aligned with tabular figures, text left-aligned.
@@ -222,6 +230,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - L-04 An empty cell shows a dash; truncate to one line with the full text on hover and focus; numbers and IDs never truncate.
 - L-05 Row actions reveal on hover and focus (kebab on touch); no permanent icon column; sort arrow only on the active column.
 - L-06 A horizontal list or carousel lets the next card peek (about a third visible) so the swipe is implied; cards that fit exactly hide that more exists.
+- L-07 Charts have a hierarchy: one main chart is the biggest thing on the screen and any other data block is different in kind (a ranked list with thin bars, a short table), never a second chart of the same size; the thing that matters (the current month, the tracked line) gets the accent and the rest sits in neutral steps; the type fits the data (trend line, comparison bars, share as one stacked bar or a list, a goal as a progress bar); grid and labels are muted and direct; no rainbow bars inside one series, no glow, and a placeholder chart is replaced by data that says something.
 
 **Navigation**
 - N-01 Choice sets hold only what the task needs; group or collapse beyond about 5 to 7 (CONV number; working memory holds about 4 chunks).
@@ -249,6 +258,12 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - W-07 Proof is a named quote with a result and its unit; no unverifiable "trusted by N"; if there is none, leave it out.
 - W-08 Costs that are not in the price (paid to a third party on the spot, a deposit, fuel, a driver's meal) are stated in their own block before the commit button, with the amount when it is known.
 - W-09 Copy is concise, scannable and objective: about half the words, headings and lists, and facts instead of promotion.
+- W-10 Short strings (headings, labels, buttons, captions) have no trailing period; paragraphs of several sentences keep theirs. No exclamation marks in interface text, and no greeting headline ("Welcome back, Dina!"): the title names the context, such as the page or the period.
+- W-11 A change states what it is compared with ("+12% vs last month", "3 fewer than last week"), and hype words (supercharge, seamless, unlock, magic, revolutionize, game-changing, "AI-powered" on everything) are replaced by what the thing does.
+
+**Right to left**
+- X-01 A right-to-left screen sets `dir="rtl"` and `lang` on the root, uses logical properties, mirrors the layout and only directional icons, fills progress from the right, and isolates mixed text (`<bdi>`, signed numbers in `<bdi dir="ltr">`). Details in `references/rtl.md`.
+- X-02 On a right-to-left screen: a family drawn for the script with real weights, letter spacing 0, no italic, body 15 to 17px (never below 16px where T-05 applies) at line height 1.6 to 1.8, one digit system formatted with `Intl.NumberFormat`, the script's own punctuation, one register of copy, and scripture copied exactly from a verified source with no effect on it.
 
 **Responsive and performance**
 - R-01 Smallest screen first; test at 320, 768, 1280 px.
@@ -282,6 +297,11 @@ These are what the rules above are meant to catch. If the screen shows one, fix 
 - A form or panel whose submit is plain text or outlined because another section of the page already has a filled primary (B-03).
 - A table with zebra stripes, centered numbers, blank cells, wrapping rows or a permanent column of icons (L-01 to L-05).
 - A notice the user must see that looks like an ad, or a card carousel whose cards fit exactly with no peek (V-09, L-06).
+- A pill badge or a sparkle above the headline ("✨ Introducing 2.0"), a greeting headline, an exclamation mark, a trailing period on a button (W-10); a change with no reference (W-11).
+- Sparklines, tallies or mini bars filling every stat card, or two equal charts side by side (G-08, L-07).
+- `transition: all`, a card that scales on hover, or an animated width or margin (I-25).
+- A removed decoration replaced by another trend (glass, grain, noise, neon, a bento grid) instead of by hierarchy (M-01, C-07).
+- Icons of several sizes and strokes, or one that sits off the label column (M-15).
 - A page with no color but the buttons: white page, white cards and one small action color, so the Primary has no section and the brand has no zone (C-08, C-25).
 - More than six hue families on a product, or a color used at one size everywhere (C-08).
 - The brand color scattered over many small things (chips, prices, icons) instead of one zone (C-08, C-25).
@@ -330,6 +350,7 @@ Answer each item yes, no, or not measured. Fix every no, or state why it is acce
 - [ ] Choice sets scannable, grouped when large (N-01); a short default set with the recommended one marked (N-07)
 - [ ] Carousels let the next card peek, dialogs dim the page behind, important notices are not styled as ads, flows show connected steps, forms fill in what is known (L-06, I-14, V-09, I-15, F-09)
 - [ ] The choice that changes price or availability is asked first; checkout is a focused flow with a fixed total and button on a small screen; costs outside the price are stated before the commit button; nothing interrupts on arrival; a blocked submit says why (U-05, I-16, I-17, W-08, I-18, F-10, F-17, F-18); the nav row holds destinations only (N-08); the header is grouped, one row at 375px, and its language switch is named and remembered (N-09, N-10, N-11); the header sticks only at desktop width with scroll padding (N-12); on a phone 3 to 5 destinations sit in a bottom tab bar that task pages leave out (N-13)
-- [ ] Copy plain, action-named, consistent (W-01, W-02, W-03)
+- [ ] Copy plain, action-named, consistent; no trailing period on short strings, no exclamation, no greeting; changes name what they compare to (W-01, W-02, W-03, W-10, W-11)
+- [ ] Transitions name their properties, charts have one main chart with one accent, icons share one size and stroke, numbers share one format (I-25, L-07, M-15, T-14)
 
 Report the gate result to the user as a short list, naming any item that failed or was not verified.
