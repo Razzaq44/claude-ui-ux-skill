@@ -231,6 +231,7 @@ Quick mode (Q-01) shrinks steps 2 to 5 for a small change to an existing screen;
 - L-05 Row actions reveal on hover and focus (kebab on touch); no permanent icon column; sort arrow only on the active column.
 - L-06 A horizontal list or carousel lets the next card peek (about a third visible) so the swipe is implied; cards that fit exactly hide that more exists.
 - L-07 Charts have a hierarchy: one main chart is the biggest thing on the screen and any other data block is different in kind (a ranked list with thin bars, a short table), never a second chart of the same size; the thing that matters (the current month, the tracked line) gets the accent and the rest sits in neutral steps; the type fits the data (trend line, comparison bars, share as one stacked bar or a list, a goal as a progress bar); grid and labels are muted and direct; no rainbow bars inside one series, no glow, and a placeholder chart is replaced by data that says something.
+- L-08 An action that changes one row (edit, delete) is never reachable only through a selection: every row ends in a ⋮ menu (or its actions in view on a phone) with a named item per action, and the menu column stays in view when the table scrolls sideways; checkbox selection is an addition for acting on many rows, and the single and the bulk path share one confirmation.
 
 **Navigation**
 - N-01 Choice sets hold only what the task needs; group or collapse beyond about 5 to 7 (CONV number; working memory holds about 4 chunks).
